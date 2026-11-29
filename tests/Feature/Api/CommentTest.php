@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api;
 
 use App\Enums\VideoStatus;
+use App\Events\Comment\CommentPosted;
 use App\Models\Comment;
 use App\Models\User;
 use App\Models\Video;
@@ -10,6 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
+use Illuminate\Support\Facades\Event;
 
 class CommentTest extends TestCase
 {
@@ -80,6 +82,8 @@ class CommentTest extends TestCase
     #[Test]
     public function comment_store(): void
     {
+        Event::fake();
+
         $this
             ->actingAs($this->user)
             ->postJson(
@@ -91,6 +95,8 @@ class CommentTest extends TestCase
             ->assertStatus(201);
 
         $this->assertDatabaseCount('comments', 1);
+
+        Event::assertDispatchedOnce(CommentPosted::class);
     }
 
     #[Test]

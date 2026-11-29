@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Enums\CommentSort;
+use App\Events\Comment\CommentPosted;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Comment\StoreCommentRequest;
 use App\Http\Requests\Comment\UpdateCommentRequest;
@@ -123,9 +124,12 @@ class CommentController extends Controller
     {
         $validated = $request->safe()->merge([
             'user_id' => Auth::user()->id,
+            'ip' => $request->ip(),
         ])->toArray();
 
         $comment = $video->comments()->create($validated);
+
+        CommentPosted::dispatch($comment);
 
         return new CommentResource($comment);
     }
