@@ -18,7 +18,7 @@
             </ul>
         </div>
     @endif
-    <div x-data="{status: @js((int) old('status', $video->real_status->value)), isPlanned: @js(VideoStatus::PLANNED->value)}">
+    <div x-data="{status: @js((int) old('status', $video->status->value)), isPlanned: @js(VideoStatus::PLANNED->value)}">
         <form action="{{ route('user.videos.update', $video) }}" method="POST" enctype="multipart/form-data"  id="form-video">
             <div class="d-flex justify-content-between align-items-center my-3">
                 <h2>{{ __('Video details') }}</h2>

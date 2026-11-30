@@ -78,16 +78,8 @@
                             @include('videos.status')
                         </td>
                         <td class="align-middle">
-                            @if($video->is_private || $video->is_unlisted || $video->is_draft || $video->is_failed)
-                                {{$video->created_at->translatedFormat('d F Y H:i')}}
-                                <div class="text-sm text-muted">{{ __('Uploaded') }}</div>
-                            @elseif($video->is_planned)
-                                {{$video->scheduled_at->translatedFormat('d F Y H:i')}}
-                                <div class="text-sm text-muted">{{ __('Scheduled') }}</div>
-                            @else
-                                {{$video->published_at->translatedFormat('d F Y H:i')}}
-                                <div class="text-sm text-muted">{{ __('Published') }}</div>
-                            @endif
+                            <small>{{$video->date->translatedFormat('d F Y H:i')}}</small>
+                            <div class="text-sm text-muted">{{ $video->status->dateLabel() }}</div>
                         </td>
                         <td class="align-middle">
                             @if(!$video->is_draft)

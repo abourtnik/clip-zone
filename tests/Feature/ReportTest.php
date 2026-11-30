@@ -25,11 +25,9 @@ class ReportTest extends TestCase
 
         $this->user = User::factory()->create();
 
-        $this->video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
+        $this->video = Video::factory()->public()->create([
             'category_id' => null,
             'language' => null,
-            'published_at' => now(),
             'user_id' => $this->user->id,
             'allow_comments' => true,
             'show_likes' => true,
@@ -75,9 +73,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_own_video(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
-            'published_at' => now(),
+        $video = Video::factory()->public()->create([
             'user_id' => $this->user->id,
         ]);
 
@@ -96,9 +92,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_own_comment(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
-            'published_at' => now(),
+        $video = Video::factory()->public()->create([
             'user_id' => $this->user->id,
         ]);
 
@@ -133,9 +127,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_private_video(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PRIVATE,
-            'published_at' => now(),
+        $video = Video::factory()->private()->create([
             'user_id' => User::factory()->create()->id,
         ]);
 
@@ -152,9 +144,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_planned_video(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PLANNED,
-            'scheduled_at' => now()->addMinutes(30),
+        $video = Video::factory()->scheduled(now()->addMinutes(30))->create([
             'user_id' => User::factory()->create()->id,
         ]);
 
@@ -171,9 +161,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_banned_comment(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
-            'published_at' => now(),
+        $video = Video::factory()->public()->create([
             'user_id' => User::factory()->create()->id,
         ]);
 
@@ -210,9 +198,7 @@ class ReportTest extends TestCase
 
     public function test_report_with_already_report_video(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
-            'published_at' => now(),
+        $video = Video::factory()->public()->create([
             'user_id' => User::factory()->create()->id,
         ]);
 
@@ -235,9 +221,7 @@ class ReportTest extends TestCase
 
     public function test_report_success(): void
     {
-        $video = Video::factory()->create([
-            'status' => VideoStatus::PUBLIC,
-            'published_at' => now(),
+        $video = Video::factory()->public()->create([
             'user_id' => User::factory()->create()->id,
         ]);
 

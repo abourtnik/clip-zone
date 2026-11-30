@@ -6,6 +6,7 @@ use App\Enums\VideoStatus;
 use App\Helpers\Number;
 use App\Models\Category;
 use App\Models\Video;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -35,7 +36,6 @@ class VideoFactory extends Factory
             'duration' => fake()->numberBetween(5, 4000),
             'original_mimetype' => Video::MIMETYPE,
             'status' => fake()->randomElement([VideoStatus::PUBLIC->value, VideoStatus::PRIVATE->value, VideoStatus::UNLISTED->value]),
-            'published_at' => $date,
             'category_id' => Category::inRandomOrder()->first()?->id,
             'language' => fake()->randomElement(Video::AVAILABLE_LANGUAGES),
             'allow_comments' => fake()->boolean(90),
@@ -48,18 +48,49 @@ class VideoFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the comment is banned.
-     *
-     * @return Factory
-     */
-    public function banned() : Factory
+    public function public(?CarbonInterface $at = null): Factory
     {
-        return $this->state(function (array $attributes) {
-            return [
-                'banned_at' => now(),
-            ];
-        });
+        return $this->state(fn () => [
+            'status' => VideoStatus::PUBLIC,
+            'published_at' => $at ?? now(),
+        ]);
+    }
+
+    public function scheduled(?CarbonInterface $at = null): Factory
+    {
+        return $this->state(fn () => [
+            'status' => VideoStatus::PLANNED,
+            'scheduled_at' => $at ?? now()->subMinute()
+        ]);
+    }
+
+    public function private(): Factory
+    {
+        return $this->state(fn () => [
+            'status' => VideoStatus::PRIVATE
+        ]);
+    }
+
+    public function unlisted(): Factory
+    {
+        return $this->state(fn () => [
+            'status' => VideoStatus::UNLISTED
+        ]);
+    }
+
+    public function banned(?CarbonInterface $at = null): Factory
+    {
+        return $this->state(fn () => [
+            'status' => VideoStatus::BANNED,
+            'banned_at' => $at ?? now()
+        ]);
+    }
+
+    public function deleted(?CarbonInterface $at = null): Factory
+    {
+        return $this->state(fn () => [
+            'deleted_at' => $at ?? now()
+        ]);
     }
 
     public function withStatus(VideoStatus $status) : Factory

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\Video;
 
 use App\Enums\VideoStatus;
@@ -7,9 +9,14 @@ use App\Http\Requests\Video\StoreVideoRequest;
 use App\Models\Playlist;
 use App\Models\Video;
 use App\Services\ThumbnailService;
+use Carbon\CarbonInterface;
 
-class StoreVideoAction
+readonly class StoreVideoAction
 {
+    public function __construct(
+        private DispatchVideoPublished $dispatchVideoPublished
+    ) {}
+
     public function execute(StoreVideoRequest $request, Video $video): void
     {
         $validated = $request->safe()->merge([
@@ -20,16 +27,17 @@ class StoreVideoAction
 
         $video->update($validated);
 
+        $this->dispatchVideoPublished->execute($video);
+
         $this->syncPlaylists($video, $request->array('playlists'));
 
         ThumbnailService::save($request);
     }
 
-    private function determinePublishedAt(StoreVideoRequest $request): ?string
+    private function determinePublishedAt(StoreVideoRequest $request): ?CarbonInterface
     {
         return match($request->integer('status')) {
-            VideoStatus::PUBLIC->value => now(),
-            VideoStatus::PLANNED->value =>  $request->date('scheduled_at'),
+            VideoStatus::PUBLIC->value, VideoStatus::UNLISTED->value => now(),
             default => null,
         };
     }

@@ -39,11 +39,7 @@ class SaveRequest extends FormRequest
             'video_id' => [
                 'required',
                 Rule::exists('videos', 'id')->where(function (Builder $query){
-                    return $query->whereIn('status', [VideoStatus::PUBLIC, VideoStatus::UNLISTED])
-                        ->orWhere(function(Builder $query) {
-                            $query->where('status', VideoStatus::PLANNED)
-                                ->where('scheduled_at', '<=', now());
-                        })->orWhere('user_id', Auth::user()->id);
+                    return $query->whereIn('status', [VideoStatus::PUBLIC, VideoStatus::UNLISTED])->orWhere('user_id', Auth::user()->id);
                 }),
             ],
             'playlist_id' => [

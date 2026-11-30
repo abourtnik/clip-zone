@@ -35,7 +35,7 @@
 @elseif($video->is_planned)
     <span class="badge bg-warning">
         <i class="fa-solid fa-clock"></i>&nbsp;
-        {{ __('Planned') }}
+        {{ __('Scheduled') }}
     </span>
 @elseif($video->is_public)
     <span class="badge bg-success">

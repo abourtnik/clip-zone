@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Console\Commands\PublishPlannedVideos;
 use App\Enums\VideoStatus;
 use App\Models\Video;
 use App\Models\User;
@@ -34,8 +35,8 @@ class PageTest extends TestCase
     public function test_private_video_show(): void
     {
         $video = Video::factory()
+            ->private()
             ->forUser()
-            ->withStatus(VideoStatus::PRIVATE)
             ->create();
 
         $this
@@ -46,39 +47,21 @@ class PageTest extends TestCase
     public function test_planned_video_show(): void
     {
         $video = Video::factory()
+            ->scheduled(now()->addMinutes(30))
             ->forUser()
-            ->withStatus(VideoStatus::PLANNED)
-            ->create([
-                'scheduled_at' => now()->addMinutes(30)
-            ]);
+            ->create();
 
         $this
             ->get($video->route)
             ->assertStatus(404);
     }
 
-    public function test_planned_public_video_show(): void
-    {
-        $video = Video::factory()
-            ->forUser()
-            ->withStatus(VideoStatus::PLANNED)
-            ->create([
-                'scheduled_at' => now()->subMinutes(30)
-            ]);
-
-        $this
-            ->get($video->route)
-            ->assertStatus(200);
-    }
-
     public function test_deleted_video_show(): void
     {
         $video = Video::factory()
+            ->deleted()
             ->forUser()
-            ->withStatus(VideoStatus::PUBLIC)
-            ->create([
-                'deleted_at' => now()->subMinutes(30)
-            ]);
+            ->create();
 
         $this
             ->get($video->route)
@@ -89,13 +72,32 @@ class PageTest extends TestCase
     public function test_video_show(): void
     {
         $video = Video::factory()
+            ->public()
             ->forUser()
-            ->withStatus(VideoStatus::PUBLIC)
             ->create();
 
         $this
             ->get($video->route)
             ->assertStatus(200);
+    }
+
+    public function test_planned_video_become_public_show(): void
+    {
+        $scheduledAt = now()->addMinutes(30);
+
+        $video = Video::factory()
+            ->scheduled($scheduledAt)
+            ->forUser()
+            ->withStatus(VideoStatus::PLANNED)
+            ->create();
+
+        $this->travelTo($scheduledAt);
+
+        $this->artisan(PublishPlannedVideos::class)->assertSuccessful();
+
+        $this
+            ->get($video->route)
+            ->assertOk();
     }
 
     public function test_user_show(): void

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Private;
 
+use App\Actions\Video\DeleteVideoAction;
 use App\Actions\Video\UploadVideoAction;
 use App\Http\Requests\Video\FileRequest;
 use App\Models\Video;
@@ -19,9 +20,9 @@ class VideoController
             : response()->json(['done' => $result->progress]);
     }
 
-    public function delete(Video $video): Response
+    public function delete(Video $video, DeleteVideoAction $deleteVideoAction): Response
     {
-        $video->delete();
+        $deleteVideoAction->execute($video);
 
         return response()->noContent();
     }

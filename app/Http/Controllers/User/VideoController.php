@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\User;
 
+use App\Actions\Video\DeleteVideoAction;
 use App\Actions\Video\StoreVideoAction;
 use App\Actions\Video\UpdateVideoAction;
 use App\Charts\VideoStatsChart;
@@ -110,9 +111,9 @@ class VideoController extends Controller
         return redirect()->route('user.videos.index');
     }
 
-    public function destroy(Video $video): RedirectResponse {
+    public function destroy(Video $video, DeleteVideoAction $deleteVideoAction): RedirectResponse {
 
-        $video->delete();
+        $deleteVideoAction->execute($video);
 
         return redirect()->back();
     }
@@ -135,7 +136,7 @@ class VideoController extends Controller
         return redirect()->back();
     }
 
-    public function massDelete(Request $request)
+    public function massDelete(Request $request, DeleteVideoAction $deleteVideoAction)
     {
         $ids = $request->array('ids');
 
@@ -143,7 +144,7 @@ class VideoController extends Controller
 
         $count = $videos->count();
 
-        $videos->each(fn(Video $video) => $video->delete());
+        $videos->each(fn(Video $video) => $deleteVideoAction->execute($video));
 
         return redirect()
             ->route('user.videos.index')

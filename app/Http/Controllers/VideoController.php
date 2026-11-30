@@ -88,7 +88,7 @@ class VideoController extends Controller
 
     public function embed (Video $video): View
     {
-        return view(match ($video->real_status) {
+        return view(match ($video->status) {
             VideoStatus::PUBLIC, VideoStatus::UNLISTED => 'videos.embed.public',
             VideoStatus::PRIVATE => 'videos.embed.private',
             VideoStatus::BANNED => 'videos.embed.banned',

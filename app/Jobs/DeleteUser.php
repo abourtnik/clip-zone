@@ -2,7 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Actions\Video\DeleteVideoAction;
 use App\Models\User;
+use App\Models\Video;
 use App\Notifications\Account\DeleteAccount;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -15,7 +17,7 @@ class DeleteUser implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $timeout = 120; // 2 minutes
+    public int $timeout = 120; // 2 mn
 
     public User $user;
 
@@ -41,7 +43,7 @@ class DeleteUser implements ShouldQueue
     {
         $this->user->notify(new DeleteAccount());
 
-        $this->user->videos()->delete();
+        $this->deleteVideos();
 
         $this->user->subscriptions()->detach();
         $this->user->subscribers()->detach();
@@ -63,5 +65,10 @@ class DeleteUser implements ShouldQueue
     public function failed(Throwable $exception) : void
     {
 
+    }
+
+    private function deleteVideos () : void
+    {
+        $this->user->videos()->each(fn (Video $video) => app(DeleteVideoAction::class)->execute($video));
     }
 }

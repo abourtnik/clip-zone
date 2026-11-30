@@ -4,9 +4,10 @@ use App\Console\Commands\DeleteExpiredChunks;
 use App\Console\Commands\DeleteUnconfirmedUsers;
 use App\Console\Commands\Premium\SendCardExpiration;
 use App\Console\Commands\Premium\SendTrialsEnd;
-use App\Console\Commands\SendVideoPublishedEvent;
+use App\Console\Commands\PublishPlannedVideos;
 use Laravel\Scout\Console\ImportCommand;
 use Illuminate\Support\Facades\Schedule;
+use Laravel\Nightwatch\Console\Sample;
 
 $LOG_PATH = storage_path('logs/cron.log');
 
@@ -41,8 +42,10 @@ Schedule::command(DeleteExpiredChunks::class)
     ->appendOutputTo($LOG_PATH);
 
 
-Schedule::command(SendVideoPublishedEvent::class)
+Schedule::command(PublishPlannedVideos::class)
     ->everyMinute()
+    ->tap(Sample::rate(0.02))
+    ->withoutOverlapping(10)
     ->appendOutputTo($LOG_PATH);
 
 // Sync views_count for videos index Meilisearch

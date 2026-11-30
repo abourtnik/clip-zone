@@ -54,7 +54,7 @@ class StoreVideoRequest extends FormRequest
                 'required',
                 'numeric',
                 'min:0',
-                Rule::when($this->get('thumbnail'), Rule::exists('thumbnails', 'id')->where(function (Builder $query) use ($video) {
+                Rule::when($this->integer('thumbnail'), Rule::exists('thumbnails', 'id')->where(function (Builder $query) use ($video) {
                     return $query->where('video_id', $video->id);
                 }))
             ],
@@ -63,7 +63,7 @@ class StoreVideoRequest extends FormRequest
                  Rule::in(VideoStatus::validStatus()),
             ],
             'scheduled_at' => [
-                Rule::excludeIf($this->status != VideoStatus::PLANNED->value),
+                Rule::excludeIf($this->integer('status') !== VideoStatus::PLANNED->value),
                 'required',
                 'date',
                 'after:now'

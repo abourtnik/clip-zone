@@ -12,6 +12,7 @@ use App\Models\Traits\Filterable;
 use App\Models\Traits\HasLike;
 use App\Models\Interfaces\Likeable;
 use App\Models\Traits\HasReport;
+use Database\Factories\VideoFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -29,15 +30,16 @@ use Laravel\Scout\Searchable;
 use Symfony\Component\Intl\Languages;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
-use App\Observers\VideoObserver;
+use App\Observers\VideoUserIndexObserver;
 
 /**
  * @mixin IdeHelperVideo
  */
 
-#[ObservedBy([VideoObserver::class])]
+#[ObservedBy([VideoUserIndexObserver::class])]
 class Video extends Model implements Likeable, Reportable
 {
+    /** @use HasFactory<VideoFactory> */
     use HasFactory, HasLike, HasReport, Filterable, Searchable, SoftDeletes;
 
     protected $guarded = ['id'];
@@ -162,29 +164,18 @@ class Video extends Model implements Likeable, Reportable
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () =>
-                !$this->is_uploading &&
-                (
-                    $this->status === VideoStatus::PUBLIC ||
-                    ($this->status === VideoStatus::PLANNED && $this->scheduled_at->lte(now()))
-                ) &&
-                !$this->trashed()
-
+            get: fn () => !$this->is_uploading
+                && !$this->trashed()
+                && $this->status === VideoStatus::PUBLIC,
         );
     }
 
     protected function isPublic(): Attribute
     {
         return Attribute::make(
-            get: fn () =>
-                !$this->is_uploading &&
-                (
-                    $this->status === VideoStatus::PUBLIC ||
-                    ($this->status === VideoStatus::PLANNED && $this->scheduled_at->lte(now())) ||
-                    $this->status === VideoStatus::UNLISTED
-                ) &&
-                !$this->trashed()
-
+            get: fn () => !$this->is_uploading
+                && !$this->trashed()
+                && in_array($this->status, [VideoStatus::PUBLIC, VideoStatus::UNLISTED], true),
         );
     }
 
@@ -198,7 +189,7 @@ class Video extends Model implements Likeable, Reportable
     protected function isPlanned(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->status === VideoStatus::PLANNED && $this->scheduled_at->gt(now())
+            get: fn () => $this->status === VideoStatus::PLANNED
 
         );
     }
@@ -297,13 +288,6 @@ class Video extends Model implements Likeable, Reportable
         );
     }
 
-    protected function realStatus(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->status === VideoStatus::PUBLIC || ($this->status === VideoStatus::PLANNED && $this->scheduled_at->lte(now())) ? VideoStatus::PUBLIC : $this->status
-        );
-    }
-
     protected function route(): Attribute
     {
         return Attribute::make(
@@ -339,19 +323,7 @@ class Video extends Model implements Likeable, Reportable
 
     protected function date(): Attribute
     {
-        return Attribute::make(
-            get: function () {
-                if ($this->is_private || $this->is_unlisted || $this->is_draft || $this->is_failed){
-                    return $this->created_at;
-                }
-
-                if ($this->is_planned){
-                    return $this->scheduled_at;
-                }
-
-                return $this->published_at;
-            }
-        );
+        return Attribute::get(fn () => $this->{$this->status->dateColumn()});
     }
 
     /**
@@ -366,12 +338,9 @@ class Video extends Model implements Likeable, Reportable
      */
     public function scopeActive(QueryBuilder|Builder $query): QueryBuilder|Builder
     {
-        return $query->where('status', VideoStatus::PUBLIC)
-            ->whereNotNull('uploaded_at')
-            ->orWhere(function($query) {
-                $query->where('status', VideoStatus::PLANNED)
-                    ->where('scheduled_at', '<=', now());
-            });
+        return $query
+            ->where('status', VideoStatus::PUBLIC)
+            ->whereNotNull('uploaded_at');
     }
 
     /**
@@ -383,13 +352,11 @@ class Video extends Model implements Likeable, Reportable
      */
     public function scopePublic(Builder $query, bool $includeAuthVideo = false): Builder
     {
-        return $query->whereIn('status', [VideoStatus::PUBLIC, VideoStatus::UNLISTED])
-            ->whereNotNull('uploaded_at')
-            ->orWhere(function($query) use ($includeAuthVideo) {
-                $query->where('status', VideoStatus::PLANNED)
-                    ->where('scheduled_at', '<=', now())
-                    ->when($includeAuthVideo, fn($q) => $q->orWhere('user_id', Auth::id()));
-            });
+        return $query->where(function (Builder $q) use ($includeAuthVideo) {
+                $q->whereIn('status', [VideoStatus::PUBLIC, VideoStatus::UNLISTED])
+                  ->whereNotNull('uploaded_at')
+                   ->when($includeAuthVideo && Auth::check(), fn (Builder $q) => $q->orWhere('user_id', Auth::id()));
+        });
     }
 
     /**

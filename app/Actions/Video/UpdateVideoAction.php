@@ -7,9 +7,14 @@ use App\Http\Requests\Video\UpdateVideoRequest;
 use App\Models\Playlist;
 use App\Models\Video;
 use App\Services\ThumbnailService;
+use Carbon\CarbonInterface;
 
-class UpdateVideoAction
+readonly class UpdateVideoAction
 {
+    public function __construct(
+        private DispatchVideoPublished $dispatchVideoPublished
+    ) {}
+
     public function execute(UpdateVideoRequest $request, Video $video): void
     {
         $validated = $request->safe()->merge([
@@ -19,6 +24,8 @@ class UpdateVideoAction
         ])->toArray();
 
         $video->update($validated);
+
+        $this->dispatchVideoPublished->execute($video);
 
         $this->syncPlaylists($video, $request->array('playlists'));
 
@@ -33,17 +40,16 @@ class UpdateVideoAction
         };
     }
 
-    private function determinePublishedAt(UpdateVideoRequest $request, Video $video): ?string
+    private function determinePublishedAt(UpdateVideoRequest $request, Video $video): ?CarbonInterface
     {
         // Published date is the first date that video become public, this data never be updated after first publication
 
-        if ($video->published_at?->isPast()) {
+        if ($video->published_at) {
             return $video->published_at;
         }
 
         return match($request->integer('status')) {
-            VideoStatus::PUBLIC->value => now(),
-            VideoStatus::PLANNED->value => $request->date('scheduled_at'),
+            VideoStatus::PUBLIC->value, VideoStatus::UNLISTED->value => now(),
             default => null,
         };
     }

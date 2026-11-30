@@ -840,7 +840,6 @@ namespace App\Models{
  * @property-read \App\Models\Comment|null $pinned_comment
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Playlist> $playlists
  * @property-read int|null $playlists_count
- * @property-read mixed $real_status
  * @property-read \App\Models\Report|null $reportByAuthUser
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Report> $reports
  * @property-read int|null $reports_count

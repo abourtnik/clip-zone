@@ -21,14 +21,6 @@ class MyVideoListResource extends JsonResource
      */
     public function toArray(Request $request) : array
     {
-        $date = $this->published_at;
-
-        if ($this->is_private || $this->is_unlisted || $this->is_draft|| $this->is_failed) {
-            $date = $this->created_at;
-        } elseif ($this->is_planned) {
-            $date = $this->scheduled_at;
-        }
-
         return [
             'id' => $this->id,
             'uuid' => $this->uuid,
@@ -38,7 +30,7 @@ class MyVideoListResource extends JsonResource
             'thumbnail' => $this->thumbnail_url,
             'formated_duration' => $this->duration,
             'views' => $this->views,
-            'date' => $date,
+            'date' => $this->date,
             'is_public' => $this->is_public,
             'status' => $this->status,
             'like_count' => $this->likes_count,
