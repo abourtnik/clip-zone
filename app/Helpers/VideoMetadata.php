@@ -44,7 +44,6 @@ class VideoMetadata
 
     public static function getDuration(string $path): float
     {
-
         return self::getFFProbe()
             ->format($path)
             ->get('duration');
@@ -52,7 +51,6 @@ class VideoMetadata
 
     public static function getDimensions(string $path): Dimension
     {
-
         return self::getFFProbe()
             ->streams($path)
             ->videos()
@@ -87,7 +85,6 @@ class VideoMetadata
 
         // If video is already in mp4 format return original path
         if (pathinfo($absolutePath, PATHINFO_EXTENSION) !== self::VIDEO_EXTENSION) {
-
             $newVideoFilename = pathinfo($absolutePath, PATHINFO_FILENAME).'.'.self::VIDEO_EXTENSION;
 
             $newVideoPath = Video::VIDEO_FOLDER.DIRECTORY_SEPARATOR.$newVideoFilename;
@@ -110,7 +107,6 @@ class VideoMetadata
 
     public static function extractAudio(string $path): string
     {
-
         $video = self::getFFMpeg()->open($path);
 
         $format = new Mp3;

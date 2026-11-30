@@ -33,7 +33,6 @@ enum VideoStatus: int
 
     public static function validStatus(): array
     {
-
         return [
             self::PUBLIC->value,
             self::PRIVATE->value,

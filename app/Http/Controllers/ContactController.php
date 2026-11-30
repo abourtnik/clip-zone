@@ -17,7 +17,6 @@ class ContactController extends Controller
 
     public function contact(ContactRequest $request): RedirectResponse
     {
-
         ['name' => $name, 'email' => $email, 'message' => $message] = $request->only('name', 'email', 'message');
 
         Notification::route('mail', [
@@ -26,6 +25,5 @@ class ContactController extends Controller
 
         return redirect()->route('contact.show')
             ->with('success', __("Thank you for contacting us! We've received your message and will get back to you shortly."));
-
     }
 }

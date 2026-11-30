@@ -36,11 +36,9 @@ class DeleteExpiredChunks extends Command
         $count = 0;
 
         foreach ($users as $user) {
-
             $chunks = Storage::disk('local')->directories($user);
 
             foreach ($chunks as $chunk) {
-
                 $name = Str::afterLast($chunk, '/');
 
                 $date = Carbon::createFromTimestampMs($name, config('app.timezone'));

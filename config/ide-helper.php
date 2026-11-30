@@ -5,7 +5,6 @@ use App\Models\Videos\SuggestedVideo;
 use Spatie\Macroable\Macroable;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Filename
@@ -353,5 +352,4 @@ return [
         Filament\Support\Concerns\Macroable::class,
         Macroable::class,
     ],
-
 ];

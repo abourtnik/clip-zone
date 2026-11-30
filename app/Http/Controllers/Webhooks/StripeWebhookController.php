@@ -44,7 +44,6 @@ class StripeWebhookController extends Controller
 
     public function onInvoicePaid(array $data): Response
     {
-
         if ($data['amount_paid'] === 0) {
             return response()->noContent();
         }
@@ -80,7 +79,6 @@ class StripeWebhookController extends Controller
 
     public function onInvoiceUnPaid(array $data): Response
     {
-
         $user = $this->getUserFromStripeId($data['customer']);
 
         if ($user->is_premium) {
@@ -92,7 +90,6 @@ class StripeWebhookController extends Controller
 
     public function onSubscriptionCreated(array $data): Response
     {
-
         $user = User::where('stripe_id', $data['customer'])->firstOrFail();
 
         $plan = Plan::where('stripe_id', $data['plan']['id'])->firstOrFail();
@@ -132,7 +129,6 @@ class StripeWebhookController extends Controller
 
     public function onSubscriptionUpdated(array $data): Response
     {
-
         $subscription = Subscription::where('stripe_id', $data['id'])->firstOrFail();
 
         $subscription->update([
@@ -163,13 +159,11 @@ class StripeWebhookController extends Controller
 
     public function onCustomerUpdated(array $data): Response
     {
-
         $user = $this->getUserFromStripeId($data['id']);
 
         $subscription = Subscription::where('user_id', $user->id)->first();
 
         if ($subscription && $data['invoice_settings']['default_payment_method']) {
-
             $card = $this->stripeService->getCustomerCard($data['customer']);
 
             $subscription->update([
@@ -183,7 +177,6 @@ class StripeWebhookController extends Controller
 
     public function onSubscriptionDeleted(array $data): Response
     {
-
         $subscription = Subscription::where('stripe_id', $data['id'])->firstOrFail();
 
         $subscription->update([

@@ -45,7 +45,6 @@ class VideoController extends Controller
 
     public function create(Video $video): View|RedirectResponse
     {
-
         // Refresh video data to get real uploaded_at
         $video->refresh();
 
@@ -64,7 +63,6 @@ class VideoController extends Controller
 
     public function store(StoreVideoRequest $request, Video $video, StoreVideoAction $storeVideoAction): RedirectResponse
     {
-
         $storeVideoAction->execute($request, $video);
 
         return redirect()->route('user.videos.index');
@@ -85,7 +83,6 @@ class VideoController extends Controller
 
     public function edit(Video $video): View|RedirectResponse
     {
-
         if ($video->is_draft) {
             return redirect()->route('user.videos.create', $video);
         }
@@ -107,7 +104,6 @@ class VideoController extends Controller
 
     public function update(UpdateVideoRequest $request, Video $video, UpdateVideoAction $updateVideoAction): RedirectResponse
     {
-
         $updateVideoAction->execute($request, $video);
 
         if ($request->string('action')->is('save')) {
@@ -119,7 +115,6 @@ class VideoController extends Controller
 
     public function destroy(Video $video, DeleteVideoAction $deleteVideoAction): RedirectResponse
     {
-
         $deleteVideoAction->execute($video);
 
         return redirect()->back();

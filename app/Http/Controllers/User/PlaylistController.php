@@ -45,7 +45,6 @@ class PlaylistController extends Controller
 
     public function store(StorePlaylistRequest $request, StorePlaylistAction $storePlaylistAction): RedirectResponse
     {
-
         $storePlaylistAction->execute($request);
 
         return redirect()->route('user.playlists.index');
@@ -53,7 +52,6 @@ class PlaylistController extends Controller
 
     public function edit(Playlist $playlist): View|RedirectResponse
     {
-
         return view('users.playlists.edit', [
             'playlist' => $playlist,
             'status' => PlaylistStatus::get(),
@@ -63,7 +61,6 @@ class PlaylistController extends Controller
 
     public function update(UpdatePlaylistRequest $request, Playlist $playlist, UpdatePlaylistAction $updatePlaylistAction): RedirectResponse
     {
-
         $updatePlaylistAction->execute($request, $playlist);
 
         if ($request->string('action')->is('save')) {
@@ -75,7 +72,6 @@ class PlaylistController extends Controller
 
     public function destroy(Playlist $playlist): RedirectResponse
     {
-
         $playlist->delete();
 
         return redirect()->route('user.playlists.index');
@@ -83,7 +79,6 @@ class PlaylistController extends Controller
 
     public function favorite(Playlist $playlist): Response
     {
-
         Auth::user()->favorites_playlist()->toggle($playlist->id);
 
         return response()->noContent();

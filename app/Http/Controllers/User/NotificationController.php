@@ -10,7 +10,6 @@ class NotificationController extends Controller
 {
     public function click(Notification $notification): RedirectResponse
     {
-
         $notification->markAsRead();
 
         return redirect($notification->url);

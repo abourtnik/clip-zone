@@ -3,7 +3,6 @@
 use App\Models\User;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
@@ -124,5 +123,4 @@ return [
     'verification' => [
         'expire' => 1440, // 1 day
     ],
-
 ];

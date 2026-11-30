@@ -16,7 +16,6 @@ class SearchController
 {
     public function users(SearchRequest $request): ResourceCollection
     {
-
         $q = $request->string('q');
 
         return UserSearchResource::collection(
@@ -37,7 +36,6 @@ class SearchController
 
     public function videos(SearchRequest $request): ResourceCollection
     {
-
         $q = $request->string('q');
 
         $match = '%'.$q.'%';

@@ -17,7 +17,6 @@ class VideoController extends Controller
 {
     public function show(string $slug, Video $video, ShowVideoAction $showVideoAction): View|RedirectResponse
     {
-
         if ($video->slug !== $slug) {
             return redirect($video->route, 301);
         }

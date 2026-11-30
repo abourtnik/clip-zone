@@ -12,7 +12,6 @@ class ViewService
 
     private function hasRecentView(Video $video): bool
     {
-
         return View::query()
             ->where('video_id', $video->id)
             ->when(Auth::check(), function ($query) {

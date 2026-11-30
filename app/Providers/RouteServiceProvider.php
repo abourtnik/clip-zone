@@ -74,7 +74,6 @@ class RouteServiceProvider extends ServiceProvider
     private function bindRoutes(): void
     {
         Route::bind('reportable', function (string $value, RouteAlias $route) {
-
             $allowedTypes = ['video', 'comment', 'user'];
 
             $type = $route->parameter('type');

@@ -38,7 +38,6 @@ class ReportController extends Controller
 
     public function block(string $type, Reportable $reportable): RedirectResponse
     {
-
         $updateInformation = ['banned_at' => now()];
 
         if ($reportable instanceof User) {
@@ -55,12 +54,10 @@ class ReportController extends Controller
             ]);
 
         return redirect()->route('admin.index');
-
     }
 
     public function cancel(string $type, Reportable $reportable): RedirectResponse
     {
-
         Report::query()
             ->where('reportable_type', $reportable->getMorphClass())
             ->where('reportable_id', $reportable->id)

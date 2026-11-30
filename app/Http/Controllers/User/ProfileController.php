@@ -28,7 +28,6 @@ class ProfileController
 
     public function update(UpdateUserRequest $request): RedirectResponse
     {
-
         $user = auth()->user();
 
         $validated = collect($request->safe()->except(['email']))->merge([
@@ -55,7 +54,6 @@ class ProfileController
 
     public function updatePassword(Request $request): RedirectResponse
     {
-
         $request->validate([
             'new_password' => ['required', 'confirmed', Password::min(6)],
         ]);
@@ -71,7 +69,6 @@ class ProfileController
 
     public function delete(): RedirectResponse
     {
-
         DeleteUser::dispatch(Auth::user());
 
         Auth::logout();

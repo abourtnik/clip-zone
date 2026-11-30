@@ -13,7 +13,6 @@ class LoginController
 {
     public function login(LoginRequest $request): AccountResource|JsonResponse
     {
-
         $credentials = $request->validated();
 
         $user = User::query()

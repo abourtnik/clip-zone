@@ -22,7 +22,6 @@ class CommentController extends Controller
 
     public function index(): View
     {
-
         return view('users.comments.index', [
             'comments' => Comment::filter()
                 ->whereHas('video', function (Builder $query) {
@@ -39,7 +38,6 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment): RedirectResponse
     {
-
         $comment->delete();
 
         return redirect()->back();

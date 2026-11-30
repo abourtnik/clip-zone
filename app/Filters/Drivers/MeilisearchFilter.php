@@ -11,7 +11,6 @@ class MeilisearchFilter extends DriverFilter
         $filters = [];
 
         foreach ($this->receivedFilters() as $name => $value) {
-
             $method = Str::camel($name);
 
             if (method_exists($this, $method)) {

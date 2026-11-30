@@ -14,7 +14,6 @@ class SearchController
 {
     public function users(SearchRequest $request): ResourceCollection
     {
-
         $q = $request->validated('q');
 
         return UserSearchResource::collection(
@@ -27,7 +26,6 @@ class SearchController
 
     public function videos(Request $request): ResourceCollection
     {
-
         $q = $request->string('q');
 
         return VideoSearchResource::collection(

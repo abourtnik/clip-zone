@@ -12,7 +12,6 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VideoController;
 
 Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function () {
-
     // Dashboard
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
@@ -93,5 +92,4 @@ Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function ()
 
     // IMPERSONATE
     Route::impersonate();
-
 });

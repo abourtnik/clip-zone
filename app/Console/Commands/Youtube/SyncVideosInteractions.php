@@ -69,7 +69,6 @@ class SyncVideosInteractions extends Command
 
     private function getUsers(Carbon $createdBefore): Collection
     {
-
         return User::query()
             ->active()
             ->where('created_at', '<', $createdBefore)
@@ -81,7 +80,6 @@ class SyncVideosInteractions extends Command
 
     private function generateInteraction(Video $video, int $count): void
     {
-
         $interactionsCount = $count;
 
         $users = $this->getUsers($video->published_at);

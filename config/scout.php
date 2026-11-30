@@ -4,7 +4,6 @@ use App\Models\User;
 use App\Models\Video;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Search Engine
@@ -227,5 +226,4 @@ return [
             // ],
         ],
     ],
-
 ];

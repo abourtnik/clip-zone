@@ -60,7 +60,6 @@ class RegisterRequest extends FormRequest
         $key = $this->throttleKey();
 
         if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
-
             $seconds = RateLimiter::availableIn($key);
 
             throw ValidationException::withMessages([

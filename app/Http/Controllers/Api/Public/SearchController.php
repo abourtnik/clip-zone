@@ -18,7 +18,6 @@ class SearchController extends Controller
 {
     public function search(SearchRequest $request): JsonResponse
     {
-
         $q = $request->validated('q');
 
         $client = new Client(config('scout.meilisearch.host'), config('scout.meilisearch.key'));
@@ -54,7 +53,6 @@ class SearchController extends Controller
             'items' => $this->format($results),
             'route' => route('search.index').'?q='.$q,
         ]);
-
     }
 
     private function format(array $results): array

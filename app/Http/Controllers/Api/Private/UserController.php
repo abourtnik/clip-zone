@@ -97,7 +97,6 @@ class UserController
 
     public function logout(Request $request): Response
     {
-
         $request->user()->currentAccessToken()->delete();
 
         return response()->noContent();

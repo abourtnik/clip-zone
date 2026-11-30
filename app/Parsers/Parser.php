@@ -6,11 +6,9 @@ class Parser
 {
     public static function apply(?string $string, array $parsers): ?string
     {
-
         $parsedString = htmlspecialchars($string);
 
         foreach ($parsers as $parser) {
-
             if (! is_string($parser) || ! class_exists($parser)) {
                 throw new \InvalidArgumentException('Invalid parser :'.$parser);
             }

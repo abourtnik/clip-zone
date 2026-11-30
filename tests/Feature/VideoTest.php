@@ -434,6 +434,5 @@ class VideoTest extends TestCase
 
         $this->assertDatabaseMissing('thumbnails', ['video_id' => $video->id]);
         $this->assertDatabaseMissing('subtitles', ['video_id' => $video->id]);
-
     }
 }

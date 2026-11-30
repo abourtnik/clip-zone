@@ -28,7 +28,6 @@ class VideoController
 
     public function ban(Video $video): RedirectResponse
     {
-
         $video->update([
             'status' => VideoStatus::BANNED,
             'banned_at' => now(),

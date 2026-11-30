@@ -159,7 +159,6 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
 
     public function videos_comments_interactions(): HasManyDeep
     {
-
         return $this->hasManyDeep(Interaction::class,
             [Video::class, Comment::class],
             ['user_id', 'video_id', 'likeable_id']
@@ -437,7 +436,6 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
 
     public static function generateSlug(string $username): string
     {
-
         $slug = Str::ucfirst(Str::camel(Str::slug($username)));
 
         // Str::slug() generate empty string with non latin character

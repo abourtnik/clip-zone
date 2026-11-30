@@ -20,7 +20,6 @@ class PasswordController
 
     public function email(EmailRequest $request): RedirectResponse
     {
-
         $status = Password::sendResetLink(
             $request->only('email')
         );

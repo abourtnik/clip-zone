@@ -19,7 +19,6 @@ class InteractionController extends Controller
 {
     private function perform(InteractionRequest $request, bool $status): Response
     {
-
         ['model' => $model, 'id' => $id] = $request->only('model', 'id');
 
         $likeable = $model::findOrFail($id);
@@ -45,7 +44,6 @@ class InteractionController extends Controller
         $this->dispatchEvent($likeable, Auth::user(), $interaction->status ?? null, $status);
 
         return response()->noContent();
-
     }
 
     public function like(InteractionRequest $request): Response
@@ -60,7 +58,6 @@ class InteractionController extends Controller
 
     public function list(Video $video, Request $request): ResourceCollection
     {
-
         $filter = $request->enum('filter', InteractionFilter::class, InteractionFilter::ALL);
 
         $search = $request->string('search');

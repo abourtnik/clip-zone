@@ -11,7 +11,6 @@ use App\Http\Controllers\User\ReportController;
 use App\Http\Controllers\User\VideoController;
 
 Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function () {
-
     // Pages
     Route::controller(PageController::class)->group(function () {
         Route::get('/', 'index')->name('index');

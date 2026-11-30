@@ -60,7 +60,6 @@ class Subtitle extends Model
     {
         return Attribute::make(
             get: function ($value) {
-
                 if ($this->is_uploaded) {
                     return $value;
                 }

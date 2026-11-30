@@ -35,7 +35,6 @@ class UserController
 
     public function ban(User $user, Request $request): RedirectResponse
     {
-
         $user->update([
             'banned_at' => now(),
         ]);
@@ -62,7 +61,6 @@ class UserController
 
     public function confirm(User $user): RedirectResponse
     {
-
         $user->markEmailAsVerified();
 
         return redirect(url()->previous());
@@ -77,7 +75,6 @@ class UserController
 
     public function delete(User $user): RedirectResponse
     {
-
         $user->notify(new DeleteAccount);
 
         $user->delete();
@@ -87,7 +84,6 @@ class UserController
 
     public function export(Request $request, ExportService $exportService): RedirectResponse
     {
-
         $exportService->generate(UsersExport::class, $request->query());
 
         return redirect()

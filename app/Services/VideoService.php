@@ -45,9 +45,7 @@ class VideoService
 
     public function getNextVideo(Collection $suggestedVideos, ?Playlist $playlist, ?Collection $playlistVideos, ?int $currentIndex): ?NextVideoDTO
     {
-
         if ($playlist && ($currentIndex + 1 < $playlist->videos_count)) {
-
             /** @var Video|null $nextPlaylistVideo */
             $nextPlaylistVideo = $playlistVideos->skip($currentIndex + 1)->first(function (Video $video, int $index) {
                 return $video->user->is(Auth::user()) || $video->is_public;
@@ -61,7 +59,6 @@ class VideoService
             $video = $suggestedVideos->first();
 
             return NextVideoDTO::fromSuggested($video);
-
         }
 
         if ($suggestedVideos->isEmpty()) {

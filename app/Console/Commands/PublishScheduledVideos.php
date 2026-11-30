@@ -33,7 +33,6 @@ class PublishScheduledVideos extends Command
             ->where('scheduled_at', '<=', now())
             ->lazyById()
             ->each(function (Video $video) {
-
                 $IsFirstPublication = is_null($video->published_at);
 
                 $video->update([

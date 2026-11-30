@@ -26,7 +26,6 @@ class CategoryController
 
     public function organize(Request $request): RedirectResponse
     {
-
         $categories = $request->array('categories');
 
         foreach ($categories as $index => $id) {

@@ -10,7 +10,6 @@ class ActivityController extends Controller
 {
     public function index(ShowActivitiesAction $showActivitiesAction): View
     {
-
         return view('users.activity.index', $showActivitiesAction->data());
     }
 }

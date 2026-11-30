@@ -19,7 +19,6 @@ class LoginController
 
     public function login(LoginRequest $request): RedirectResponse
     {
-
         $credentials = $request->validated();
 
         $remember = $request->has('remember');
@@ -27,7 +26,6 @@ class LoginController
         $user = User::where('username', $credentials['username'])->orWhere('email', $credentials['username'])->first();
 
         if ($user && Hash::check($credentials['password'], $user->password)) {
-
             Auth::login($user, $remember);
 
             return redirect()
@@ -43,7 +41,6 @@ class LoginController
      */
     public function logout(Request $request): RedirectResponse
     {
-
         $locale = session('app_locale');
 
         Auth::logout();

@@ -75,7 +75,6 @@ class Comment extends Model implements Likeable, Reportable
     {
         return $this->hasManyThrough(Interaction::class, Comment::class, 'parent_id', 'likeable_id')
             ->where('likeable_type', Comment::class);
-
     }
 
     /**

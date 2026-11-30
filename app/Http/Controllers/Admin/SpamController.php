@@ -19,7 +19,6 @@ class SpamController
 
     public function update(SpamService $spamService, Request $request): RedirectResponse
     {
-
         $data = $request->only('words', 'emails');
 
         $spamService->update($data);

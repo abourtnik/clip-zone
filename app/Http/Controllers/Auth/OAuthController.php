@@ -27,7 +27,6 @@ class OAuthController
 
     public function callback(string $service): RedirectResponse
     {
-
         $route = match (Auth::check()) {
             true => 'user.edit',
             false => 'login'
@@ -47,7 +46,6 @@ class OAuthController
 
     public function unlink(string $service): RedirectResponse
     {
-
         $service_id = $service.'_id';
 
         Auth::user()->update([
@@ -61,7 +59,6 @@ class OAuthController
 
     public function link(string $service, SocialUser $socialUser): RedirectResponse
     {
-
         $serviceId = $service.'_id';
 
         $user = User::query()
@@ -81,12 +78,10 @@ class OAuthController
         return redirect()
             ->route('user.edit')
             ->with(['status' => __('Your account has been successfully linked to :service', ['service' => Str::ucfirst($service)])]);
-
     }
 
     public function register(string $service, SocialUser $socialUser): RedirectResponse
     {
-
         $serviceId = $service.'_id';
 
         $user = User::query()->where($serviceId, $socialUser->getId())->first()

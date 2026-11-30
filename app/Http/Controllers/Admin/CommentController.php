@@ -30,7 +30,6 @@ class CommentController extends Controller
 
     public function ban(Comment $comment): RedirectResponse
     {
-
         $comment->update([
             'banned_at' => now(),
         ]);

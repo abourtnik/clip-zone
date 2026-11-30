@@ -24,7 +24,6 @@ class NotificationController extends Controller
 
     public function read(Notification $notification): Response
     {
-
         $notification->markAsRead();
 
         return response()->noContent();
@@ -32,7 +31,6 @@ class NotificationController extends Controller
 
     public function unread(Notification $notification): Response
     {
-
         $notification->markAsUnread();
 
         return response()->noContent();
@@ -40,7 +38,6 @@ class NotificationController extends Controller
 
     public function delete(Notification $notification): Response
     {
-
         $notification->delete();
 
         return response()->noContent();
@@ -48,7 +45,6 @@ class NotificationController extends Controller
 
     public function readAll(): Response
     {
-
         Notification::where([
             'notifiable_type' => User::class,
             'notifiable_id' => Auth::id(),

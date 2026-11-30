@@ -211,7 +211,6 @@ class Video extends Model implements Likeable, Reportable
     {
         return Attribute::make(
             get: fn () => $this->status === VideoStatus::SCHEDULED
-
         );
     }
 
@@ -219,7 +218,6 @@ class Video extends Model implements Likeable, Reportable
     {
         return Attribute::make(
             get: fn () => $this->status === VideoStatus::UNLISTED
-
         );
     }
 
@@ -227,7 +225,6 @@ class Video extends Model implements Likeable, Reportable
     {
         return Attribute::make(
             get: fn () => $this->status === VideoStatus::PRIVATE
-
         );
     }
 
@@ -235,7 +232,6 @@ class Video extends Model implements Likeable, Reportable
     {
         return Attribute::make(
             get: fn () => $this->status === VideoStatus::DRAFT
-
         );
     }
 

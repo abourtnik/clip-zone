@@ -48,7 +48,6 @@ class SubtitlePolicy
         return $subtitle->is_public || $subtitle->video->user->is($user)
             ? Response::allow()
             : Response::denyWithStatus(403);
-
     }
 
     /**

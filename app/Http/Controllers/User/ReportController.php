@@ -36,7 +36,6 @@ class ReportController extends Controller
 
     public function cancel(Report $report): RedirectResponse
     {
-
         $report->delete();
 
         return redirect()->route('user.reports.index');

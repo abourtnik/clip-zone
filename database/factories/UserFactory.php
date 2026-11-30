@@ -93,7 +93,6 @@ class UserFactory extends Factory
     public function withDefaultPlaylists(): Factory
     {
         return $this->afterCreating(function (User $user) {
-
             foreach (PlaylistManager::$types as $playlistClass) {
                 $user->playlists()->create([
                     'uuid' => Str::uuid()->toString(),

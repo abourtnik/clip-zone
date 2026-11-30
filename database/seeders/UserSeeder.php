@@ -25,6 +25,5 @@ class UserSeeder extends Seeder
         User::factory(4)
             ->withDefaultPlaylists()
             ->create();
-
     }
 }

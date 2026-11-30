@@ -94,7 +94,6 @@ class Playlist extends Model
     {
         return Attribute::make(
             get: function ($value) {
-
                 if ($this->is_deletable) {
                     return $value;
                 }

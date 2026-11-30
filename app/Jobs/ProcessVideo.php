@@ -119,7 +119,6 @@ class ProcessVideo implements ShouldQueue
             ->dispatch();
 
         VideoUploaded::dispatch($this->video);
-
     }
 
     /**
@@ -129,7 +128,6 @@ class ProcessVideo implements ShouldQueue
      */
     private function updateVideo(string $path): int
     {
-
         $filePath = Storage::disk('local')->path($path);
 
         $duration = VideoMetadata::getDuration($filePath);

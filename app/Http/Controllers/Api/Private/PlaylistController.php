@@ -16,7 +16,6 @@ class PlaylistController
 {
     public function store(StorePlaylistRequest $request): PlaylistListResource
     {
-
         $validated = $request->safe()->merge([
             'uuid' => Str::uuid()->toString(),
             'user_id' => Auth::user()->id,
@@ -29,7 +28,6 @@ class PlaylistController
 
     public function save(SaveRequest $request): JsonResponse
     {
-
         $video = Video::query()
             ->findOrFail($request->integer('video_id'));
 

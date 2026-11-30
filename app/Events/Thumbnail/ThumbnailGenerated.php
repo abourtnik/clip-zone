@@ -43,7 +43,6 @@ class ThumbnailGenerated implements ShouldBroadcast
 
     public function broadcastWith(): array
     {
-
         return [
             'id' => $this->thumbnail->id,
             'url' => $this->thumbnail->url,

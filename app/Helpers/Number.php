@@ -6,7 +6,6 @@ class Number
 {
     public static function humanize(int $number): string
     {
-
         $abbrevs = [12 => 'T', 9 => 'B', 6 => 'M', 3 => 'k', 0 => ''];
 
         foreach ($abbrevs as $exponent => $abbrev) {

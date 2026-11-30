@@ -11,7 +11,6 @@ class ThumbnailService
 {
     public static function save(Request $request): void
     {
-
         /** @var Video $video */
         $video = $request->route('video');
 
@@ -20,7 +19,6 @@ class ThumbnailService
         $selected = $request->string('thumbnail')->value();
 
         if ($thumbnailFile) {
-
             $file = File::storeAndDelete($thumbnailFile, Video::THUMBNAIL_FOLDER, $video->uploadedThumbnail?->file);
 
             $video->thumbnails()->updateOrCreate(
@@ -37,7 +35,6 @@ class ThumbnailService
             } else {
                 $video->thumbnails()->where('id', $selected)->update(['is_active' => true]);
             }
-
         }
     }
 }

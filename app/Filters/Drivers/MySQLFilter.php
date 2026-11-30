@@ -20,7 +20,6 @@ class MySQLFilter extends DriverFilter
     public function apply(Builder $builder): Builder
     {
         foreach ($this->receivedFilters() as $name => $value) {
-
             $this->builder = $builder;
 
             $method = Str::camel($name);

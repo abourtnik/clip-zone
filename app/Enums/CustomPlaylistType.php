@@ -10,5 +10,4 @@ enum CustomPlaylistType: string
     use Listable, Stringable;
     case WATCH_LATER = 'watch-later';
     case LIKED_VIDEOS = 'liked-videos';
-
 }

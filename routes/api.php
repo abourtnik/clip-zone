@@ -38,7 +38,6 @@ use Illuminate\Support\Facades\Route;
  * -------------------- PRIVATE USER --------------------
  */
 Route::middleware('auth:sanctum')->group(function () {
-
     // SUBSCRIBE
     Route::post('subscribe/{user}', [SubscribeController::class, 'subscribe'])
         ->name('subscribe')
@@ -62,7 +61,6 @@ Route::middleware('auth:sanctum')->group(function () {
         });
 
     Route::middleware('throttle:api')->group(function () {
-
         // INTERACTIONS
         Route::name('interactions.')
             ->controller(InteractionController::class)
@@ -167,7 +165,6 @@ Route::middleware('auth:sanctum')->group(function () {
  * -------------------- PUBLIC --------------------
  */
 Route::middleware('throttle:api')->group(function () {
-
     // AUTH
     Route::controller(LoginController::class)->group(function () {
         Route::post('/login', 'login')->middleware(['throttle:login']);
@@ -237,7 +234,6 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth:sanctum', 'admin'])
     ->group(function () {
-
         // SEARCH
         Route::controller(SearchAdminController::class)
             ->name('search.')

@@ -62,13 +62,11 @@ class SyncComments extends Command
 
     private function saveComments(array $items, Video $video, ?Comment $parent): void
     {
-
         $count = count($items);
 
         $randomCount = rand($count - 5, $count);
 
         foreach ($items as $item) {
-
             $comment = $item['snippet']['topLevelComment']['snippet'] ?? $item['snippet'];
 
             $date = Carbon::create($comment['publishedAt']);
@@ -107,12 +105,10 @@ class SyncComments extends Command
                 $this->saveComments($replies, $video, $savedComment);
             }
         }
-
     }
 
     private function getUsers(Carbon $createdBefore): Collection
     {
-
         return User::query()
             ->active()
             ->where('created_at', '<', $createdBefore)
@@ -124,11 +120,9 @@ class SyncComments extends Command
 
     private function generateInteraction(Comment $comment, int $count, Carbon $afterDate): void
     {
-
         $usedUsers = [];
 
         for ($i = $count; $i > 0; $i--) {
-
             $users = $this->getUsers($afterDate)->diff($usedUsers);
 
             $userId = $users->random();
@@ -145,7 +139,6 @@ class SyncComments extends Command
 
     private function importUser(string $youtubeChannelId): User
     {
-
         $this->info($youtubeChannelId);
 
         $data = $this->youtubeClient->getChannelInfo($youtubeChannelId);
@@ -163,9 +156,7 @@ class SyncComments extends Command
             ]);
 
             return $user;
-
         } else {
-
             // Save avatar
 
             try {
@@ -181,7 +172,6 @@ class SyncComments extends Command
 
             // Save Banner
             if ($data['items'][0]['brandingSettings']['image']['bannerExternalUrl'] ?? null) {
-
                 $url = $data['items'][0]['brandingSettings']['image']['bannerExternalUrl'].'=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj';
 
                 try {

@@ -64,7 +64,6 @@ readonly class UpdateVideoAction
             ->get();
 
         foreach ($playlistIds as $playlist_id) {
-
             $playlist = $playlists->where('id', $playlist_id)->first();
 
             if (! $playlist) {

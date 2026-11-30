@@ -14,7 +14,6 @@ class BackgroundEventSubscriber
      */
     public function handleJobFailed(JobFailed $event): void
     {
-
         $message = $event->exception->getMessage().' at '.$event->exception->getFile().':'.$event->exception->getLine();
 
         Mail::raw($message, function (Message $message) use ($event) {
@@ -27,7 +26,6 @@ class BackgroundEventSubscriber
      */
     public function handleScheduledTaskFailed(ScheduledTaskFailed $event): void
     {
-
         $message = $event->exception->getMessage().' at '.$event->exception->getFile().':'.$event->exception->getLine();
 
         Mail::raw($message, function (Message $message) use ($event) {

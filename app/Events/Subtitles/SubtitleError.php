@@ -44,7 +44,6 @@ class SubtitleError implements ShouldBroadcast
 
     public function broadcastWith(): array
     {
-
         return (new SubtitleListResource($this->subtitle))->resolve();
     }
 }

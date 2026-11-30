@@ -9,7 +9,6 @@ class File
 {
     public static function storeAndDelete(?UploadedFile $file, string $path, ?string $initialFile = null): ?string
     {
-
         if ($file && $initialFile) {
             Storage::delete($path.'/'.$initialFile);
         }
@@ -21,7 +20,6 @@ class File
 
     public static function deleteIfExist(?string $file, string $path): void
     {
-
         if ($file) {
             Storage::delete($path.'/'.$file);
         }

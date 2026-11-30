@@ -54,7 +54,6 @@ class UserShowResource extends JsonResource
                     'videos' => VideoListResource::collection($playlist->videos),
                 ];
             }),
-
         ];
     }
 }

@@ -10,7 +10,6 @@ class PremiumController extends Controller
 {
     public function subscribe(Plan $plan)
     {
-
         $checkoutOptions = [
             'success_url' => route('pages.home', ['premium' => true]),
             'cancel_url' => route('pages.premium'),

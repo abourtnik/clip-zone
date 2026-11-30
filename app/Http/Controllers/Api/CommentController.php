@@ -31,7 +31,6 @@ class CommentController extends Controller
      */
     public function index(Video $video, Request $request): ResourceCollection
     {
-
         $sort = $request->enum('sort', CommentSort::class, CommentSort::TOP);
 
         return CommentResource::collection(
@@ -88,7 +87,6 @@ class CommentController extends Controller
 
     public function replies(Video $video, Comment $comment, Request $request): ResourceCollection
     {
-
         $sort = $request->enum('sort', CommentSort::class, CommentSort::TOP);
 
         return (new RepliesCollection(
@@ -116,7 +114,6 @@ class CommentController extends Controller
         ))->additional([
             'total' => $comment->replies_count,
         ]);
-
     }
 
     public function store(Video $video, StoreCommentRequest $request): CommentResource
