@@ -6,11 +6,20 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="card mb-3 border-dark tw:bg-gray-300! tw:dark:bg-dark-200!">
+                <div class="card border-dark tw:bg-gray-300! tw:dark:bg-dark-200! mb-3">
                     <div class="row g-0">
                         <div class="col-4">
-                            <img x-show="playlist.thumbnail" :src="playlist.thumbnail" class="img-fluid rounded-start h-100" :alt="`${playlist.title} thumbnail`" style="object-fit: cover;">
-                            <div x-show.important="!playlist.thumbnail" class="bg-secondary text-white d-flex justify-content-center align-items-center w-100 h-100">
+                            <img
+                                x-show="playlist.thumbnail"
+                                :src="playlist.thumbnail"
+                                class="img-fluid rounded-start h-100"
+                                :alt="`${playlist.title} thumbnail`"
+                                style="object-fit: cover"
+                            />
+                            <div
+                                x-show.important="! playlist.thumbnail"
+                                class="bg-secondary d-flex justify-content-center align-items-center h-100 w-100 text-white"
+                            >
                                 <i class="fa-solid fa-image fa-2x"></i>
                             </div>
                         </div>
@@ -30,8 +39,7 @@
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger">
-                            <i class="fa-solid fa-trash"></i> &nbsp;
-                            {{ __('Delete playlist') }}
+                            <i class="fa-solid fa-trash"></i> &nbsp; {{ __('Delete playlist') }}
                         </button>
                     </form>
                 </div>

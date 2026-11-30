@@ -107,7 +107,7 @@ lint: ## Execute Larastan
 	docker exec -it php_container ./vendor/bin/phpstan analyse --memory-limit=2G
 
 format: ## Execute Laravel Pint
-	docker exec -it php_container ./vendor/bin/pint
+	docker exec -it php_container ./vendor/bin/pint --blade
 
 helpers: ## Generate Laravel Helpers
 	docker exec -it php_container php artisan ide-helper:generate

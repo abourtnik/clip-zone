@@ -16,8 +16,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Interaction extends Model
 {
     use Filterable;
-
     use HasActivity;
+
     /** @use HasFactory<InteractionFactory> */
     use HasFactory;
 

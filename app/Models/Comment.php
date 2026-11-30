@@ -31,10 +31,11 @@ use Illuminate\Support\Str;
 class Comment extends Model implements Likeable, Reportable
 {
     use Filterable;
-
     use HasActivity;
+
     /** @use HasFactory<CommentFactory> */
     use HasFactory;
+
     use HasLike;
     use HasReport;
     use SoftDeletes;

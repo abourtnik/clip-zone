@@ -6,15 +6,20 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="d-flex gap-3 alert alert-secondary align-items-start">
-                    <img class="rounded" :src="comment.userAvatar" :alt="`${comment.userUsername} avatar`" style="width: 50px;">
+                <div class="d-flex alert alert-secondary align-items-start gap-3">
+                    <img
+                        class="rounded"
+                        :src="comment.userAvatar"
+                        :alt="`${comment.userUsername} avatar`"
+                        style="width: 50px"
+                    />
                     <div class="d-flex flex-column gap-2">
                         <div class="d-flex align-items-center gap-1">
-                            <div class="text-sm text-decoration-none" x-text="comment.userUsername"></div>
+                            <div class="text-decoration-none text-sm" x-text="comment.userUsername"></div>
                             <span>•</span>
                             <small class="text-muted" x-text="comment.date"></small>
                         </div>
-                        <div class="text-muted text-sm text-break" x-text="comment.content"></div>
+                        <div class="text-muted text-break text-sm" x-text="comment.content"></div>
                     </div>
                 </div>
             </div>
@@ -24,8 +29,7 @@
                     <form method="POST" :action="comment.route">
                         @csrf
                         <button type="submit" class="btn btn-danger">
-                            <i class="fa-solid fa-ban"></i> &nbsp;
-                            {{ __('Ban comment') }}
+                            <i class="fa-solid fa-ban"></i> &nbsp; {{ __('Ban comment') }}
                         </button>
                     </form>
                 </div>

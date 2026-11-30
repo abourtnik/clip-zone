@@ -25,6 +25,7 @@ class Playlist extends Model
 
     /** @use HasFactory<PlaylistFactory> */
     use HasFactory;
+
     use SoftDeletes;
 
     protected $guarded = ['id'];

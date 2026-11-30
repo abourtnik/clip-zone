@@ -7,16 +7,14 @@
         <div class="alert alert-danger mt-3">
             <p class="fw-bold">{{ __('Oups some fields are incorrect') }}</p>
             <ul>
-                @foreach($errors->all() as $error)
+                @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
         </div>
     @endif
     @if (session('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
-        </div>
+        <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
     @if (session('status'))
         <div class="alert alert-success fade show" role="alert">

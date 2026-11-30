@@ -9,17 +9,16 @@
                 @method('DELETE')
                 @csrf
                 <div class="modal-body">
-                    <div class="d-flex align-items-center gap-2 text-decoration-none alert alert-secondary">
-                        <img class="rounded" :src="user.avatar" :alt="`${user.username} avatar`" style="width: 50px;">
+                    <div class="d-flex align-items-center text-decoration-none alert alert-secondary gap-2">
+                        <img class="rounded" :src="user.avatar" :alt="`${user.username} avatar`" style="width: 50px" />
                         <span x-text="user.username"></span>
                     </div>
-                    <hr>
+                    <hr />
                 </div>
                 <div class="modal-footer d-flex justify-content-between">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('Cancel') }}</button>
                     <button type="submit" class="btn btn-danger">
-                        <i class="fa-solid fa-trash"></i> &nbsp;
-                        {{ __('Delete user') }}
+                        <i class="fa-solid fa-trash"></i> &nbsp; {{ __('Delete user') }}
                     </button>
                 </div>
             </form>

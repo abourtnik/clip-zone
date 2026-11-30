@@ -1,8 +1,7 @@
 @component('mail::message')
+    # Dear {{ $notifiable->username }}.
 
-# Dear {{$notifiable->username}}.
-
-We are sorry to see you leave, but we want to confirm that your {{config('app.name')}} account has been successfully deleted.
+We are sorry to see you leave, but we want to confirm that your {{ config('app.name') }} account has been successfully deleted.
 
 If you have any questions or need further assistance, please feel free to reach out.
 
@@ -13,4 +12,3 @@ Best regards,
 Regards, {{ config('app.name') }}
 
 @endcomponent
-

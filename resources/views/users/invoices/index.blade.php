@@ -3,39 +3,40 @@
 @section('title', __('My Invoices'))
 
 @section('content')
-    @if($invoices->total())
+    @if ($invoices->total())
         <div class="d-flex justify-content-between align-items-center my-3">
             <h2>{{ __('My Invoices') }}</h2>
         </div>
-        <hr>
+        <hr />
         <div class="table-responsive">
-            <table class="table table-bordered table-striped">
+            <table class="table-bordered table-striped table">
                 <thead>
-                    <tr style="border-top: 3px solid #0D6EFD;">
-                        <th scope="col" style="min-width: 300px;">{{ __('Date') }}</th>
-                        <th scope="col" style="min-width: 120px;">{{ __('Amount') }}</th>
+                    <tr style="border-top: 3px solid #0d6efd">
+                        <th scope="col" style="min-width: 300px">{{ __('Date') }}</th>
+                        <th scope="col" style="min-width: 120px">{{ __('Amount') }}</th>
                         <th scope="col">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
-                @foreach($invoices as $invoice)
-                    <tr>
-                        <td class="align-middle">
-                            {{$invoice->date->translatedFormat('d F Y')}}
-                        </td>
-                        <td class="align-middle">
-                            {{ $invoice->amount }}
-                        </td>
-                        <td class="align-middle">
-                            <div class="d-flex gap-1">
-                                <a href="{{$invoice->route}}" target="_blank" class="btn btn-primary btn-sm d-flex align-items-center gap-2" title="Download Invoice">
-                                    <i class="fa-solid fa-download"></i>
-                                    <span>{{ __('Download') }}</span>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                @endforeach
+                    @foreach ($invoices as $invoice)
+                        <tr>
+                            <td class="align-middle">{{ $invoice->date->translatedFormat('d F Y') }}</td>
+                            <td class="align-middle">{{ $invoice->amount }}</td>
+                            <td class="align-middle">
+                                <div class="d-flex gap-1">
+                                    <a
+                                        href="{{ $invoice->route }}"
+                                        target="_blank"
+                                        class="btn btn-primary btn-sm d-flex align-items-center gap-2"
+                                        title="Download Invoice"
+                                    >
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>{{ __('Download') }}</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>

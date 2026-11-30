@@ -8,19 +8,19 @@
             <form method="POST" :action="user.route">
                 @csrf
                 <div class="modal-body">
-                    <div class="d-flex align-items-center gap-2 text-decoration-none alert alert-secondary">
-                        <img class="rounded" :src="user.avatar" :alt="`${user.username} avatar`" style="width: 50px;">
+                    <div class="d-flex align-items-center text-decoration-none alert alert-secondary gap-2">
+                        <img class="rounded" :src="user.avatar" :alt="`${user.username} avatar`" style="width: 50px" />
                         <span x-text="user.username"></span>
                     </div>
-                    <hr>
+                    <hr />
                     <div class="form-check mb-3" x-show="user.videos > 0">
-                        <input class="form-check-input" type="checkbox" name="ban_videos">
+                        <input class="form-check-input" type="checkbox" name="ban_videos" />
                         <label class="form-check-label" for="ban_videos">
                             {{ __('Ban user videos') }} (<span x-text="user.videos"></span>)
                         </label>
                     </div>
                     <div class="form-check mb-3" x-show="user.comments > 0">
-                        <input class="form-check-input" type="checkbox" name="ban_comments">
+                        <input class="form-check-input" type="checkbox" name="ban_comments" />
                         <label class="form-check-label" for="ban_comments">
                             {{ __('Ban user comments') }} (<span x-text="user.comments"></span>)
                         </label>
@@ -29,8 +29,7 @@
                 <div class="modal-footer d-flex justify-content-between">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('Cancel') }}</button>
                     <button type="submit" class="btn btn-danger">
-                        <i class="fa-solid fa-ban"></i> &nbsp
-                        {{ __('Ban user') }}
+                        <i class="fa-solid fa-ban"></i> &nbsp {{ __('Ban user') }}
                     </button>
                 </div>
             </form>

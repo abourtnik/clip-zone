@@ -6,11 +6,20 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="card mb-3 border-dark bg-light-dark">
+                <div class="card border-dark bg-light-dark mb-3">
                     <div class="row g-0">
                         <div class="col-4">
-                            <img x-show="video.poster" :src="video.poster" class="img-fluid rounded-start h-100" :alt="`${video.title} thumbnail`" style="object-fit: cover;">
-                            <div x-show.important="!video.poster" class="bg-secondary text-white d-flex justify-content-center align-items-center w-100 h-100">
+                            <img
+                                x-show="video.poster"
+                                :src="video.poster"
+                                class="img-fluid rounded-start h-100"
+                                :alt="`${video.title} thumbnail`"
+                                style="object-fit: cover"
+                            />
+                            <div
+                                x-show.important="! video.poster"
+                                class="bg-secondary d-flex justify-content-center align-items-center h-100 w-100 text-white"
+                            >
                                 <i class="fa-solid fa-image fa-2x"></i>
                             </div>
                         </div>
@@ -24,7 +33,9 @@
                 </div>
                 <div class="alert alert-danger">
                     <p class="fw-bold">{{ __('Deleting video is permanent and can\'t be undone') }}</p>
-                    <p>{{ __('The deletion of a video automatically leads to the deletion of comments as well as related interactions') }}</p>
+                    <p>
+                        {{ __('The deletion of a video automatically leads to the deletion of comments as well as related interactions') }}
+                    </p>
                     <ul>
                         <li x-text="video.comments"></li>
                         <li x-text="video.likes"></li>
@@ -32,10 +43,17 @@
                     </ul>
                 </div>
             </div>
-            <div class="modal-footer d-flex" :class="{ 'justify-content-between': video.canDownload, 'justify-content-end': !video.canDownload }">
-                <a :download="video.slug" :href="video.download" class="btn btn-info text-white" x-show="video.canDownload">
-                    <i class="fa-solid fa-download"></i> &nbsp;
-                    {{ __('Download video') }}
+            <div
+                class="modal-footer d-flex"
+                :class="{ 'justify-content-between': video.canDownload, 'justify-content-end': ! video.canDownload }"
+            >
+                <a
+                    :download="video.slug"
+                    :href="video.download"
+                    class="btn btn-info text-white"
+                    x-show="video.canDownload"
+                >
+                    <i class="fa-solid fa-download"></i> &nbsp; {{ __('Download video') }}
                 </a>
                 <div class="d-flex gap-1">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('Cancel') }}</button>
@@ -43,8 +61,7 @@
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger">
-                            <i class="fa-solid fa-trash"></i> &nbsp;
-                            {{ __('Delete video') }}
+                            <i class="fa-solid fa-trash"></i> &nbsp; {{ __('Delete video') }}
                         </button>
                     </form>
                 </div>

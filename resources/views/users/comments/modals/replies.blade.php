@@ -5,8 +5,7 @@
                 <h5 class="modal-title">All Replies</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body bg-light">
-            </div>
+            <div class="modal-body bg-light"></div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
@@ -15,11 +14,11 @@
 </div>
 
 <script>
-    document.getElementById('comment_replies').addEventListener('show.bs.modal', event => {
-        const button = event.relatedTarget
+    document.getElementById('comment_replies').addEventListener('show.bs.modal', (event) => {
+        const button = event.relatedTarget;
         const id = button.dataset.id;
         const video = button.dataset.video;
 
         event.target.querySelector('.modal-body').innerHTML = `<user-replies comment="${id}" video="${video}"/>`;
-    })
+    });
 </script>

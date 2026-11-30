@@ -1,22 +1,22 @@
 <div x-data="{ filters: window.innerWidth > 992 }">
-    <button class="btn btn-primary btn-sm d-flex d-lg-none align-items-center gap-2 mb-3" @click="filters = !filters">
+    <button class="btn btn-primary btn-sm d-flex d-lg-none align-items-center mb-3 gap-2" @click="filters = ! filters">
         <i class="fa-solid fa-filter"></i>
         <span>{{ __('Filters') }}</span>
-        <i class="fa-solid fa-chevron-down" x-show.important="!filters" ></i>
-        <i class="fa-solid fa-chevron-up" x-show.important="filters" ></i>
+        <i class="fa-solid fa-chevron-down" x-show.important="! filters"></i>
+        <i class="fa-solid fa-chevron-up" x-show.important="filters"></i>
     </button>
 
-    <?php if ($showStart): ?>
-        <?= Form::open($formOptions) ?>
-    <?php endif; ?>
+    <?php if ($showStart) { ?>
+    <?= Form::open($formOptions) ?>
+    <?php } ?>
 
-    <?php if ($showFields): ?>
-        <?php foreach ($fields as $field): ?>
-            <?php if( ! in_array($field->getName(), $exclude) ) { ?>
-                <?= $field->render() ?>
-            <?php } ?>
-        <?php endforeach; ?>
-    <?php endif; ?>
+    <?php if ($showFields) { ?>
+    <?php foreach ($fields as $field) { ?>
+    <?php if (! in_array($field->getName(), $exclude)) { ?>
+    <?= $field->render() ?>
+    <?php } ?>
+    <?php } ?>
+    <?php } ?>
 
     <div class="btn-group col-auto">
         <button type="submit" class="btn btn-outline-secondary" title="{{ __('Search') }}">
@@ -27,7 +27,7 @@
         </a>
     </div>
 
-    <?php if ($showEnd): ?>
-        <?= Form::close() ?>
-    <?php endif; ?>
+    <?php if ($showEnd) { ?>
+    <?= Form::close() ?>
+    <?php } ?>
 </div>

@@ -10,8 +10,7 @@
                 <form id="form-cancel" method="POST" action="">
                     @csrf
                     <button type="submit" class="btn btn-danger">
-                        <i class="fa-solid fa-ban"></i> &nbsp;
-                        {{ __('Cancel report') }}
+                        <i class="fa-solid fa-ban"></i> &nbsp; {{ __('Cancel report') }}
                     </button>
                 </form>
             </div>
@@ -20,11 +19,11 @@
 </div>
 
 <script>
-    document.getElementById('cancel-report').addEventListener('show.bs.modal', event => {
-        const button = event.relatedTarget
+    document.getElementById('cancel-report').addEventListener('show.bs.modal', (event) => {
+        const button = event.relatedTarget;
 
         const route = button.dataset.route;
 
         document.getElementById('form-cancel').setAttribute('action', route);
-    })
+    });
 </script>

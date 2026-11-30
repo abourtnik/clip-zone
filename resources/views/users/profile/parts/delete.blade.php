@@ -1,9 +1,9 @@
 <div class="row align-items-start my-3">
-    <div class="col-12 col-xl-4">
+    <div class="col-xl-4 col-12">
         <h2 class="text-danger">{{ __('Delete Account') }}</h2>
         <p class="text-muted">{{ __('Permanently delete your account') }}</p>
     </div>
-    <div class="col-12 col-xl-8">
+    <div class="col-xl-8 col-12">
         <div class="card shadow-soft my-3">
             <div class="card-body">
                 <div class="alert alert-danger fw-bold">

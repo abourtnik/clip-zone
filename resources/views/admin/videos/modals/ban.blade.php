@@ -6,12 +6,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="mb-2 p-2 tw:bg-gray-300 text-black">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <img style="width: 120px;height: 68px" :src="video.poster" :alt="`${video.title} poster`">
+                <div class="tw:bg-gray-300 mb-2 p-2 text-black">
+                    <div class="d-flex align-items-center mb-2 gap-2">
+                        <img style="width: 120px; height: 68px" :src="video.poster" :alt="`${video.title} poster`" />
                         <div>
-                            <small  x-text="video.title"></small>
-                            <div class="text-muted video_infos text-sm mt-1" x-text="video.infos"></div>
+                            <small x-text="video.title"></small>
+                            <div class="text-muted video_infos mt-1 text-sm" x-text="video.infos"></div>
                         </div>
                     </div>
                 </div>
@@ -21,8 +21,7 @@
                 <form method="POST" :action="video.route">
                     @csrf
                     <button type="submit" class="btn btn-danger">
-                        <i class="fa-solid fa-ban"></i> &nbsp;
-                        {{ __('Ban video') }}
+                        <i class="fa-solid fa-ban"></i> &nbsp; {{ __('Ban video') }}
                     </button>
                 </form>
             </div>

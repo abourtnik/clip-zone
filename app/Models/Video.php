@@ -42,6 +42,7 @@ class Video extends Model implements Likeable, Reportable
 
     /** @use HasFactory<VideoFactory> */
     use HasFactory;
+
     use HasLike;
     use HasReport;
     use Searchable;

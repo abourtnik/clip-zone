@@ -18,6 +18,7 @@ class View extends Model
 
     /** @use HasFactory<ViewFactory> */
     use HasFactory;
+
     use SoftDeletes;
 
     protected $guarded = ['id'];

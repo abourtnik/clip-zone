@@ -48,12 +48,13 @@ use Symfony\Component\Intl\Countries;
 class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail, Reportable
 {
     use Billable;
-
     use CanResetPassword;
     use Filterable;
     use HasApiTokens;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory;
+
     use HasRelationships;
     use HasReport;
     use Impersonate;
