@@ -24,7 +24,7 @@ class TranscriptionWebhookController extends Controller
             ->where('provider_id', $data['transcript_id'])
             ->first();
 
-        if (! $subtitle || in_array($subtitle->status, [SubtitleStatus::GENERATED, SubtitleStatus::ERROR])) {
+        if (!$subtitle || in_array($subtitle->status, [SubtitleStatus::GENERATED, SubtitleStatus::ERROR])) {
             return response()->noContent();
         }
 

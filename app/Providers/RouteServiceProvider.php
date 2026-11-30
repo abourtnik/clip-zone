@@ -78,13 +78,13 @@ class RouteServiceProvider extends ServiceProvider
 
             $type = $route->parameter('type');
 
-            if (! in_array($type, $allowedTypes)) {
+            if (!in_array($type, $allowedTypes)) {
                 abort(404, "Invalid type: $type");
             }
 
             $modelClass = 'App\\Models\\'.Str::studly($type);
 
-            if (! class_exists($modelClass)) {
+            if (!class_exists($modelClass)) {
                 abort(404, "Model class $modelClass does not exist.");
             }
 

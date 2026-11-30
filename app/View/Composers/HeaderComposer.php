@@ -14,7 +14,7 @@ class HeaderComposer
     {
         $view->with([
             'unread_notifications' => Auth::user()?->unreadNotifications->count(),
-            'show_sidebar' => ! in_array(request()->route()?->getName(), ['video.show', 'pages.premium']),
+            'show_sidebar' => !in_array(request()->route()?->getName(), ['video.show', 'pages.premium']),
         ]);
     }
 }

@@ -41,7 +41,7 @@ class SidebarComposer
 
     private function showSidebar(): bool
     {
-        return ! in_array(request()->route()?->getName(), ['video.show', 'pages.premium']);
+        return !in_array(request()->route()?->getName(), ['video.show', 'pages.premium']);
     }
 
     private function getAuthUserSubscriptions(): Collection

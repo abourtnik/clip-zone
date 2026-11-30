@@ -13,7 +13,7 @@ trait MustVerifyPhone
      */
     public function hasVerifiedPhone(): bool
     {
-        return ! is_null($this->phone_verified_at);
+        return !is_null($this->phone_verified_at);
     }
 
     /**
@@ -69,7 +69,7 @@ trait MustVerifyPhone
      */
     public function waitForPhoneCode(): bool
     {
-        return ! is_null($this->getPhoneCodeVerification());
+        return !is_null($this->getPhoneCodeVerification());
     }
 
     public function jsonPhone(): false|string

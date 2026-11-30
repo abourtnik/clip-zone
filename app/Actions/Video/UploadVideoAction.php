@@ -73,7 +73,7 @@ final class UploadVideoAction
     {
         $transcriptionService = app(TranscriptionContract::class);
 
-        if (! $transcriptionService->shouldCreateDefaultSubtitle($video->user)) {
+        if (!$transcriptionService->shouldCreateDefaultSubtitle($video->user)) {
             return;
         }
 

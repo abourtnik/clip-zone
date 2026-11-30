@@ -10,7 +10,7 @@ class SubscriptionController extends Controller
 {
     public function index(): View
     {
-        if (! Auth::check()) {
+        if (!Auth::check()) {
             return view('subscription.index');
         }
 

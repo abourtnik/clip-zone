@@ -71,6 +71,6 @@ class AssemblyAIProvider implements TranscriptionContract
 
     public function shouldCreateDefaultSubtitle(User $user): bool
     {
-        return ! $user->is_admin;
+        return !$user->is_admin;
     }
 }

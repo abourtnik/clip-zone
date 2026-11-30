@@ -31,7 +31,7 @@ class PerformSearch
         $this->filters = $filters;
         $this->q = $searchRequest->validated('q');
 
-        if (! $this->q) {
+        if (!$this->q) {
             return view('pages.search', [
                 'search' => $this->q,
                 'results' => collect(),

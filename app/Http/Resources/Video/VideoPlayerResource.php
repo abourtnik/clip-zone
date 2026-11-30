@@ -36,8 +36,8 @@ class VideoPlayerResource extends JsonResource
         $user = Auth::user();
 
         return $this->show_ad
-            && ! $user?->is_premium
-            && ! $user?->is_admin
+            && !$user?->is_premium
+            && !$user?->is_admin
             && $this->status === VideoStatus::PUBLIC;
     }
 }

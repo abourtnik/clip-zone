@@ -87,7 +87,7 @@ class ShowVideoAction
             ->withCount('videos')
             ->first();
 
-        if (! $playlist) {
+        if (!$playlist) {
             return null;
         }
 

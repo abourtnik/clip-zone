@@ -46,7 +46,7 @@ class UserPolicy
      */
     public function report(User $user, User $model): Response|bool
     {
-        return $user->isNot($model) && $model->is_active && ! $model->isReportedByUser($user)
+        return $user->isNot($model) && $model->is_active && !$model->isReportedByUser($user)
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to report this user');
     }
@@ -56,7 +56,7 @@ class UserPolicy
      */
     public function ban(User $user, User $model): Response|bool
     {
-        return ! $model->is_premium && ! $model->is_admin && ! $model->is_banned && ! $model->trashed();
+        return !$model->is_premium && !$model->is_admin && !$model->is_banned && !$model->trashed();
     }
 
     /**
@@ -82,7 +82,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): Response|bool
     {
-        return ! $model->is_premium && ! $model->is_admin && ! $model->trashed();
+        return !$model->is_premium && !$model->is_admin && !$model->trashed();
     }
 
     /**

@@ -35,7 +35,7 @@ class PremiumEarningsChart
 
     private function data(): array
     {
-        if (! $this->firstTransactionDate) {
+        if (!$this->firstTransactionDate) {
             return [];
         }
 
@@ -74,7 +74,7 @@ class PremiumEarningsChart
 
     private function labels(): array
     {
-        if (! $this->firstTransactionDate) {
+        if (!$this->firstTransactionDate) {
             return [];
         }
 

@@ -19,11 +19,11 @@ class StripEmptyParams
     {
         $query = $request->query();
 
-        if (! $query || $this->inExceptArray($request)) {
+        if (!$query || $this->inExceptArray($request)) {
             return $next($request);
         }
 
-        $cleanQuery = array_filter($query, fn ($value) => ! is_null($value));
+        $cleanQuery = array_filter($query, fn ($value) => !is_null($value));
 
         if (count($query) === count($cleanQuery)) {
             return $next($request);

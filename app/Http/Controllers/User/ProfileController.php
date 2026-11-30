@@ -37,7 +37,7 @@ class ProfileController
 
         $user->update($validated);
 
-        if ($request->string('email')->isNotEmpty() && ! $request->string('email')->is($user->email) && ! $user->getTemporaryEmailForVerification()) {
+        if ($request->string('email')->isNotEmpty() && !$request->string('email')->is($user->email) && !$user->getTemporaryEmailForVerification()) {
             EmailUpdated::dispatch($request->string('email'));
         }
 

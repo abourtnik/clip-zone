@@ -21,7 +21,7 @@ class VideoMetadata
 
     private static function getFFProbe()
     {
-        if (! isset(self::$FFProbe)) {
+        if (!isset(self::$FFProbe)) {
             self::$FFProbe = FFProbe::create([
                 'ffprobe.binaries' => '/usr/bin/ffprobe',
             ]);
@@ -32,7 +32,7 @@ class VideoMetadata
 
     private static function getFFMpeg()
     {
-        if (! isset(self::$FFMpeg)) {
+        if (!isset(self::$FFMpeg)) {
             self::$FFMpeg = FFMpeg::create([
                 'ffmpeg.binaries' => '/usr/bin/ffmpeg',
                 'ffprobe.binaries' => '/usr/bin/ffprobe',

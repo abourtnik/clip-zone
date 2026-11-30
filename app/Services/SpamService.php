@@ -30,7 +30,7 @@ class SpamService
 
         return collect($words)
             ->map(fn (string $word) => trim($word))
-            ->filter(fn (string $word) => ! empty($word))
+            ->filter(fn (string $word) => !empty($word))
             ->toArray();
     }
 
@@ -42,7 +42,7 @@ class SpamService
 
         return collect($words)
             ->map(fn (string $word) => trim($word))
-            ->filter(fn (string $word) => ! empty($word))
+            ->filter(fn (string $word) => !empty($word))
             ->toArray();
     }
 

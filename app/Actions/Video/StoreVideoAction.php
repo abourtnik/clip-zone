@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Actions\Video;
 
+use App\Actions\Thumbnail\SaveThumbnailAction;
 use App\Enums\VideoStatus;
 use App\Http\Requests\Video\StoreVideoRequest;
 use App\Models\Playlist;
 use App\Models\Video;
-use App\Services\ThumbnailService;
 use Carbon\CarbonInterface;
 
 readonly class StoreVideoAction
 {
     public function __construct(
-        private DispatchVideoPublished $dispatchVideoPublished
+        private DispatchVideoPublished $dispatchVideoPublished,
+        private SaveThumbnailAction $saveThumbnailAction
     ) {}
 
     public function execute(StoreVideoRequest $request, Video $video): void
@@ -31,7 +32,11 @@ readonly class StoreVideoAction
 
         $this->syncPlaylists($video, $request->array('playlists'));
 
-        ThumbnailService::save($request);
+        $this->saveThumbnailAction->execute(
+            $video,
+            $request->file('thumbnail_file'),
+            $request->input('thumbnail')
+        );
     }
 
     private function determinePublishedAt(StoreVideoRequest $request): ?CarbonInterface

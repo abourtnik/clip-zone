@@ -14,7 +14,7 @@ class IsPremium
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! Auth::user()->is_premium) {
+        if (!Auth::user()->is_premium) {
             return redirect()
                 ->route('pages.premium');
         }

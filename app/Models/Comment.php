@@ -90,7 +90,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isReply(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! is_null($this->parent_id)
+            get: fn () => !is_null($this->parent_id)
         );
     }
 
@@ -104,7 +104,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isBanned(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! is_null($this->banned_at)
+            get: fn () => !is_null($this->banned_at)
         );
     }
 
@@ -132,7 +132,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! $this->is_banned
+            get: fn () => !$this->is_banned
         );
     }
 

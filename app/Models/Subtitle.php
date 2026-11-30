@@ -42,7 +42,7 @@ class Subtitle extends Model
      */
     protected function fileUrl(): Attribute
     {
-        return Attribute::get(fn () => ! is_null($this->file)
+        return Attribute::get(fn () => !is_null($this->file)
             ? route('video.subtitles', ['video' => $this->video, 'subtitle' => $this])
             : null
         );
@@ -50,7 +50,7 @@ class Subtitle extends Model
 
     protected function downloadUrl(): Attribute
     {
-        return Attribute::get(fn () => ! is_null($this->file)
+        return Attribute::get(fn () => !is_null($this->file)
             ? route('video.subtitles', ['video' => $this->video, 'subtitle' => $this, 'download' => true])
             : null
         );
@@ -78,7 +78,7 @@ class Subtitle extends Model
 
     protected function fileName(): Attribute
     {
-        return Attribute::get(fn () => ! is_null($this->file)
+        return Attribute::get(fn () => !is_null($this->file)
             ? $this->name.'.vtt'
             : null
         );

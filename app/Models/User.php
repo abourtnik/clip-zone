@@ -292,14 +292,14 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->hasVerifiedEmail() && ! $this->is_banned && ! $this->trashed()
+            get: fn () => $this->hasVerifiedEmail() && !$this->is_banned && !$this->trashed()
         );
     }
 
     protected function isBanned(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! is_null($this->banned_at)
+            get: fn () => !is_null($this->banned_at)
         );
     }
 
@@ -320,7 +320,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     protected function isPremium(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! is_null($this->premium_subscription) && $this->premium_subscription->is_active
+            get: fn () => !is_null($this->premium_subscription) && $this->premium_subscription->is_active
         );
     }
 
@@ -415,7 +415,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
 
     public function canBeImpersonated(): bool
     {
-        return ! $this->is_admin && ! $this->trashed();
+        return !$this->is_admin && !$this->trashed();
     }
 
     /**

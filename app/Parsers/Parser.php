@@ -9,13 +9,13 @@ class Parser
         $parsedString = htmlspecialchars($string);
 
         foreach ($parsers as $parser) {
-            if (! is_string($parser) || ! class_exists($parser)) {
+            if (!is_string($parser) || !class_exists($parser)) {
                 throw new \InvalidArgumentException('Invalid parser :'.$parser);
             }
 
             $parserClass = new $parser;
 
-            if (! $parserClass instanceof Parseable) {
+            if (!$parserClass instanceof Parseable) {
                 throw new \InvalidArgumentException('Parser '.$parser.' must implement '.Parseable::class.' interface');
             }
 

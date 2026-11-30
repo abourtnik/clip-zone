@@ -67,7 +67,7 @@ class VideoPolicy
      */
     public function download(User $user, Video $video): Response|bool
     {
-        if (! $video->is_uploaded) {
+        if (!$video->is_uploaded) {
             return false;
         }
 
@@ -131,7 +131,7 @@ class VideoPolicy
      */
     public function update(User $user, Video $video): Response|bool
     {
-        return $video->user()->is($user) && ! $video->is_banned && ! $video->is_failed
+        return $video->user()->is($user) && !$video->is_banned && !$video->is_failed
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to edit this video');
     }
@@ -151,14 +151,14 @@ class VideoPolicy
      */
     public function report(User $user, Video $video): Response|bool
     {
-        return $video->user()->isNot($user) && $video->is_public && ! $video->isReportedByUser($user)
+        return $video->user()->isNot($user) && $video->is_public && !$video->isReportedByUser($user)
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to report this video');
     }
 
     public function ban(User $user, Video $video): Response|bool
     {
-        return ! $video->is_banned && ! $video->trashed();
+        return !$video->is_banned && !$video->trashed();
     }
 
     /**
@@ -197,7 +197,7 @@ class VideoPolicy
      */
     public function pin(User $user, Video $video): Response|bool
     {
-        return $video->user->is($user) && $video->is_active && ! $video->is_pinned
+        return $video->user->is($user) && $video->is_active && !$video->is_pinned
             ? Response::allow()
             : Response::denyWithStatus(403);
     }

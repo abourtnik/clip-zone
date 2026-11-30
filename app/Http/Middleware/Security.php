@@ -25,7 +25,7 @@ class Security
         $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
         foreach ($this->exceptIframe as $except) {
-            if (! $request->is($except)) {
+            if (!$request->is($except)) {
                 $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
             }
         }

@@ -38,7 +38,7 @@ class SubtitlePolicy
      */
     public function create(User $user, Video $video): Response|bool
     {
-        return $video->is_uploaded && ! $video->is_banned && $video->user()->is($user)
+        return $video->is_uploaded && !$video->is_banned && $video->user()->is($user)
             ? Response::allow()
             : Response::denyWithStatus(403);
     }
@@ -55,7 +55,7 @@ class SubtitlePolicy
      */
     public function update(User $user, Subtitle $subtitle): Response|bool
     {
-        return $subtitle->video->user->is($user) && ! $subtitle->video->is_banned && $subtitle->is_uploaded
+        return $subtitle->video->user->is($user) && !$subtitle->video->is_banned && $subtitle->is_uploaded
             ? Response::allow()
             : Response::denyWithStatus(403);
     }
@@ -65,7 +65,7 @@ class SubtitlePolicy
      */
     public function toggle(User $user, Subtitle $subtitle): Response|bool
     {
-        return $subtitle->video->user->is($user) && ! $subtitle->video->is_banned && $subtitle->is_available
+        return $subtitle->video->user->is($user) && !$subtitle->video->is_banned && $subtitle->is_available
             ? Response::allow()
             : Response::denyWithStatus(403);
     }
@@ -75,7 +75,7 @@ class SubtitlePolicy
      */
     public function delete(User $user, Subtitle $subtitle): Response|bool
     {
-        return $subtitle->video->user->is($user) && ! $subtitle->video->is_banned && $subtitle->is_uploaded
+        return $subtitle->video->user->is($user) && !$subtitle->video->is_banned && $subtitle->is_uploaded
             ? Response::allow()
             : Response::denyWithStatus(404);
     }

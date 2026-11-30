@@ -50,7 +50,7 @@ class CommentResource extends JsonResource
             ]),
             'is_reply' => $this->is_reply,
             'parent_id' => $this->whenNotNull($this->parent_id),
-            $this->mergeWhen(! $this->is_reply, [
+            $this->mergeWhen(!$this->is_reply, [
                 'is_pinned' => $this->is_pinned,
                 'has_replies' => $this->resource->total_replies > 0,
                 'replies_count' => $this->resource->total_replies,
@@ -64,7 +64,7 @@ class CommentResource extends JsonResource
                 ]),
             ]),
             'reported_at' => $this->when($this->resource->reportByAuthUser, fn () => $this->reportByAuthUser->created_at->diffForHumans()),
-            'replies' => $this->when(! $this->is_reply && $this->resource->total_replies > 0, function () {
+            'replies' => $this->when(!$this->is_reply && $this->resource->total_replies > 0, function () {
                 return [
                     'data' => CommentResource::collection($this->replies),
                     'next_page' => $this->when($this->replies->count() < $this->resource->total_replies, 2, null),

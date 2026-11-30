@@ -2,17 +2,18 @@
 
 namespace App\Actions\Video;
 
+use App\Actions\Thumbnail\SaveThumbnailAction;
 use App\Enums\VideoStatus;
 use App\Http\Requests\Video\UpdateVideoRequest;
 use App\Models\Playlist;
 use App\Models\Video;
-use App\Services\ThumbnailService;
 use Carbon\CarbonInterface;
 
 readonly class UpdateVideoAction
 {
     public function __construct(
-        private DispatchVideoPublished $dispatchVideoPublished
+        private DispatchVideoPublished $dispatchVideoPublished,
+        private SaveThumbnailAction $saveThumbnailAction
     ) {}
 
     public function execute(UpdateVideoRequest $request, Video $video): void
@@ -29,7 +30,11 @@ readonly class UpdateVideoAction
 
         $this->syncPlaylists($video, $request->array('playlists'));
 
-        ThumbnailService::save($request);
+        $this->saveThumbnailAction->execute(
+            $video,
+            $request->file('thumbnail_file'),
+            $request->input('thumbnail')
+        );
     }
 
     private function determineScheduledAt(UpdateVideoRequest $request): ?string
@@ -66,7 +71,7 @@ readonly class UpdateVideoAction
         foreach ($playlistIds as $playlist_id) {
             $playlist = $playlists->where('id', $playlist_id)->first();
 
-            if (! $playlist) {
+            if (!$playlist) {
                 continue;
             }
 

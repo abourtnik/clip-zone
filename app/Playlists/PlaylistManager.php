@@ -21,7 +21,7 @@ class PlaylistManager
      */
     public static function get(CustomPlaylistType $type): CustomPlaylist
     {
-        if (! isset(static::$types[$type->value])) {
+        if (!isset(static::$types[$type->value])) {
             throw new \InvalidArgumentException("Unknown playlist type: {$type->value}");
         }
 

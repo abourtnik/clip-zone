@@ -12,7 +12,7 @@ final class DeleteVideoAction
 {
     public function execute(Video $video): void
     {
-        if (! $this->shouldForceDelete($video)) {
+        if (!$this->shouldForceDelete($video)) {
             $video->delete();
 
             return;

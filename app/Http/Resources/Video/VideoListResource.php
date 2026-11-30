@@ -22,11 +22,11 @@ class VideoListResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $isPrivate = $this->user->isNot(Auth::user()) && ! $this->is_public;
+        $isPrivate = $this->user->isNot(Auth::user()) && !$this->is_public;
 
         return [
             'id' => $this->id,
-            $this->mergeWhen(! $isPrivate, [
+            $this->mergeWhen(!$isPrivate, [
                 'uuid' => $this->uuid,
                 'title' => $this->title,
                 'short_title' => $this->short_title,

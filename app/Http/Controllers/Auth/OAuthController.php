@@ -34,7 +34,7 @@ class OAuthController
 
         $user = Socialite::driver($service)->user();
 
-        if (! $user->getEmail()) {
+        if (!$user->getEmail()) {
             return redirect()->route($route)->with(['error' => __('Please agree to give your email')]);
         }
 
@@ -123,7 +123,7 @@ class OAuthController
 
     private function downloadAvatar(User $user, ?string $avatar): void
     {
-        if (! $avatar) {
+        if (!$avatar) {
             return;
         }
 

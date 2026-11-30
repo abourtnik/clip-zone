@@ -42,7 +42,7 @@ class Subscription extends Model
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! $this->is_canceled && ! $this->is_unpaid
+            get: fn () => !$this->is_canceled && !$this->is_unpaid
         );
     }
 
@@ -56,7 +56,7 @@ class Subscription extends Model
     protected function isTrialCanceled(): Attribute
     {
         return Attribute::make(
-            get: fn () => ! is_null($this->ends_at)
+            get: fn () => !is_null($this->ends_at)
         );
     }
 

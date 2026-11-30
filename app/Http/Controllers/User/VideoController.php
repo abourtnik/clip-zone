@@ -48,7 +48,7 @@ class VideoController extends Controller
         // Refresh video data to get real uploaded_at
         $video->refresh();
 
-        if (! $video->is_draft) {
+        if (!$video->is_draft) {
             return redirect()->route('user.videos.edit', $video);
         }
 

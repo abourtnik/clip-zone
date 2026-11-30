@@ -30,7 +30,7 @@ class CommentPolicy
     {
         return ($video->is_public && $video->allow_comments) || $video->user()->is($user)
             ? Response::allow()
-            : Response::denyWithStatus(404, ! $video->is_public ? 'This video is private' : 'Comments are turned off');
+            : Response::denyWithStatus(404, !$video->is_public ? 'This video is private' : 'Comments are turned off');
     }
 
     /**
@@ -56,7 +56,7 @@ class CommentPolicy
     {
         return ($video->is_public && $video->allow_comments) || $video->user()->is($user)
             ? Response::allow()
-            : Response::denyWithStatus(404, ! $video->is_public ? 'This video is private' : 'Comments are turned off');
+            : Response::denyWithStatus(404, !$video->is_public ? 'This video is private' : 'Comments are turned off');
     }
 
     /**
@@ -84,14 +84,14 @@ class CommentPolicy
      */
     public function report(User $user, Comment $comment): Response|bool
     {
-        return $comment->video->is_public && $comment->user->isNot($user) && ! $comment->is_banned && ! $comment->reportByAuthUser
+        return $comment->video->is_public && $comment->user->isNot($user) && !$comment->is_banned && !$comment->reportByAuthUser
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to report this comment');
     }
 
     public function ban(User $user, Comment $comment): bool
     {
-        return ! $comment->is_banned && ! $comment->trashed();
+        return !$comment->is_banned && !$comment->trashed();
     }
 
     /**
@@ -109,7 +109,7 @@ class CommentPolicy
      */
     public function pin(User $user, Comment $comment): Response|bool
     {
-        return $comment->video->user->is($user) && ! $comment->is_reply
+        return $comment->video->user->is($user) && !$comment->is_reply
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to pin this comment');
     }
@@ -122,7 +122,7 @@ class CommentPolicy
         return
             $comment->video->pinned_comment->is($comment) &&
             $comment->video->user->is($user) &&
-            ! $comment->is_reply
+            !$comment->is_reply
                 ? Response::allow()
                 : Response::denyWithStatus(403, 'You are not authorized to unpin this comment');
     }

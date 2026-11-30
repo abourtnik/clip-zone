@@ -13,7 +13,7 @@ class SearchEventSubscriber
      */
     public function handleSearchPerformed(SearchPerformed $event): void
     {
-        if (! Auth::user()?->is_admin) {
+        if (!Auth::user()?->is_admin) {
             Search::query()->create([
                 'user_id' => Auth::user()?->id,
                 'query' => $event->query,

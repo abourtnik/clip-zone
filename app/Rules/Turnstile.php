@@ -10,7 +10,7 @@ class Turnstile implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (! config('services.turnstile.enabled')) {
+        if (!config('services.turnstile.enabled')) {
             return;
         }
 
@@ -23,7 +23,7 @@ class Turnstile implements ValidationRule
             ]
         );
 
-        if (! $response->successful() || ! $response->json('success')) {
+        if (!$response->successful() || !$response->json('success')) {
             $fail(__('Anti-bot verification failed; please try again'));
         }
     }

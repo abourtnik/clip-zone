@@ -54,7 +54,7 @@ class SubtitlesController extends Controller
 
     public function toggle(ToggleSubtitleRequest $request, Video $video, Subtitle $subtitle): SubtitleListResource
     {
-        $subtitle->update(['is_enabled' => ! $subtitle->is_enabled]);
+        $subtitle->update(['is_enabled' => !$subtitle->is_enabled]);
 
         return new SubtitleListResource($subtitle);
     }
