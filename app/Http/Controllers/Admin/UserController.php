@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\GenerateExport;
 use App\Enums\VideoStatus;
 use App\Events\User\UserBanned;
 use App\Exports\UsersExport;
 use App\Models\User;
 use App\Notifications\Account\DeleteAccount;
-use App\Services\ExportService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,9 +82,9 @@ class UserController
         return redirect(url()->previous());
     }
 
-    public function export(Request $request, ExportService $exportService): RedirectResponse
+    public function export(Request $request, GenerateExport $generateExport): RedirectResponse
     {
-        $exportService->generate(UsersExport::class, $request->query());
+        $generateExport->execute($request->user(), UsersExport::class, $request->query());
 
         return redirect()
             ->route('admin.users.index', $request->query())

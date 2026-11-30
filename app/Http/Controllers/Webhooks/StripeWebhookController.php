@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Webhooks;
 
+use App\Actions\GenerateInvoice;
 use App\Http\Controllers\Controller;
 use App\Models\Plan;
 use App\Models\Subscription;
@@ -11,7 +12,6 @@ use App\Notifications\Premium\Cancel;
 use App\Notifications\Premium\Invoice;
 use App\Notifications\Premium\Unpaid;
 use App\Notifications\Premium\Welcome;
-use App\Services\InvoiceService;
 use App\Services\StripeService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Log;
 class StripeWebhookController extends Controller
 {
     public function __construct(
-        private readonly InvoiceService $invoiceService,
+        private readonly GenerateInvoice $generateInvoice,
         private readonly StripeService $stripeService
     ) {}
 
@@ -70,7 +70,7 @@ class StripeWebhookController extends Controller
             'vat_id' => $data['customer_tax_ids'] ? $data['customer_tax_ids'][0]['value'] : null,
         ]);
 
-        $this->invoiceService->generate($transaction);
+        $this->generateInvoice->execute($transaction);
 
         $user->notify(new Invoice($transaction));
 
