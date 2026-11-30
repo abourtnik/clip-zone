@@ -32,7 +32,7 @@
         <i class="fa-solid fa-eye-slash"></i>&nbsp;
         {{ __('Unlisted') }}
     </span>
-@elseif($video->is_planned)
+@elseif($video->is_scheduled)
     <span class="badge bg-warning">
         <i class="fa-solid fa-clock"></i>&nbsp;
         {{ __('Scheduled') }}

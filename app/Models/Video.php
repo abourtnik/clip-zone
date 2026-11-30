@@ -40,7 +40,12 @@ use App\Observers\VideoUserIndexObserver;
 class Video extends Model implements Likeable, Reportable
 {
     /** @use HasFactory<VideoFactory> */
-    use HasFactory, HasLike, HasReport, Filterable, Searchable, SoftDeletes;
+    use HasFactory;
+    use HasLike;
+    use HasReport;
+    use Filterable;
+    use Searchable;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -186,10 +191,10 @@ class Video extends Model implements Likeable, Reportable
         );
     }
 
-    protected function isPlanned(): Attribute
+    protected function isScheduled(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->status === VideoStatus::PLANNED
+            get: fn () => $this->status === VideoStatus::SCHEDULED
 
         );
     }
@@ -369,7 +374,7 @@ class Video extends Model implements Likeable, Reportable
     {
         return $query->whereIn('status', [VideoStatus::PRIVATE, VideoStatus::BANNED, VideoStatus::DRAFT, VideoStatus::FAILED])
             ->orWhere(function($query) {
-                $query->where('status', VideoStatus::PLANNED)
+                $query->where('status', VideoStatus::SCHEDULED)
                     ->where('scheduled_at', '>', now());
             })
             ->orWhereNull('uploaded_at');

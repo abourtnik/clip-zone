@@ -18,7 +18,7 @@
             </ul>
         </div>
     @endif
-    <div x-data="{status: @js((int) old('status', $video->status->value)), isPlanned: @js(VideoStatus::PLANNED->value)}">
+    <div x-data="{status: @js((int) old('status', $video->status->value)), isScheduled: @js(VideoStatus::SCHEDULED->value)}">
         <form
             action="{{ route('user.videos.store', $video) }}"
             method="POST"
@@ -30,7 +30,7 @@
                 <button type="submit" class="btn btn-success" x-data="{disabled: @js(!$video->is_uploaded)}" :disabled="disabled" @terminate.window="disabled = false">
                     <span x-show="@js(VideoStatus::publishable()).includes(status)">{{ __('Publish Video') }}</span>
                     <span x-show="status === @js(VideoStatus::PRIVATE->value)">{{ __('Save Video') }}</span>
-                    <span x-show="status === @js(VideoStatus::PLANNED->value)">{{ __('Schedule Video') }}</span>
+                    <span x-show="status === @js(VideoStatus::SCHEDULED->value)">{{ __('Schedule Video') }}</span>
                 </button>
             </div>
             @csrf
@@ -226,7 +226,7 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-6" x-show="status == isPlanned">
+                                    <div class="col-6" x-show="status == isScheduled">
                                         <label for="scheduled_at" class="form-label d-none">{{ __('Scheduled At') }}</label>
                                         <input
                                             class="form-control"
@@ -234,8 +234,8 @@
                                             id="scheduled_at"
                                             name="scheduled_at"
                                             min="{{now()->toDateTimeLocalString('minute')}}"
-                                            :required="status === isPlanned"
-                                            :disabled="status !== isPlanned"
+                                            :required="status === isScheduled"
+                                            :disabled="status !== isScheduled"
                                             value="{{old('scheduled_at')}}"
                                         >
                                     </div>
@@ -319,7 +319,7 @@
                 <button type="submit" class="btn btn-success" form="form-video" x-data="{disabled: @js(!$video->is_uploaded)}" :disabled="disabled" @terminate.window="disabled = false">
                     <span x-show="@js(VideoStatus::publishable()).includes(status)">{{ __('Publish Video') }}</span>
                     <span x-show="status === @js(VideoStatus::PRIVATE->value)">{{ __('Save Video') }}</span>
-                    <span x-show="status === @js(VideoStatus::PLANNED->value)">{{ __('Schedule Video') }}</span>
+                    <span x-show="status === @js(VideoStatus::SCHEDULED->value)">{{ __('Schedule Video') }}</span>
                 </button>
             </div>
         </div>

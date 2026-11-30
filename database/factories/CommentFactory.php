@@ -2,12 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 use App\Models\Comment;
 
 /**
  * @extends Factory<Comment>
+ *
+ * @method static forUser(?User $user = null)
  */
 class CommentFactory extends Factory
 {

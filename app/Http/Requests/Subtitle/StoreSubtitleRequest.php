@@ -45,8 +45,7 @@ class StoreSubtitleRequest extends FormRequest
                         ->where(fn (Builder $query) => $query
                             ->where('video_id', $video->id)
                             ->where('is_enabled', true)
-                        )
-                        ->withoutTrashed(),
+                        ),
                 ]),
             ],
             'file' => [

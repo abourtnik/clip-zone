@@ -7,6 +7,7 @@ use App\Enums\PlaylistStatus;
 use App\Models\Pivots\FavoritePlaylist;
 use App\Models\Pivots\PlaylistVideo;
 use App\Models\Traits\Filterable;
+use Database\Factories\PlaylistFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,7 +21,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Playlist extends Model
 {
-    use HasFactory, Filterable, SoftDeletes;
+    /** @use HasFactory<PlaylistFactory> */
+    use HasFactory;
+    use Filterable;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 

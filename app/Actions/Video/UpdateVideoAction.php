@@ -35,7 +35,7 @@ readonly class UpdateVideoAction
     private function determineScheduledAt(UpdateVideoRequest $request): ?string
     {
         return match($request->integer('status')) {
-            VideoStatus::PLANNED->value => $request->date('scheduled_at'),
+            VideoStatus::SCHEDULED->value => $request->date('scheduled_at'),
             default => null,
         };
     }

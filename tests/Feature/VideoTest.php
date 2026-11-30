@@ -112,12 +112,12 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_created_planned_video() :void
+    public function test_created_scheduled_video() :void
     {
         $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
-                'status' => VideoStatus::PLANNED->value,
+                'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => Carbon::now()->addMinutes(30),
                 'thumbnail' => $this->thumbnail->id,
             ]
@@ -127,7 +127,7 @@ class VideoTest extends TestCase
 
         $updated = Video::all()->first();
 
-        $this->assertEquals(VideoStatus::PLANNED, $updated->status);
+        $this->assertEquals(VideoStatus::SCHEDULED, $updated->status);
         $this->assertNull($updated->published_at);
         $this->assertNotNull($updated->scheduled_at);
     }
@@ -207,7 +207,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_public_video_to_planned_video() :void
+    public function test_updated_public_video_to_scheduled_video() :void
     {
         $date = Carbon::now()->subMinute(1);
         $scheduled_at = Carbon::now()->addMinutes(30);
@@ -219,7 +219,7 @@ class VideoTest extends TestCase
         $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
             ...$video->toArray(),
             ...[
-                'status' => VideoStatus::PLANNED->value,
+                'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => $scheduled_at,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
             ]
@@ -229,7 +229,7 @@ class VideoTest extends TestCase
 
         $updated = Video::find($video->id);
 
-        $this->assertEquals(VideoStatus::PLANNED, $updated->status);
+        $this->assertEquals(VideoStatus::SCHEDULED, $updated->status);
         $this->assertTrue($date->is($updated->published_at));
         $this->assertTrue($scheduled_at->is($updated->scheduled_at));
     }
@@ -303,7 +303,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_private_video_to_planned_video() :void
+    public function test_updated_private_video_to_scheduled_video() :void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -314,7 +314,7 @@ class VideoTest extends TestCase
         $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
             ...$video->toArray(),
             ...[
-                'status' => VideoStatus::PLANNED->value,
+                'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => $scheduled_at,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
             ]
@@ -324,12 +324,12 @@ class VideoTest extends TestCase
 
         $updated = Video::find($video->id);
 
-        $this->assertEquals(VideoStatus::PLANNED, $updated->status);
+        $this->assertEquals(VideoStatus::SCHEDULED, $updated->status);
         $this->assertNull($updated->published_at);
         $this->assertTrue($updated->scheduled_at->is($scheduled_at));
     }
 
-    public function test_updated_planned_video_to_public_video() :void
+    public function test_updated_scheduled_video_to_public_video() :void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -354,7 +354,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_planned_video_to_private_video() :void
+    public function test_updated_scheduled_video_to_private_video() :void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -379,7 +379,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_planned_video_to_planned_video() :void
+    public function test_updated_scheduled_video_to_scheduled_video() :void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -390,7 +390,7 @@ class VideoTest extends TestCase
         $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
             ...$video->toArray(),
             ...[
-                'status' => VideoStatus::PLANNED->value,
+                'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => Carbon::now()->addMinutes(40),
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
             ]
@@ -400,7 +400,7 @@ class VideoTest extends TestCase
 
         $updated = Video::find($video->id);
 
-        $this->assertEquals(VideoStatus::PLANNED, $updated->status);
+        $this->assertEquals(VideoStatus::SCHEDULED, $updated->status);
         $this->assertNull($updated->published_at);
         $this->assertTrue($updated->scheduled_at->is(Carbon::now()->addMinutes(40)));
     }

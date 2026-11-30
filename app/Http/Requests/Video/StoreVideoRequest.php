@@ -63,7 +63,7 @@ class StoreVideoRequest extends FormRequest
                  Rule::in(VideoStatus::validStatus()),
             ],
             'scheduled_at' => [
-                Rule::excludeIf($this->integer('status') !== VideoStatus::PLANNED->value),
+                Rule::excludeIf($this->integer('status') !== VideoStatus::SCHEDULED->value),
                 'required',
                 'date',
                 'after:now'

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\SubtitleStatus;
+use Database\Factories\SubtitleFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,7 @@ use Symfony\Component\Intl\Languages;
  */
 class Subtitle extends Model
 {
+    /** @use HasFactory<SubtitleFactory> */
     use HasFactory;
 
     protected $guarded = ['id'];

@@ -10,7 +10,7 @@ enum VideoStatus : int {
 
     case PUBLIC = 0;
     case PRIVATE = 1;
-    case PLANNED = 2;
+    case SCHEDULED = 2;
     case UNLISTED = 3;
     case DRAFT = 4;
     case BANNED = 5;
@@ -24,7 +24,7 @@ enum VideoStatus : int {
         return [
             self::PUBLIC->value => ucfirst(strtolower(self::PUBLIC->name)),
             self::PRIVATE->value => ucfirst(strtolower(self::PRIVATE->name)),
-            self::PLANNED->value => ucfirst(strtolower(self::PLANNED->name)),
+            self::SCHEDULED->value => ucfirst(strtolower(self::SCHEDULED->name)),
             self::UNLISTED->value => ucfirst(strtolower(self::UNLISTED->name)),
         ];
     }
@@ -34,7 +34,7 @@ enum VideoStatus : int {
         return [
             self::PUBLIC->value,
             self::PRIVATE->value,
-            self::PLANNED->value,
+            self::SCHEDULED->value,
             self::UNLISTED->value,
         ];
     }
@@ -48,7 +48,7 @@ enum VideoStatus : int {
     {
         return match ($this) {
             self::PRIVATE, self::DRAFT, self::FAILED => 'created_at',
-            self::PLANNED => 'scheduled_at',
+            self::SCHEDULED => 'scheduled_at',
             default       => 'published_at',
         };
     }
@@ -57,7 +57,7 @@ enum VideoStatus : int {
     {
         return match ($this) {
             self::PRIVATE, self::DRAFT, self::FAILED  => __('Uploaded'),
-            self::PLANNED => __('Scheduled'),
+            self::SCHEDULED => __('Scheduled'),
             default => __('Published'),
         };
     }

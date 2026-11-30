@@ -18,7 +18,7 @@
             </ul>
         </div>
     @endif
-    <div x-data="{status: @js((int) old('status', $video->status->value)), isPlanned: @js(VideoStatus::PLANNED->value)}">
+    <div x-data="{status: @js((int) old('status', $video->status->value)), isScheduled: @js(VideoStatus::SCHEDULED->value)}">
         <form action="{{ route('user.videos.update', $video) }}" method="POST" enctype="multipart/form-data"  id="form-video">
             <div class="d-flex justify-content-between align-items-center my-3">
                 <h2>{{ __('Video details') }}</h2>
@@ -198,7 +198,7 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-6" x-show="status == isPlanned">
+                                    <div class="col-6" x-show="status == isScheduled">
                                         <label for="scheduled_at" class="form-label d-none">{{ __('Scheduled At') }}</label>
                                         <input
                                             class="form-control"
@@ -206,8 +206,8 @@
                                             id="scheduled_at"
                                             name="scheduled_at"
                                             min="{{now()->toDateTimeLocalString('minute')}}"
-                                            :required="status === isPlanned"
-                                            :disabled="status !== isPlanned"
+                                            :required="status === isScheduled"
+                                            :disabled="status !== isScheduled"
                                             value="{{old('scheduled_at', $video->scheduled_at)}}"
                                         >
                                     </div>

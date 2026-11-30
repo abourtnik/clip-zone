@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api;
 
-use App\Enums\VideoStatus;
 use App\Models\Thumbnail;
 use App\Models\Video;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -21,8 +20,8 @@ class VideoTest extends TestCase
     public function test_videos_index(): void
     {
         $videos = Video::factory(10)
-            ->public()
             ->forUser()
+            ->public()
             ->has(
                 Thumbnail::factory()
                     ->generated()
@@ -71,8 +70,8 @@ class VideoTest extends TestCase
     public function test_videos_trend(): void
     {
         $videos = Video::factory(10)
-            ->public()
             ->forUser()
+            ->public()
             ->has(
                 Thumbnail::factory()
                     ->generated()
@@ -126,8 +125,8 @@ class VideoTest extends TestCase
     public function test_video_show_public(): void
     {
         $video = Video::factory()
-            ->public()
             ->forUser()
+            ->public()
             ->has(
                 Thumbnail::factory()
                     ->generated()
@@ -188,8 +187,8 @@ class VideoTest extends TestCase
     public function test_video_show_private(): void
     {
         $video = Video::factory()
-            ->private()
             ->forUser()
+            ->private()
             ->create();
 
         $response = $this->get('/api/videos/'.$video->uuid);

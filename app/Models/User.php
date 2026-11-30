@@ -13,6 +13,7 @@ use App\Models\Traits\HasReport;
 use App\Models\Traits\MustVerifyPhone;
 use App\Models\Traits\MustVerifyUpdatedEmail;
 use App\Notifications\Account\VerifyEmailQueued;
+use Database\Factories\UserFactory;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Builder;
@@ -47,19 +48,20 @@ use Illuminate\Contracts\Translation\HasLocalePreference;
 #[ObservedBy([UserObserver::class])]
 class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLocalePreference
 {
-    use HasFactory,
-        Notifiable,
-        HasRelationships,
-        HasReport,
-        Impersonate,
-        Billable,
-        Filterable,
-        Searchable,
-        HasApiTokens,
-        MustVerifyUpdatedEmail,
-        MustVerifyPhone,
-        CanResetPassword,
-        SoftDeletes;
+    /** @use HasFactory<UserFactory> */
+    use HasFactory;
+    use Notifiable;
+    use HasRelationships;
+    use HasReport;
+    use Impersonate;
+    use Billable;
+    use Filterable;
+    use Searchable;
+    use HasApiTokens;
+    use MustVerifyUpdatedEmail;
+    use MustVerifyPhone;
+    use CanResetPassword;
+    use SoftDeletes;
 
     protected $guarded = ['id', 'is_admin'];
 

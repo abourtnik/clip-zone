@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\VideoStatus;
 use App\Helpers\Number;
 use App\Models\Category;
+use App\Models\User;
 use App\Models\Video;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -12,6 +13,8 @@ use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Video>
+ *
+ * @method static forUser(?User $user = null)
  */
 class VideoFactory extends Factory
 {
@@ -59,7 +62,7 @@ class VideoFactory extends Factory
     public function scheduled(?CarbonInterface $at = null): Factory
     {
         return $this->state(fn () => [
-            'status' => VideoStatus::PLANNED,
+            'status' => VideoStatus::SCHEDULED,
             'scheduled_at' => $at ?? now()->subMinute()
         ]);
     }
@@ -100,5 +103,10 @@ class VideoFactory extends Factory
                 'status' => $status->value,
             ];
         });
+    }
+
+    public function forUser(?User $user = null): static
+    {
+        return $this->for($user ?? User::factory(), 'user');
     }
 }

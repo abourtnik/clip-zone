@@ -20,11 +20,11 @@ class VideoFilters extends MySQLFilter
         $unlisted = VideoStatus::UNLISTED->value;
         $draft    = VideoStatus::DRAFT->value;
         $failed   = VideoStatus::FAILED->value;
-        $planned  = VideoStatus::PLANNED->value;
+        $scheduled  = VideoStatus::SCHEDULED->value;
 
         return DB::raw("CASE
             WHEN status IN ($private, $unlisted, $draft, $failed) THEN created_at
-            WHEN status = $planned THEN scheduled_at
+            WHEN status = $scheduled THEN scheduled_at
             ELSE published_at
         END");
     }
@@ -40,7 +40,7 @@ class VideoFilters extends MySQLFilter
     {
         return $this->builder
             ->when($status == VideoStatus::PUBLIC->value, fn(Builder $query) => $query->scopes('active'))
-            ->when($status == VideoStatus::PLANNED->value, fn($query) => $query->where('status', VideoStatus::PLANNED->value)->where('scheduled_at', '>', now()))
+            ->when($status == VideoStatus::SCHEDULED->value, fn($query) => $query->where('status', VideoStatus::SCHEDULED->value)->where('scheduled_at', '>', now()))
             ->when(in_array($status, [
                 VideoStatus::PRIVATE->value,
                 VideoStatus::UNLISTED->value,

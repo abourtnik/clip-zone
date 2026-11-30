@@ -4,7 +4,7 @@ use App\Console\Commands\DeleteExpiredChunks;
 use App\Console\Commands\DeleteUnconfirmedUsers;
 use App\Console\Commands\Premium\SendCardExpiration;
 use App\Console\Commands\Premium\SendTrialsEnd;
-use App\Console\Commands\PublishPlannedVideos;
+use App\Console\Commands\PublishScheduledVideos;
 use Laravel\Scout\Console\ImportCommand;
 use Illuminate\Support\Facades\Schedule;
 use Laravel\Nightwatch\Console\Sample;
@@ -42,7 +42,7 @@ Schedule::command(DeleteExpiredChunks::class)
     ->appendOutputTo($LOG_PATH);
 
 
-Schedule::command(PublishPlannedVideos::class)
+Schedule::command(PublishScheduledVideos::class)
     ->everyMinute()
     ->tap(Sample::rate(0.02))
     ->withoutOverlapping(10)

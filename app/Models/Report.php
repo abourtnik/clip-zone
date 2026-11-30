@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ReportReason;
 use App\Enums\ReportStatus;
 use App\Models\Traits\Filterable;
+use Database\Factories\ReportFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +17,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Report extends Model
 {
-    use HasFactory, Filterable;
+    /** @use HasFactory<ReportFactory> */
+    use HasFactory;
+    use Filterable;
 
     protected $guarded = ['id'];
 

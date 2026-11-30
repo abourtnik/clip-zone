@@ -7,21 +7,21 @@ use App\Events\Video\VideoPublished;
 use App\Models\Video;
 use Illuminate\Console\Command;
 
-class PublishPlannedVideos extends Command
+class PublishScheduledVideos extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'videos:publish-planned';
+    protected $signature = 'videos:publish-scheduled';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Publish planned videos whose scheduled date has passed';
+    protected $description = 'Publish scheduled videos whose scheduled_at date has passed';
 
     /**
      * Execute the console command.
@@ -31,7 +31,7 @@ class PublishPlannedVideos extends Command
     public function handle() : int
     {
         Video::query()
-            ->where('status', VideoStatus::PLANNED)
+            ->where('status', VideoStatus::SCHEDULED)
             ->where('scheduled_at', '<=', now())
             ->lazyById()
             ->each(function (Video $video) {

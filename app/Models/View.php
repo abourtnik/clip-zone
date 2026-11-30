@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Traits\Filterable;
+use Database\Factories\ViewFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +14,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class View extends Model
 {
-    use HasFactory, Filterable, SoftDeletes;
+    /** @use HasFactory<ViewFactory> */
+    use HasFactory;
+    use Filterable;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 

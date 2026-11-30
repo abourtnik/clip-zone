@@ -34,7 +34,7 @@
             </div>
             <div class="px-3 px-lg-0">
                 <div class="mt-3 d-flex align-items-center gap-3 flex-wrap">
-                    @if($video->is_planned)
+                    @if($video->is_scheduled)
                         <div class="d-flex alert alert-warning px-2 py-1 align-items-center gap-2 mb-0">
                             <i class="fa-solid fa-clock"></i>
                             <strong>{{__('Scheduled')}} - {{$video->scheduled_at->translatedFormat('d M Y H:i')}}</strong>

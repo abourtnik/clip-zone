@@ -517,7 +517,6 @@ namespace App\Models{
  * @property bool $is_empty
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property-read mixed $download_url
  * @property-read mixed $file_name
  * @property-read mixed $file_url
@@ -528,11 +527,9 @@ namespace App\Models{
  * @method static \Database\Factories\SubtitleFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle public()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereDeletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereFile($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereIsEmpty($value)
@@ -543,8 +540,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle whereVideoId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle withTrashed(bool $withTrashed = true)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Subtitle withoutTrashed()
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
@@ -825,9 +820,9 @@ namespace App\Models{
  * @property-read mixed $is_draft
  * @property-read mixed $is_failed
  * @property-read mixed $is_pinned
- * @property-read mixed $is_planned
  * @property-read mixed $is_private
  * @property-read mixed $is_public
+ * @property-read mixed $is_scheduled
  * @property-read mixed $is_unlisted
  * @property-read mixed $is_uploaded
  * @property-read mixed $is_uploading

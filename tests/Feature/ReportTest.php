@@ -142,7 +142,7 @@ class ReportTest extends TestCase
         $response->assertStatus(Response::HTTP_FORBIDDEN);
     }
 
-    public function test_report_with_planned_video(): void
+    public function test_report_with_scheduled_video(): void
     {
         $video = Video::factory()->scheduled(now()->addMinutes(30))->create([
             'user_id' => User::factory()->create()->id,

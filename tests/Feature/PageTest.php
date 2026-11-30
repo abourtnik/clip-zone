@@ -2,8 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Console\Commands\PublishPlannedVideos;
-use App\Enums\VideoStatus;
+use App\Console\Commands\PublishScheduledVideos;
 use App\Models\Video;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,8 +34,8 @@ class PageTest extends TestCase
     public function test_private_video_show(): void
     {
         $video = Video::factory()
-            ->private()
             ->forUser()
+            ->private()
             ->create();
 
         $this
@@ -44,11 +43,11 @@ class PageTest extends TestCase
             ->assertStatus(404);
     }
 
-    public function test_planned_video_show(): void
+    public function test_scheduled_video_show(): void
     {
         $video = Video::factory()
-            ->scheduled(now()->addMinutes(30))
             ->forUser()
+            ->scheduled(now()->addMinutes(30))
             ->create();
 
         $this
@@ -59,8 +58,8 @@ class PageTest extends TestCase
     public function test_deleted_video_show(): void
     {
         $video = Video::factory()
-            ->deleted()
             ->forUser()
+            ->deleted()
             ->create();
 
         $this
@@ -72,8 +71,8 @@ class PageTest extends TestCase
     public function test_video_show(): void
     {
         $video = Video::factory()
-            ->public()
             ->forUser()
+            ->public()
             ->create();
 
         $this
@@ -81,19 +80,18 @@ class PageTest extends TestCase
             ->assertStatus(200);
     }
 
-    public function test_planned_video_become_public_show(): void
+    public function test_scheduled_video_become_public_show(): void
     {
         $scheduledAt = now()->addMinutes(30);
 
         $video = Video::factory()
-            ->scheduled($scheduledAt)
             ->forUser()
-            ->withStatus(VideoStatus::PLANNED)
+            ->scheduled($scheduledAt)
             ->create();
 
         $this->travelTo($scheduledAt);
 
-        $this->artisan(PublishPlannedVideos::class)->assertSuccessful();
+        $this->artisan(PublishScheduledVideos::class)->assertSuccessful();
 
         $this
             ->get($video->route)

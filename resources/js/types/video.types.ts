@@ -30,7 +30,7 @@ export type VideosSort = 'latest' | 'popular' | 'oldest';
 export enum VideoStatus {
     PUBLIC = 0,
     PRIVATE = 1,
-    PLANNED = 2,
+    SCHEDULED = 2,
     UNLISTED = 3,
     DRAFT = 4,
     BANNED = 5,

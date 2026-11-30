@@ -11,6 +11,7 @@ use App\Models\Traits\Filterable;
 use App\Models\Traits\HasActivity;
 use App\Models\Traits\HasLike;
 use App\Models\Traits\HasReport;
+use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -30,7 +31,13 @@ use Illuminate\Support\Str;
 
 class Comment extends Model implements Likeable, Reportable
 {
-    use HasLike, HasReport, Filterable, HasFactory, HasActivity, SoftDeletes;
+    /** @use HasFactory<CommentFactory> */
+    use HasFactory;
+    use SoftDeletes;
+    use Filterable;
+    use HasActivity;
+    use HasLike;
+    use HasReport;
 
     protected $guarded = ['id'];
 
