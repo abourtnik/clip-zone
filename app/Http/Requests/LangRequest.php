@@ -9,10 +9,8 @@ class LangRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -22,14 +20,14 @@ class LangRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'locale' => [
                 'required',
                 'string',
                 Rule::in(array_keys(config('languages'))),
-            ]
-       ];
+            ],
+        ];
     }
 }

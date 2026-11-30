@@ -4,17 +4,17 @@ namespace Tests\Feature\Premium;
 
 use App\Data\StripeCard;
 use App\Models\Plan;
+use App\Models\Subscription;
 use App\Models\User;
 use App\Notifications\Premium\Invoice;
 use App\Notifications\Premium\Welcome;
 use App\Services\StripeService;
-use Tests\Fixtures\StripeApiFixtures;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Laravel\Cashier\Http\Middleware\VerifyWebhookSignature;
-use Stripe\Subscription as StripeSubscription;
-use App\Models\Subscription;
 use Mockery\MockInterface;
+use Stripe\Subscription as StripeSubscription;
+use Tests\Fixtures\StripeApiFixtures;
 use Tests\TestCase;
 
 class StripeWebhookTest extends TestCase
@@ -27,7 +27,7 @@ class StripeWebhookTest extends TestCase
 
     public string $subscriptionStripeId;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -69,7 +69,7 @@ class StripeWebhookTest extends TestCase
             'trial_ends_at' => $now->copy()->addMonth()->toDateTimeString(),
             'card_last4' => '4242',
             'card_expired_at' => '2027-12-31',
-            'ends_at' => null
+            'ends_at' => null,
         ]);
 
         Notification::assertSentTo([$this->user], Welcome::class);
@@ -99,7 +99,7 @@ class StripeWebhookTest extends TestCase
             ->for($this->user)
             ->for($this->plan)
             ->create([
-                'trial_ends_at' => now()->addDay()
+                'trial_ends_at' => now()->addDay(),
             ]);
 
         $cancelDate = now();
@@ -119,7 +119,7 @@ class StripeWebhookTest extends TestCase
             ->for($this->user)
             ->for($this->plan)
             ->create([
-                'trial_ends_at' => now()->subDay()
+                'trial_ends_at' => now()->subDay(),
             ]);
 
         $cancelDate = now();

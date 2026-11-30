@@ -11,6 +11,7 @@ class SearchPerformed
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public string $query;
+
     public int $results;
 
     /**

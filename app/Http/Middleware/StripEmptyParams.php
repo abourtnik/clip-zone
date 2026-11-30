@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class StripEmptyParams
 {
     protected array $except = [
-        //'admin/telescope/*'
+        // 'admin/telescope/*'
     ];
 
     /**
@@ -19,11 +19,11 @@ class StripEmptyParams
     {
         $query = $request->query();
 
-        if (!$query || $this->inExceptArray($request)) {
+        if (! $query || $this->inExceptArray($request)) {
             return $next($request);
         }
 
-        $cleanQuery = array_filter($query, fn($value) => !is_null($value));
+        $cleanQuery = array_filter($query, fn ($value) => ! is_null($value));
 
         if (count($query) === count($cleanQuery)) {
             return $next($request);
@@ -37,9 +37,6 @@ class StripEmptyParams
 
     /**
      * Determine if the request has a URI that should pass through StripEmptyParams.
-     *
-     * @param Request $request
-     * @return bool
      */
     private function inExceptArray(Request $request): bool
     {

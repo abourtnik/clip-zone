@@ -18,7 +18,8 @@ class Search extends Model
         'perform_at' => 'datetime',
     ];
 
-    public function user () : BelongsTo {
+    public function user(): BelongsTo
+    {
         return $this->belongsTo(Video::class);
     }
 }

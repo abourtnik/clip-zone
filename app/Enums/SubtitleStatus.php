@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Listable;
 
-enum SubtitleStatus : int {
-
+enum SubtitleStatus: int
+{
     use Listable;
 
     case PENDING = 0;

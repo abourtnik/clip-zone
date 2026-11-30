@@ -2,22 +2,24 @@
 
 namespace Tests\Feature\Premium;
 
+use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\Plan;
-use Laravel\Cashier\SubscriptionBuilder;
-use Mockery\MockInterface;
 use Illuminate\Support\Facades\Notification;
-use Tests\TestCase;
+use Laravel\Cashier\SubscriptionBuilder;
 use Mockery;
+use Mockery\MockInterface;
+use Tests\TestCase;
+
 class PremiumPageTest extends TestCase
 {
     use RefreshDatabase;
 
     public User $user;
+
     public Plan $plan;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -55,5 +57,4 @@ class PremiumPageTest extends TestCase
             ->get(route('premium.subscribe', $this->plan))
             ->assertRedirect('https://checkout.stripe.com');
     }
-
 }

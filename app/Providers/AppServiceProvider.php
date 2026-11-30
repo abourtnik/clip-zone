@@ -13,20 +13,16 @@ class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register() : void
+    public function register(): void
     {
         $this->initIntegrationClient();
     }
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot() :void
+    public function boot(): void
     {
         // Pagination
         Paginator::useBootstrapFive();
@@ -41,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
 
     private function initIntegrationClient(): void
     {
-        $this->app->singleton(YoutubeClient::class, fn() => new YoutubeClient(config('services.youtube.api_key')));
-        $this->app->singleton(BrevoClient::class, fn() => new BrevoClient(config('services.brevo.api_key')));
+        $this->app->singleton(YoutubeClient::class, fn () => new YoutubeClient(config('services.youtube.api_key')));
+        $this->app->singleton(BrevoClient::class, fn () => new BrevoClient(config('services.brevo.api_key')));
     }
 }

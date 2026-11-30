@@ -16,7 +16,7 @@ class UpdatePlaylistAction
         $playlist->touch();
     }
 
-    private function syncVideos (Playlist $playlist, array $videosIds): void
+    private function syncVideos(Playlist $playlist, array $videosIds): void
     {
         $videoSync = [];
 

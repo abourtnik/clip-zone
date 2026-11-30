@@ -17,12 +17,12 @@ class AccountEventSubscriber
         $user = auth()->user();
 
         $user->update([
-            'password' => $event->password
+            'password' => $event->password,
         ]);
 
         $user->setRememberToken(Str::random(60));
 
-        $user->notify(new PasswordUpdate());
+        $user->notify(new PasswordUpdate);
     }
 
     /**

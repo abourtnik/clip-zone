@@ -15,4 +15,4 @@ Route::middleware(['throttle:60,1'])
         Route::post('transcript', [TranscriptionWebhookController::class, 'index'])
             ->middleware(VerifyTranscriptWebhook::class)
             ->name('transcript');
-});
+    });

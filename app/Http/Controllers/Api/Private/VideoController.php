@@ -11,7 +11,7 @@ use Illuminate\Http\Response;
 
 class VideoController
 {
-    public function upload (FileRequest $request, UploadVideoAction $action): JsonResponse
+    public function upload(FileRequest $request, UploadVideoAction $action): JsonResponse
     {
         $result = $action->execute($request);
 

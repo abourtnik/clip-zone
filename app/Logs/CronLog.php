@@ -10,7 +10,7 @@ class CronLog extends Log
 
     public static string $regex = '/^(?<datetime>\S+[\s\d:]+) - (?<message>.*)/';
 
-    /** @var array|\string[][] The columns displayed on the frontend, and which data they should display */
+    /** @var array|string[][] The columns displayed on the frontend, and which data they should display */
     public static array $columns = [
         ['label' => 'Datetime', 'data_path' => 'datetime'],
         ['label' => 'Message', 'data_path' => 'message'],

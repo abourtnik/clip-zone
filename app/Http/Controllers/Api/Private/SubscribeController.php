@@ -10,11 +10,12 @@ use Illuminate\Http\Response;
 
 class SubscribeController
 {
-    public function subscribe (Request $request, User $user) : Response {
+    public function subscribe(Request $request, User $user): Response
+    {
         $subscription = $request->user()->subscriptions()->toggle($user);
         ReindexUser::dispatch($user);
         UserSubscribed::dispatchIf($subscription['attached'], $user, $request->user());
+
         return response()->noContent();
     }
-
 }

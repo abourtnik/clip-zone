@@ -2,10 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
-use App\Models\Comment;
 
 /**
  * @extends Factory<Comment>
@@ -19,7 +18,7 @@ class CommentFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         $date = fake()->dateTimeBetween('-1 year');
 
@@ -33,10 +32,8 @@ class CommentFactory extends Factory
 
     /**
      * Indicate that the comment is banned.
-     *
-     * @return Factory
      */
-    public function banned() : Factory
+    public function banned(): Factory
     {
         return $this->state(function (array $attributes) {
             return [

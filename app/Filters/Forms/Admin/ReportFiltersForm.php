@@ -17,13 +17,13 @@ class ReportFiltersForm extends FilterForm
                 'label' => $this->getName(),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg-4 col-xl'],
                 'attr' => [
-                    'placeholder' => 'Search'
+                    'placeholder' => 'Search',
                 ],
-                'value' => $this->request->string('search')
+                'value' => $this->request->string('search'),
             ])
             ->add('user', 'autocomplete', [
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg-4 col-xl'],
-                'endpoint' => route('admin.search.users')
+                'endpoint' => route('admin.search.users'),
             ])
             ->add('type', Field::SELECT, [
                 'label' => 'Type',
@@ -48,16 +48,16 @@ class ReportFiltersForm extends FilterForm
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg-4 col-xl'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 
-    private function getTypes () : array
+    private function getTypes(): array
     {
         return [
             'video' => 'Video',
             'comment' => 'Comment',
-            'user' => 'User'
+            'user' => 'User',
         ];
     }
 }

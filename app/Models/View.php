@@ -14,9 +14,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class View extends Model
 {
+    use Filterable;
+
     /** @use HasFactory<ViewFactory> */
     use HasFactory;
-    use Filterable;
     use SoftDeletes;
 
     protected $guarded = ['id'];
@@ -27,11 +28,13 @@ class View extends Model
         'view_at' => 'datetime',
     ];
 
-    public function video (): BelongsTo {
+    public function video(): BelongsTo
+    {
         return $this->belongsTo(Video::class);
     }
 
-    public function user (): BelongsTo {
+    public function user(): BelongsTo
+    {
         return $this->belongsTo(User::class);
     }
 }

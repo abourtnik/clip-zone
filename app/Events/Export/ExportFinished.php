@@ -13,6 +13,7 @@ class ExportFinished
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public User $user;
+
     public Export $export;
 
     /**

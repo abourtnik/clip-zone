@@ -18,18 +18,18 @@ class ReportFilters extends MySQLFilter
     {
         $match = '%'.$search.'%';
 
-        return $this->builder->where(function($query) use ($match) {
+        return $this->builder->where(function ($query) use ($match) {
             return $query->where('reason', 'LIKE', $match)
                 ->orWhere('comment', 'LIKE', $match)
-                ->OrWhereHasMorph('reportable', [Video::class], fn($q) => $q->where('title', 'LIKE', $match)->orWhereRelation('user', 'username', 'LIKE', $match));
+                ->OrWhereHasMorph('reportable', [Video::class], fn ($q) => $q->where('title', 'LIKE', $match)->orWhereRelation('user', 'username', 'LIKE', $match));
         });
     }
 
     public function type(string $type): Builder
     {
-        return $this->builder->when($type === 'video', fn($q) => $q->whereHasMorph('reportable', [Video::class]))
-            ->when($type === 'comment', fn($q) => $q->whereHasMorph('reportable', [Comment::class]))
-            ->when($type === 'user', fn($q) => $q->whereHasMorph('reportable', [User::class]));
+        return $this->builder->when($type === 'video', fn ($q) => $q->whereHasMorph('reportable', [Video::class]))
+            ->when($type === 'comment', fn ($q) => $q->whereHasMorph('reportable', [Comment::class]))
+            ->when($type === 'user', fn ($q) => $q->whereHasMorph('reportable', [User::class]));
     }
 
     public function reason(string $reason): Builder

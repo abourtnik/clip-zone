@@ -12,11 +12,12 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class UserController
 {
-    public function show (User $user, ShowUserAction $showUserAction) : View {
+    public function show(User $user, ShowUserAction $showUserAction): View
+    {
         return view('users.show', $showUserAction->data($user));
     }
 
-    public function avatar (User $user): RedirectResponse|BinaryFileResponse
+    public function avatar(User $user): RedirectResponse|BinaryFileResponse
     {
         if ($user->avatar) {
             $url = Storage::temporaryUrl(
@@ -34,7 +35,7 @@ class UserController
         ]);
     }
 
-    public function banner (User $user): RedirectResponse|BinaryFileResponse
+    public function banner(User $user): RedirectResponse|BinaryFileResponse
     {
         if ($user->banner) {
             $url = Storage::temporaryUrl(
@@ -42,6 +43,7 @@ class UserController
                 now()->addMinutes(5),
                 ['ResponseCacheControl' => 'private, max-age=300'],
             );
+
             return redirect($url)->header('Cache-Control', 'private, max-age=240');
         }
 

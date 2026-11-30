@@ -16,13 +16,13 @@ class BrevoClient
         $this->apiKey = $apiKey;
     }
 
-    public function sendTransactionalSMS(string $number, string $content) : int
+    public function sendTransactionalSMS(string $number, string $content): int
     {
         $response = Http::withHeaders([
             'Accept' => 'application/json',
             'Content-Type' => 'application/json',
-            'api-key' => $this->apiKey
-        ])->post(self::API_ENDPOINT. '/transactionalSMS/send', [
+            'api-key' => $this->apiKey,
+        ])->post(self::API_ENDPOINT.'/transactionalSMS/send', [
             'sender' => config('app.name'),
             'recipient' => $number,
             'content' => $content,
@@ -32,8 +32,8 @@ class BrevoClient
         ]);
 
         if ($response->failed()) {
-            Log::error('Failed to send SMS: ' . $response->body());
-            //$response->throw();
+            Log::error('Failed to send SMS: '.$response->body());
+            // $response->throw();
         }
 
         return $response->status();

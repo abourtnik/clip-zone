@@ -13,9 +13,6 @@ class SidebarComposer
 {
     /**
      * Bind data to the view.
-     *
-     * @param View  $view
-     * @return void
      */
     public function compose(View $view): void
     {
@@ -27,7 +24,7 @@ class SidebarComposer
         if (Auth::user()) {
             $view->with([
                 'subscriptions' => $this->getAuthUserSubscriptions(),
-                'favorite_playlists' => $this->getAuthUserFavoritePlaylists()
+                'favorite_playlists' => $this->getAuthUserFavoritePlaylists(),
             ]);
         }
     }
@@ -44,22 +41,22 @@ class SidebarComposer
 
     private function showSidebar(): bool
     {
-        return !in_array(request()->route()?->getName(), ['video.show', 'pages.premium']);
+        return ! in_array(request()->route()?->getName(), ['video.show', 'pages.premium']);
     }
 
     private function getAuthUserSubscriptions(): Collection
     {
         return Auth::user()
-                ->subscriptions()
-                ->withExists([
-                    'videos as has_new_video' => function($query) {
-                        return $query
-                            ->active()
-                            ->where('published_at', '>', DB::raw('subscriptions.read_at'));
-                    }
-                ])
-                ->latest('subscribe_at')
-                ->get();
+            ->subscriptions()
+            ->withExists([
+                'videos as has_new_video' => function ($query) {
+                    return $query
+                        ->active()
+                        ->where('published_at', '>', DB::raw('subscriptions.read_at'));
+                },
+            ])
+            ->latest('subscribe_at')
+            ->get();
     }
 
     private function getAuthUserFavoritePlaylists(): Collection

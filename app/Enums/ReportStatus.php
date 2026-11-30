@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Listable;
 
-enum ReportStatus : int {
-
+enum ReportStatus: int
+{
     use Listable;
 
     case PENDING = 0;
@@ -14,8 +14,7 @@ enum ReportStatus : int {
 
     public function color(): string
     {
-        return match($this)
-        {
+        return match ($this) {
             self::PENDING => 'warning',
             self::BLOCKED => 'danger',
             self::CANCELLED => 'secondary',

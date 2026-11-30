@@ -38,10 +38,8 @@ class SyncComments extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $videoId = $this->argument('video');
 
@@ -51,7 +49,7 @@ class SyncComments extends Command
             ->where('id', $videoId)
             ->first();
 
-        $this->info('Sync comments for video : ' .$video->title. ' ...');
+        $this->info('Sync comments for video : '.$video->title.' ...');
 
         $video->comments->each->delete();
 
@@ -62,7 +60,8 @@ class SyncComments extends Command
         return self::SUCCESS;
     }
 
-    private function saveComments (array $items, Video $video, ?Comment $parent) :void {
+    private function saveComments(array $items, Video $video, ?Comment $parent): void
+    {
 
         $count = count($items);
 
@@ -104,14 +103,15 @@ class SyncComments extends Command
 
             $replies = $item['replies']['comments'] ?? [];
 
-            if($replies) {
+            if ($replies) {
                 $this->saveComments($replies, $video, $savedComment);
             }
         }
 
     }
 
-    private function getUsers (Carbon $createdBefore): Collection {
+    private function getUsers(Carbon $createdBefore): Collection
+    {
 
         return User::query()
             ->active()
@@ -122,7 +122,8 @@ class SyncComments extends Command
             ->pluck('id');
     }
 
-    private function generateInteraction(Comment $comment, int $count, Carbon $afterDate): void {
+    private function generateInteraction(Comment $comment, int $count, Carbon $afterDate): void
+    {
 
         $usedUsers = [];
 
@@ -137,12 +138,13 @@ class SyncComments extends Command
             $comment->interactions()->createQuietly([
                 'user_id' => $userId,
                 'status' => fake()->boolean(96),
-                'perform_at' => fake()->dateTimeBetween($afterDate)
+                'perform_at' => fake()->dateTimeBetween($afterDate),
             ]);
         }
     }
 
-    private function importUser (string $youtubeChannelId) : User {
+    private function importUser(string $youtubeChannelId): User
+    {
 
         $this->info($youtubeChannelId);
 
@@ -150,7 +152,7 @@ class SyncComments extends Command
 
         $channel = $data['items'][0]['snippet'];
 
-        $user = User::where('username' , $channel['title'])->first();
+        $user = User::where('username', $channel['title'])->first();
 
         if ($user) {
             $user->update([
@@ -168,38 +170,36 @@ class SyncComments extends Command
 
             try {
                 $contentAvatar = file_get_contents($channel['thumbnails']['medium']['url']);
-            }
-            catch (\Exception $e){
-                $this->info('error get avatar : '. $e->getMessage());
+            } catch (\Exception $e) {
+                $this->info('error get avatar : '.$e->getMessage());
             }
 
             if ($contentAvatar ?? null) {
-                $avatarName = Str::random(40) . '.jpg';
-                Storage::put(User::AVATAR_FOLDER . '/' . $avatarName, $contentAvatar);
+                $avatarName = Str::random(40).'.jpg';
+                Storage::put(User::AVATAR_FOLDER.'/'.$avatarName, $contentAvatar);
             }
 
             // Save Banner
             if ($data['items'][0]['brandingSettings']['image']['bannerExternalUrl'] ?? null) {
 
-                $url = $data['items'][0]['brandingSettings']['image']['bannerExternalUrl'] . '=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj';
+                $url = $data['items'][0]['brandingSettings']['image']['bannerExternalUrl'].'=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj';
 
                 try {
                     $contentBanner = file_get_contents($url);
-                }
-                catch (\Exception $e){
-                    $this->info('error get banner : '. $e->getMessage());
+                } catch (\Exception $e) {
+                    $this->info('error get banner : '.$e->getMessage());
                 }
 
                 if ($contentBanner ?? null) {
-                    $bannerName = Str::random(40) . '.jpg';
-                    Storage::put(User::BANNER_FOLDER . '/' .$bannerName, $contentBanner);
+                    $bannerName = Str::random(40).'.jpg';
+                    Storage::put(User::BANNER_FOLDER.'/'.$bannerName, $contentBanner);
                 }
             }
 
             return User::create([
                 'username' => $channel['title'],
                 'slug' => isset($channel['customUrl']) ? Str::remove('@', $channel['customUrl']) : User::generateSlug($channel['title']),
-                'email' => Str::slug($channel['title']) .'-'. Carbon::now()->timestamp .'@youtube.com',
+                'email' => Str::slug($channel['title']).'-'.Carbon::now()->timestamp.'@youtube.com',
                 'password' => Str::random(),
                 'email_verified_at' => Carbon::create($channel['publishedAt'])->addSeconds(rand(10, 300)),
                 'avatar' => $avatarName ?? null,

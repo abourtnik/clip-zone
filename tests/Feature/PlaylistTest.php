@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\CustomPlaylistType;
 use App\Enums\PlaylistSort;
 use App\Enums\PlaylistStatus;
 use App\Models\Playlist;
 use App\Models\User;
-use App\Enums\CustomPlaylistType;
 use App\Playlists\Types\LikedVideosPlaylist;
 use App\Playlists\Types\WatchLaterPlaylist;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -23,7 +23,7 @@ class PlaylistTest extends TestCase
         $playlist = Playlist::factory()
             ->for($user)
             ->create([
-                'status' => PlaylistStatus::PUBLIC
+                'status' => PlaylistStatus::PUBLIC,
             ]);
 
         $this
@@ -38,7 +38,7 @@ class PlaylistTest extends TestCase
         $playlist = Playlist::factory()
             ->for($user)
             ->create([
-                'status' => PlaylistStatus::PRIVATE
+                'status' => PlaylistStatus::PRIVATE,
             ]);
 
         $this->actingAs($user)
@@ -54,7 +54,7 @@ class PlaylistTest extends TestCase
             ->for($user)
             ->create([
                 'status' => PlaylistStatus::PRIVATE,
-                'title' => WatchLaterPlaylist::getName()
+                'title' => WatchLaterPlaylist::getName(),
             ]);
 
         $this->actingAs($user)
@@ -70,7 +70,7 @@ class PlaylistTest extends TestCase
             ->for($user)
             ->create([
                 'status' => PlaylistStatus::PRIVATE,
-                'title' => LikedVideosPlaylist::getName()
+                'title' => LikedVideosPlaylist::getName(),
             ]);
 
         $this->actingAs($user)
@@ -92,16 +92,16 @@ class PlaylistTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-             ->post(route('user.playlists.store'), [
+            ->post(route('user.playlists.store'), [
                 'title' => 'Test playlist',
                 'status' => PlaylistStatus::PUBLIC->value,
-                'sort' => PlaylistSort::MANUAL->value
+                'sort' => PlaylistSort::MANUAL->value,
             ])
             ->assertRedirect(route('user.playlists.index'));
 
         $this->assertDatabaseHas('playlists', [
             'title' => 'Test playlist',
-            'status' => PlaylistStatus::PUBLIC
+            'status' => PlaylistStatus::PUBLIC,
         ]);
     }
 
@@ -130,14 +130,14 @@ class PlaylistTest extends TestCase
             ->put(route('user.playlists.update', $playlist), [
                 'title' => 'Rename playlist',
                 'status' => PlaylistStatus::PUBLIC->value,
-                'sort' => PlaylistSort::MANUAL->value
+                'sort' => PlaylistSort::MANUAL->value,
             ])
             ->assertRedirect(route('user.playlists.index'));
 
         $this->assertDatabaseHas('playlists', [
             'title' => 'Rename playlist',
             'status' => PlaylistStatus::PUBLIC->value,
-            'sort' => PlaylistSort::MANUAL->value
+            'sort' => PlaylistSort::MANUAL->value,
         ]);
     }
 }

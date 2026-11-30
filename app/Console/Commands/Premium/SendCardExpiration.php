@@ -25,20 +25,18 @@ class SendCardExpiration extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         // Card Expires this month
         $subscriptions = Subscription::query()
             ->whereNull('ends_at')
-            ->whereRaw('DATE_FORMAT(card_expired_at, "%Y-%m") = "' .Carbon::now()->format('Y-m') .'"')
+            ->whereRaw('DATE_FORMAT(card_expired_at, "%Y-%m") = "'.Carbon::now()->format('Y-m').'"')
             ->get();
 
         foreach ($subscriptions as $subscription) {
-            $subscription->user->notify(new CardExpired());
-            $this->info(now()->format('Y-m-d H:i:s',).' - Notify ' .$subscription->user->username. '('.$subscription->user->id.') card expiration.');
+            $subscription->user->notify(new CardExpired);
+            $this->info(now()->format('Y-m-d H:i:s').' - Notify '.$subscription->user->username.'('.$subscription->user->id.') card expiration.');
         }
 
         return self::SUCCESS;

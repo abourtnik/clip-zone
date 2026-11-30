@@ -25,8 +25,8 @@ class GenerateSubtitle implements ShouldQueue
     public int $timeout = 300; // 5 minutes
 
     public Video $video;
-    public ?Subtitle $subtitle;
 
+    public ?Subtitle $subtitle;
 
     /**
      * Create a new job instance.
@@ -46,7 +46,7 @@ class GenerateSubtitle implements ShouldQueue
      *
      * @return void
      */
-    public function handle(TranscriptionContract $transcriptionService) : void
+    public function handle(TranscriptionContract $transcriptionService): void
     {
         $audioFilePath = $this->extractAudio();
 
@@ -60,19 +60,15 @@ class GenerateSubtitle implements ShouldQueue
         }
     }
 
-
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
+    public function failed(Throwable $exception): void
     {
         SubtitleError::dispatch($this->subtitle);
     }
 
-    private function extractAudio () : string
+    private function extractAudio(): string
     {
         $videoPath = Storage::disk('local')->path($this->video->path);
 

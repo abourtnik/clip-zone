@@ -11,12 +11,12 @@ use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Excel as BaseExcel;
 use Maatwebsite\Excel\Facades\Excel;
-use Illuminate\Queue\Attributes\Tries;
 use Throwable;
 
 #[Tries(1)]
@@ -26,15 +26,15 @@ class Export implements ShouldQueue
 
     /**
      * The number of seconds the job can run before timing out.
-     *
-     * @var int
      */
     public int $timeout = 120;
 
-
     public User $user;
+
     private string $exportType;
+
     private ExportModel $export;
+
     private array $filters;
 
     /**
@@ -54,22 +54,20 @@ class Export implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle() : void
+    public function handle(): void
     {
         $class = new $this->exportType($this->filters);
         $fileName = $class->fileName.'-'.Carbon::now()->timestamp.'.csv';
 
-        $path = ExportModel::EXPORT_FOLDER .DIRECTORY_SEPARATOR. $fileName;
+        $path = ExportModel::EXPORT_FOLDER.DIRECTORY_SEPARATOR.$fileName;
 
         Excel::store($class, $path, null, BaseExcel::CSV);
 
         $this->export->update([
             'file' => $fileName,
             'size' => Storage::size($path),
-            'status' => ExportStatus::COMPLETED
+            'status' => ExportStatus::COMPLETED,
         ]);
 
         ExportFinished::dispatch($this->user, $this->export);
@@ -77,11 +75,8 @@ class Export implements ShouldQueue
 
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
+    public function failed(Throwable $exception): void
     {
         $this->export->update(['status' => ExportStatus::ERROR]);
         ExportFail::dispatch($this->user, $this->export);

@@ -12,11 +12,12 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-final class ReindexUser implements ShouldQueue, ShouldBeUniqueUntilProcessing
+final class ReindexUser implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
-    use Queueable, Dispatchable, InteractsWithQueue, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $tries = 3;
+
     public int $uniqueFor = 60;
 
     public function __construct(public User $user) {}

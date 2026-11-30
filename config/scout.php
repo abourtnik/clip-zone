@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Video;
 use App\Models\User;
+use App\Models\Video;
 
 return [
 
@@ -140,32 +140,32 @@ return [
             Video::class => [
                 'filterableAttributes' => [
                     'duration',
-                    'published_at'
+                    'published_at',
                 ],
                 'sortableAttributes' => [
-                  'views',
-                  'published_at'
+                    'views',
+                    'published_at',
                 ],
                 'searchableAttributes' => [
                     'title',
                     'user',
                     'category',
-                    'description'
-                ]
+                    'description',
+                ],
             ],
             User::class => [
                 'sortableAttributes' => [
                     'subscribers',
                     'videos',
-                    'created_at'
+                    'created_at',
                 ],
                 'searchableAttributes' => [
                     'username',
                     'description',
                     'website',
                     'slug',
-                ]
-            ]
+                ],
+            ],
         ],
     ],
 

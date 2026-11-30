@@ -16,7 +16,8 @@ use Illuminate\Http\RedirectResponse;
 
 class ReportController extends Controller
 {
-    public function index() : View {
+    public function index(): View
+    {
         return view('admin.reports.index', [
             'reports' => Report::filter()
                 ->with([
@@ -27,15 +28,16 @@ class ReportController extends Controller
                             Video::class => ['user'],
                             Comment::class,
                         ]);
-                    }
+                    },
                 ])
                 ->orderBy('created_at', 'desc')
                 ->paginate(12)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function block (string $type, Reportable $reportable) : RedirectResponse {
+    public function block(string $type, Reportable $reportable): RedirectResponse
+    {
 
         $updateInformation = ['banned_at' => now()];
 
@@ -49,20 +51,21 @@ class ReportController extends Controller
             ->where('reportable_type', $reportable->getMorphClass())
             ->where('reportable_id', $reportable->id)
             ->update([
-                'status' => ReportStatus::BLOCKED
+                'status' => ReportStatus::BLOCKED,
             ]);
 
         return redirect()->route('admin.index');
 
     }
 
-    public function cancel (string $type, Reportable $reportable) : RedirectResponse {
+    public function cancel(string $type, Reportable $reportable): RedirectResponse
+    {
 
         Report::query()
             ->where('reportable_type', $reportable->getMorphClass())
             ->where('reportable_id', $reportable->id)
             ->update([
-                'status' => ReportStatus::CANCELLED
+                'status' => ReportStatus::CANCELLED,
             ]);
 
         return redirect()->route('admin.index');

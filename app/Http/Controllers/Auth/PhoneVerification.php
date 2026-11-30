@@ -13,13 +13,14 @@ class PhoneVerification
     {
         $request->user()->sendPhoneVerificationNotification();
 
-        return back()->with(['status' =>'Verification code sent successfully !']);
+        return back()->with(['status' => 'Verification code sent successfully !']);
     }
 
     public function verify(CodeRequest $request): RedirectResponse
     {
         if ($request->string('code')->is(Auth::user()->getPhoneCodeVerification())) {
             $request->user()->markPhoneAsVerified();
+
             return back();
         }
 

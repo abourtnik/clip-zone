@@ -2,11 +2,11 @@
 
 namespace Tests\Fixtures;
 
+use App\Models\Plan;
 use App\Models\Subscription;
+use App\Models\User;
 use Carbon\Carbon;
 use Stripe\Subscription as StripeSubscription;
-use App\Models\User;
-use App\Models\Plan;
 
 class StripeApiFixtures
 {
@@ -19,13 +19,13 @@ class StripeApiFixtures
                     'id' => $subscriptionStripeId,
                     'customer' => $user->stripe_id,
                     'plan' => [
-                        'id' => $plan->stripe_id
+                        'id' => $plan->stripe_id,
                     ],
                     'current_period_end' => $date->timestamp,
                     'status' => StripeSubscription::STATUS_ACTIVE,
-                    'trial_end' => $date->copy()->addMonth()->timestamp
-                ]
-            ]
+                    'trial_end' => $date->copy()->addMonth()->timestamp,
+                ],
+            ],
         ];
     }
 
@@ -38,13 +38,13 @@ class StripeApiFixtures
                     'id' => $subscription->stripe_id,
                     'customer' => $subscription->user->stripe_id,
                     'plan' => [
-                        'id' => $subscription->plan->stripe_id
+                        'id' => $subscription->plan->stripe_id,
                     ],
                     'current_period_end' => $date->timestamp,
                     'cancel_at_period_end' => $isCancelled,
                     'status' => StripeSubscription::STATUS_ACTIVE,
-                ]
-            ]
+                ],
+            ],
         ];
     }
 
@@ -56,7 +56,7 @@ class StripeApiFixtures
                 'object' => [
                     'customer' => $subscription->user->stripe_id,
                     'plan' => [
-                        'id' => $subscription->plan->stripe_id
+                        'id' => $subscription->plan->stripe_id,
                     ],
                     'subscription' => $subscription->stripe_id,
                     'status' => StripeSubscription::STATUS_ACTIVE,
@@ -69,13 +69,13 @@ class StripeApiFixtures
                         'country' => fake()->countryCode(),
                         'line1' => fake()->address(),
                         'line2' => '',
-                        'postal_code' => fake()->postcode()
+                        'postal_code' => fake()->postcode(),
                     ],
                     'customer_tax_ids' => [],
                     'amount_paid' => fake()->randomNumber(3, true),
-                    'charge' => fake()->bothify('ch_????##???????')
-                ]
-            ]
+                    'charge' => fake()->bothify('ch_????##???????'),
+                ],
+            ],
         ];
     }
 }

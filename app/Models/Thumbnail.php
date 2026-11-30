@@ -23,7 +23,7 @@ class Thumbnail extends Model
         'status' => ThumbnailStatus::class,
     ];
 
-    public function video() : BelongsTo
+    public function video(): BelongsTo
     {
         return $this->belongsTo(Video::class);
     }

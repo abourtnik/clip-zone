@@ -11,8 +11,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class UserListResource extends JsonResource
 {
-
     public static $wrap = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -28,7 +28,7 @@ class UserListResource extends JsonResource
             'route' => $this->route,
             'show_subscribers' => $this->show_subscribers,
             $this->mergeWhen($this->show_subscribers && $this, [
-                'subscribers' => $this->whenCounted('subscribers_count')
+                'subscribers' => $this->whenCounted('subscribers_count'),
             ]),
             $this->mergeWhen(auth()->check(), [
                 'subscribed_by_auth_user' => $this->resource->subscribed_by_auth_user,

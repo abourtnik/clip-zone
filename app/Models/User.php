@@ -13,9 +13,12 @@ use App\Models\Traits\HasReport;
 use App\Models\Traits\MustVerifyPhone;
 use App\Models\Traits\MustVerifyUpdatedEmail;
 use App\Notifications\Account\VerifyEmailQueued;
+use App\Observers\UserObserver;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -37,30 +40,27 @@ use Propaganistas\LaravelPhone\Casts\E164PhoneNumberCast;
 use Staudenmeir\EloquentHasManyDeep\HasManyDeep;
 use Staudenmeir\EloquentHasManyDeep\HasRelationships;
 use Symfony\Component\Intl\Countries;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
-use App\Observers\UserObserver;
-use Illuminate\Contracts\Translation\HasLocalePreference;
 
 /**
  * @mixin IdeHelperUser
  */
-
 #[ObservedBy([UserObserver::class])]
-class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLocalePreference
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail, Reportable
 {
+    use Billable;
+
+    use CanResetPassword;
+    use Filterable;
+    use HasApiTokens;
     /** @use HasFactory<UserFactory> */
     use HasFactory;
-    use Notifiable;
     use HasRelationships;
     use HasReport;
     use Impersonate;
-    use Billable;
-    use Filterable;
-    use Searchable;
-    use HasApiTokens;
-    use MustVerifyUpdatedEmail;
     use MustVerifyPhone;
-    use CanResetPassword;
+    use MustVerifyUpdatedEmail;
+    use Notifiable;
+    use Searchable;
     use SoftDeletes;
 
     protected $guarded = ['id', 'is_admin'];
@@ -78,72 +78,86 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
         'is_admin' => 'boolean',
         'phone' => E164PhoneNumberCast::class,
         'phone_verified_at' => 'datetime',
-        'videos_max_published_at' => 'datetime'
+        'videos_max_published_at' => 'datetime',
     ];
 
     public const string AVATAR_FOLDER = 'avatars';
+
     public const string DEFAULT_AVATAR = '/images/default_men.png';
+
     public const string BANNER_FOLDER = 'banners';
+
     public const string DEFAULT_BANNER = '/images/default_banner.jpg';
 
     /**
      * -------------------- RELATIONS --------------------
      */
-
-    public function videos() : HasMany {
+    public function videos(): HasMany
+    {
         return $this->hasMany(Video::class);
     }
 
-    public function views() : HasMany {
+    public function views(): HasMany
+    {
         return $this->hasMany(View::class);
     }
 
-    public function comments () : HasMany {
+    public function comments(): HasMany
+    {
         return $this->hasMany(Comment::class);
     }
 
-    public function subscriptions() : BelongsToMany {
+    public function subscriptions(): BelongsToMany
+    {
         return $this->belongsToMany(User::class, 'subscriptions', 'subscriber_id', 'user_id')
             ->using(Subscription::class)
             ->withPivot(['subscribe_at', 'read_at']);
     }
 
-    public function subscribers() : BelongsToMany {
+    public function subscribers(): BelongsToMany
+    {
         return $this->belongsToMany(User::class, 'subscriptions', 'user_id', 'subscriber_id')
             ->using(Subscription::class)
             ->withPivot(['subscribe_at', 'read_at']);
     }
 
-    public function subscriptions_videos () : HasManyThrough {
+    public function subscriptions_videos(): HasManyThrough
+    {
         return $this->hasManyThrough(Video::class, Subscription::class, 'subscriber_id', 'user_id', 'id', 'user_id');
     }
 
-    public function videos_comments () : HasManyThrough {
+    public function videos_comments(): HasManyThrough
+    {
         return $this->hasManyThrough(Comment::class, Video::class);
     }
 
-    public function videos_views () : HasManyThrough {
+    public function videos_views(): HasManyThrough
+    {
         return $this->hasManyThrough(View::class, Video::class);
     }
 
-    public function videos_interactions (): HasManyThrough {
+    public function videos_interactions(): HasManyThrough
+    {
         return $this->hasManyThrough(Interaction::class, Video::class, 'user_id', 'likeable_id')
             ->where('likeable_type', Video::class);
     }
 
-    public function videos_likes (): HasManyThrough {
+    public function videos_likes(): HasManyThrough
+    {
         return $this->hasManyThrough(Interaction::class, Video::class, 'user_id', 'likeable_id')
             ->where('interactions.status', true)
             ->where('likeable_type', Video::class);
     }
 
-    public function videos_dislikes (): HasManyThrough {
+    public function videos_dislikes(): HasManyThrough
+    {
         return $this->hasManyThrough(Interaction::class, Video::class, 'user_id', 'likeable_id')
             ->where('interactions.status', false)
             ->where('likeable_type', Video::class);
     }
 
-    public function videos_comments_interactions () : HasManyDeep {
+    public function videos_comments_interactions(): HasManyDeep
+    {
 
         return $this->hasManyDeep(Interaction::class,
             [Video::class, Comment::class],
@@ -151,65 +165,77 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
         );
     }
 
-    public function interactions () : HasMany {
+    public function interactions(): HasMany
+    {
         return $this->hasMany(Interaction::class);
     }
 
-    public function likes () : HasMany {
+    public function likes(): HasMany
+    {
         return $this->hasMany(Interaction::class)->where('status', true);
     }
 
-    public function dislikes () : HasMany {
+    public function dislikes(): HasMany
+    {
         return $this->hasMany(Interaction::class)->where('status', false);
     }
 
-    public function pinned_video () : HasOne {
+    public function pinned_video(): HasOne
+    {
         return $this->hasOne(Video::class, 'id', 'pinned_video_id')
             ->active();
     }
 
-    public function activity () : HasMany {
+    public function activity(): HasMany
+    {
         return $this->hasMany(Activity::class);
     }
 
-    public function user_reports () : HasMany {
+    public function user_reports(): HasMany
+    {
         return $this->hasMany(Report::class, 'user_id');
     }
 
-    public function video_reports () : HasManyThrough {
+    public function video_reports(): HasManyThrough
+    {
         return $this->hasManyThrough(Report::class, Video::class, 'user_id', 'reportable_id')
             ->where('reportable_type', Video::class);
     }
 
-    public function playlists () : HasMany {
+    public function playlists(): HasMany
+    {
         return $this->hasMany(Playlist::class);
     }
 
-    public function favorites_playlist () : BelongsToMany {
+    public function favorites_playlist(): BelongsToMany
+    {
         return $this->belongsToMany(Playlist::class, 'favorites_playlist', 'user_id', 'playlist_id')
             ->using(FavoritePlaylist::class)
             ->withPivot(['added_at']);
     }
 
-    public function premium_subscription () : HasOne {
+    public function premium_subscription(): HasOne
+    {
         return $this->hasOne(PremiumSubscription::class);
     }
 
-    public function devices () : HasMany {
+    public function devices(): HasMany
+    {
         return $this->hasMany(Device::class, 'tokenable_id');
     }
 
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
-    public function avatarUrl() : Attribute {
+    public function avatarUrl(): Attribute
+    {
         return Attribute::make(
             get: fn () => route('user.avatar', $this)
         );
     }
 
-    public function bannerUrl() : Attribute {
+    public function bannerUrl(): Attribute
+    {
         return Attribute::make(
             get: fn () => route('user.banner', $this)
         );
@@ -228,14 +254,14 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
         );
     }
 
-    public function firstActiveVideo (): Attribute
+    public function firstActiveVideo(): Attribute
     {
         return Attribute::make(
             get: fn () => $this->videos()->active()->latest('published_at')->first()
         );
     }
 
-    public function othersActiveVideos (): Attribute
+    public function othersActiveVideos(): Attribute
     {
         return Attribute::make(
             get: fn () => $this->videos()->whereNot('id', $this->first_active_video->id)->active()->latest('published_at')
@@ -266,14 +292,14 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->hasVerifiedEmail() && !$this->is_banned && !$this->trashed()
+            get: fn () => $this->hasVerifiedEmail() && ! $this->is_banned && ! $this->trashed()
         );
     }
 
     protected function isBanned(): Attribute
     {
         return Attribute::make(
-            get: fn () => !is_null($this->banned_at)
+            get: fn () => ! is_null($this->banned_at)
         );
     }
 
@@ -294,7 +320,7 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
     protected function isPremium(): Attribute
     {
         return Attribute::make(
-            get: fn () => !is_null($this->premium_subscription) && $this->premium_subscription->is_active
+            get: fn () => ! is_null($this->premium_subscription) && $this->premium_subscription->is_active
         );
     }
 
@@ -347,9 +373,6 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
 
     /**
      * Scope a query to only include active users.
-     *
-     * @param  Builder $query
-     * @return void
      */
     public function scopeActive(Builder $query): void
     {
@@ -359,8 +382,7 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
     /**
      * -------------------- METHODS --------------------
      */
-
-    public function isSubscribeTo(User $user) : bool
+    public function isSubscribeTo(User $user): bool
     {
         return $this->subscriptions()->where('user_id', $user->id)->exists();
     }
@@ -379,27 +401,21 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
             ->exists();
     }
 
-    public function report(Reportable $reportable): Report|null
+    public function report(Reportable $reportable): ?Report
     {
         return $reportable->reports()
             ->whereRelation('user', 'id', $this->id)
             ->first();
     }
 
-    /**
-     * @return bool
-     */
-    public function canImpersonate() : bool
+    public function canImpersonate(): bool
     {
         return $this->is_admin;
     }
 
-    /**
-     * @return bool
-     */
     public function canBeImpersonated(): bool
     {
-        return !$this->is_admin && !$this->trashed();
+        return ! $this->is_admin && ! $this->trashed();
     }
 
     /**
@@ -418,17 +434,18 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
         return $this->hasVerifiedPhone() ? $this->phone : null;
     }
 
-    public static function generateSlug(string $username) : string {
+    public static function generateSlug(string $username): string
+    {
 
         $slug = Str::ucfirst(Str::camel(Str::slug($username)));
 
         // Str::slug() generate empty string with non latin character
         if (empty($slug)) {
-            return 'user-' .Number::unique();
+            return 'user-'.Number::unique();
         }
 
-        if (User::query()->where('slug', $slug)->exists()){
-            return $slug. '-' .Number::unique();
+        if (User::query()->where('slug', $slug)->exists()) {
+            return $slug.'-'.Number::unique();
         }
 
         return $slug;
@@ -446,19 +463,19 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
         return 'users';
     }
 
-    public function toSearchableArray() : array
+    public function toSearchableArray(): array
     {
         return [
             'id' => $this->id,
             'username' => htmlspecialchars($this->username, ENT_QUOTES, 'UTF-8'),
-            'slug' => htmlspecialchars($this->slug,ENT_QUOTES, 'UTF-8'),
+            'slug' => htmlspecialchars($this->slug, ENT_QUOTES, 'UTF-8'),
             'avatar' => $this->avatar_url,
             'description' => htmlspecialchars($this->description, ENT_QUOTES, 'UTF-8'),
             'website' => htmlspecialchars($this->website, ENT_QUOTES, 'UTF-8'),
             'url' => $this->route,
             'subscribers' => $this->show_subscribers ? $this->subscribers_count : null,
             'videos' => $this->active_videos_count,
-            'created_at' => $this->created_at->timestamp
+            'created_at' => $this->created_at->timestamp,
         ];
     }
 
@@ -515,16 +532,18 @@ class User extends Authenticatable implements MustVerifyEmail, Reportable, HasLo
 
         if ($this->shouldBeSearchable()) {
             $this->searchable();
+
             return true;
         }
 
         $this->unsearchable();
+
         return false;
     }
 
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new VerifyEmailQueued());
+        $this->notify(new VerifyEmailQueued);
     }
 
     public function preferredLocale(): string

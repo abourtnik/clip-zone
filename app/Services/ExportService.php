@@ -12,7 +12,7 @@ class ExportService
     public function generate(string $type, array $filters = []): void
     {
         $export = ExportModel::create([
-            'status' => ExportStatus::PENDING
+            'status' => ExportStatus::PENDING,
         ]);
 
         Export::dispatch(Auth::user(), $type, $export, $filters);

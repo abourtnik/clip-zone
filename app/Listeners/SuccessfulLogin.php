@@ -4,14 +4,10 @@ namespace App\Listeners;
 
 use Illuminate\Auth\Events\Login;
 
-
 class SuccessfulLogin
 {
     /**
      * Handle the event.
-     *
-     * @param Login $event
-     * @return void
      */
     public function handleLogin(Login $event): void
     {

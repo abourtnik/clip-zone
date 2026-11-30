@@ -9,20 +9,22 @@ use Illuminate\Http\Request;
 
 class SpamController
 {
-    public function index(SpamService $spamService): View {
+    public function index(SpamService $spamService): View
+    {
         return view('admin.spams.index', [
             'words' => $spamService->getWordsAsString(),
-            'emails' => $spamService->getEmailsAsString()
+            'emails' => $spamService->getEmailsAsString(),
         ]);
     }
 
-    public function update(SpamService $spamService, Request $request): RedirectResponse {
+    public function update(SpamService $spamService, Request $request): RedirectResponse
+    {
 
         $data = $request->only('words', 'emails');
 
         $spamService->update($data);
 
         return redirect()->route('admin.spams.index')
-            ->with('success', "Updated successfully");
+            ->with('success', 'Updated successfully');
     }
 }

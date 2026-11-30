@@ -15,7 +15,7 @@ class PlaylistFilters extends MySQLFilter
     {
         $match = '%'.$search.'%';
 
-        return $this->builder->where(fn($query) => $query->where('title', 'LIKE', $match)->orWhere('description', 'LIKE', $match));
+        return $this->builder->where(fn ($query) => $query->where('title', 'LIKE', $match)->orWhere('description', 'LIKE', $match));
     }
 
     public function status(string $status): Builder

@@ -29,5 +29,4 @@ class DeviceController extends Controller
 
         return back();
     }
-
 }

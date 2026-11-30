@@ -11,49 +11,44 @@ use Illuminate\Validation\Rules\Enum;
 
 class UpdatePlaylistRequest extends FormRequest
 {
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'title' => [
                 'required',
                 'string',
                 'max:'.config('validation.playlist.title.max'),
-                Rule::notIn(CustomPlaylistType::get())
+                Rule::notIn(CustomPlaylistType::get()),
             ],
             'description' => [
                 'nullable',
                 'string',
-                'max:'.config('validation.playlist.description.max')
+                'max:'.config('validation.playlist.description.max'),
             ],
             'status' => [
                 'required',
-                new Enum(PlaylistStatus::class)
+                new Enum(PlaylistStatus::class),
             ],
             'sort' => [
                 'required',
-                new Enum(PlaylistSort::class)
+                new Enum(PlaylistSort::class),
             ],
             'videos' => 'nullable|array',
             'videos.*' => [
                 'numeric',
-                Rule::exists('videos', 'id')
-            ]
+                Rule::exists('videos', 'id'),
+            ],
         ];
     }
 
@@ -68,7 +63,7 @@ class UpdatePlaylistRequest extends FormRequest
             'videos.required' => 'You can\'t create playlist without videos',
             'videos.*.exists' => 'Video in position :position not exists on our records',
             'videos.*.numeric' => 'Video in position :position must be type numeric',
-            'title.not_in' => 'Playlist title can\'t be one of the default playlists : '.CustomPlaylistType::nameToString()
+            'title.not_in' => 'Playlist title can\'t be one of the default playlists : '.CustomPlaylistType::nameToString(),
         ];
     }
 }

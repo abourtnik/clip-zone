@@ -27,8 +27,8 @@ class Layout extends Component
         return $this->statistics
             && config('tracking.statistics_enabled')
             && app()->isProduction()
-            && !auth()->user()?->is_admin
-            && !in_array(request()->ip(), config('tracking.ignore_ips'));
+            && ! auth()->user()?->is_admin
+            && ! in_array(request()->ip(), config('tracking.ignore_ips'));
     }
 
     public function shouldShowAds(): bool

@@ -15,9 +15,9 @@ class UserFiltersForm extends FilterForm
                 'label' => __('Search'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
                 'attr' => [
-                    'placeholder' => __('Search')
+                    'placeholder' => __('Search'),
                 ],
-                'value' => $this->request->string('search')
+                'value' => $this->request->string('search'),
             ])
             ->add('status', Field::SELECT, [
                 'label' => __('Status'),
@@ -29,17 +29,17 @@ class UserFiltersForm extends FilterForm
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 
-    private function getStatus (): array
+    private function getStatus(): array
     {
         return [
             'banned' => __('Banned'),
             'unverified' => __('Unverified'),
             'premium' => __('Premium'),
-            'deleted' => __('Deleted')
+            'deleted' => __('Deleted'),
         ];
     }
 }

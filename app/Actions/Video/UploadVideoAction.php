@@ -24,7 +24,7 @@ final class UploadVideoAction
 
         $chunk = $request->file('file');
 
-        $name = $request->integer('resumableChunkNumber'). ".part";
+        $name = $request->integer('resumableChunkNumber').'.part';
 
         $chunk->storeAs(Video::CHUNK_FOLDER.'/'.$folder, $name, 'local');
 
@@ -56,7 +56,7 @@ final class UploadVideoAction
             'original_file_name' => $chunk->getClientOriginalName(),
             'size' => $size,
             'status' => VideoStatus::DRAFT,
-            'user_id' => Auth::id()
+            'user_id' => Auth::id(),
         ]);
     }
 
@@ -64,7 +64,7 @@ final class UploadVideoAction
     {
         for ($i = 0; $i < Video::GENERATED_THUMBNAILS; $i++) {
             $video->thumbnails()->create([
-                'status' => ThumbnailStatus::PENDING
+                'status' => ThumbnailStatus::PENDING,
             ]);
         }
     }
@@ -73,7 +73,7 @@ final class UploadVideoAction
     {
         $transcriptionService = app(TranscriptionContract::class);
 
-        if (!$transcriptionService->shouldCreateDefaultSubtitle($video->user)){
+        if (! $transcriptionService->shouldCreateDefaultSubtitle($video->user)) {
             return;
         }
 

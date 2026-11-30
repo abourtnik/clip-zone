@@ -4,23 +4,21 @@ namespace App\Exceptions;
 
 use App\Helpers\Locale;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
-use Illuminate\Foundation\Configuration\Exceptions;
 use Symfony\Component\HttpFoundation\Response;
 
 class SessionExpiredHandler
 {
     public static function register(Exceptions $exceptions): void
     {
-        $exceptions->render(fn (AuthenticationException $exception, Request $request) =>
-            self::handle($request, Response::HTTP_UNAUTHORIZED)
+        $exceptions->render(fn (AuthenticationException $exception, Request $request) => self::handle($request, Response::HTTP_UNAUTHORIZED)
         );
 
-        $exceptions->render(fn (TokenMismatchException $exception, Request $request) =>
-            self::handle($request, 419)
+        $exceptions->render(fn (TokenMismatchException $exception, Request $request) => self::handle($request, 419)
         );
     }
 

@@ -15,10 +15,11 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Interaction extends Model
 {
+    use Filterable;
+
+    use HasActivity;
     /** @use HasFactory<InteractionFactory> */
     use HasFactory;
-    use Filterable;
-    use HasActivity;
 
     protected $guarded = ['id'];
 
@@ -29,12 +30,12 @@ class Interaction extends Model
         'status' => 'boolean',
     ];
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function likeable() : MorphTo
+    public function likeable(): MorphTo
     {
         return $this->morphTo()->withTrashed();
     }

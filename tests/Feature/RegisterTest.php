@@ -13,17 +13,15 @@ class RegisterTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
-    public function test_register_view() :void
+    public function test_register_view(): void
     {
         $this
             ->get(route('registration'))
             ->assertViewIs('auth.register');
     }
 
-    public function test_register_success() :void
+    public function test_register_success(): void
     {
         Notification::fake();
 
@@ -40,7 +38,7 @@ class RegisterTest extends TestCase
         $this->assertDatabaseCount('users', 1);
 
         $this->assertDatabaseHas('users', [
-            'email' =>'test@test.fr',
+            'email' => 'test@test.fr',
         ]);
 
         Notification::assertSentTimes(VerifyEmailQueued::class, 1);

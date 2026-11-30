@@ -21,7 +21,7 @@ use Throwable;
 #[Tries(1)]
 class GenerateThumbnail implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, Batchable;
+    use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $timeout = 120; // 2 minutes
 
@@ -47,10 +47,9 @@ class GenerateThumbnail implements ShouldQueue
     /**
      * Execute the job.
      *
-     * @return void
      * @throws \Exception
      */
-    public function handle() : void
+    public function handle(): void
     {
         $videoPath = Storage::disk('local')->path($this->thumbnail->video->path);
 
@@ -61,7 +60,7 @@ class GenerateThumbnail implements ShouldQueue
             $this->thumbnail->update([
                 'file' => $fileName,
                 'is_active' => $this->time === 1,
-                'status' =>  ThumbnailStatus::GENERATED
+                'status' => ThumbnailStatus::GENERATED,
             ]);
 
             if (config('filesystems.default') === 's3') {
@@ -76,22 +75,18 @@ class GenerateThumbnail implements ShouldQueue
         throw new \Exception('Thumbnail could not be generated');
     }
 
-
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
+    public function failed(Throwable $exception): void
     {
         $this->thumbnail->update(['status' => ThumbnailStatus::ERROR]);
         ThumbnailGeneratedError::dispatch($this->thumbnail);
     }
 
-    private function uploadToS3 (Thumbnail $thumbnail) : void
+    private function uploadToS3(Thumbnail $thumbnail): void
     {
-        $path = Video::THUMBNAIL_FOLDER . DIRECTORY_SEPARATOR . $thumbnail->file;
-        Storage::disk('local')->moveToDisk('s3' ,$path, $path);
+        $path = Video::THUMBNAIL_FOLDER.DIRECTORY_SEPARATOR.$thumbnail->file;
+        Storage::disk('local')->moveToDisk('s3', $path, $path);
     }
 }

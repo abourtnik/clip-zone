@@ -8,14 +8,10 @@ trait Filterable
 {
     /**
      * Apply all relevant filters.
-     *
-     * @param Builder $query
-     * @param array $filters
-     * @return Builder
      */
-    public function scopeFilter(Builder $query, array $filters = []) : Builder
+    public function scopeFilter(Builder $query, array $filters = []): Builder
     {
-        $filterClass = 'App\\Filters\\' .class_basename($this). 'Filters';
+        $filterClass = 'App\\Filters\\'.class_basename($this).'Filters';
 
         $filterClass = new $filterClass($filters);
 

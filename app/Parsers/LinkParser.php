@@ -4,7 +4,7 @@ namespace App\Parsers;
 
 class LinkParser implements Parseable
 {
-    CONST array VALID_DOMAIN = [
+    const array VALID_DOMAIN = [
         'aero',
         'asia',
         'biz',
@@ -280,7 +280,7 @@ class LinkParser implements Parseable
         'yt',
         'za',
         'zm',
-        'zw'
+        'zw',
     ];
 
     public function parse(string $string): string
@@ -289,5 +289,4 @@ class LinkParser implements Parseable
 
         return preg_replace($regex, '<a class="text-decoration-none" href="//${2}" target="_blank" title="$0" rel="external nofollow noopener">$0</a>', $string);
     }
-
 }

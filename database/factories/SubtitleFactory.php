@@ -17,17 +17,17 @@ class SubtitleFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'name' => fake()->text(50),
             'language' => fake()->randomElement(Video::AVAILABLE_LANGUAGES),
             'file' => 'default.vtt',
-            'status' => SubtitleStatus::GENERATED
+            'status' => SubtitleStatus::GENERATED,
         ];
     }
 
-    public function uploaded() : Factory
+    public function uploaded(): Factory
     {
         return $this->state(function (array $attributes) {
             return [

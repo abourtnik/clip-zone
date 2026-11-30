@@ -36,12 +36,11 @@ class DeleteUser implements ShouldQueue
     /**
      * Execute the job.
      *
-     * @return void
      * @throws \Exception
      */
-    public function handle() : void
+    public function handle(): void
     {
-        $this->user->notify(new DeleteAccount());
+        $this->user->notify(new DeleteAccount);
 
         $this->deleteVideos();
 
@@ -55,19 +54,12 @@ class DeleteUser implements ShouldQueue
         $this->user->delete();
     }
 
-
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
-    {
+    public function failed(Throwable $exception): void {}
 
-    }
-
-    private function deleteVideos () : void
+    private function deleteVideos(): void
     {
         $this->user->videos()->each(fn (Video $video) => app(DeleteVideoAction::class)->execute($video));
     }

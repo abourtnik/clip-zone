@@ -15,7 +15,7 @@ class StoreUserAction
     {
         $user = User::create([
             ...$data,
-            ...$this->prepareData($data)
+            ...$this->prepareData($data),
         ]);
 
         $this->createDefaultPlaylists($user);
@@ -25,12 +25,12 @@ class StoreUserAction
         return $user;
     }
 
-    private function prepareData (array $data): array
+    private function prepareData(array $data): array
     {
         return [
             'slug' => User::generateSlug($data['username']),
             'is_admin' => false,
-            'language' => Locale::resolve(request())
+            'language' => Locale::resolve(request()),
         ];
     }
 
@@ -41,7 +41,7 @@ class StoreUserAction
                 'uuid' => Str::uuid()->toString(),
                 'title' => $playlist::getName(),
                 'status' => PlaylistStatus::PRIVATE,
-                'is_deletable' => false
+                'is_deletable' => false,
             ]);
         }
     }

@@ -17,12 +17,12 @@ return [
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'redirect' => env('APP_URL') . '/oauth/callback/google',
+        'redirect' => env('APP_URL').'/oauth/callback/google',
     ],
     'facebook' => [
         'client_id' => env('FACEBOOK_CLIENT_ID'),
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect' => env('APP_URL') . '/oauth/callback/facebook',
+        'redirect' => env('APP_URL').'/oauth/callback/facebook',
     ],
     'youtube' => [
         'api_key' => env('YOUTUBE_API_KEY', ''),
@@ -31,9 +31,9 @@ return [
         'api_key' => env('BREVO_API_KEY', ''),
     ],
     'turnstile' => [
-        'site_key'   => env('TURNSTILE_SITE_KEY'),
+        'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
-        'enabled'    => env('TURNSTILE_ENABLED', true),
+        'enabled' => env('TURNSTILE_ENABLED', true),
     ],
     'webhook_base_url' => env('WEBHOOK_BASE_URL'),
     'oauth_services' => ['google', 'facebook'],

@@ -22,7 +22,7 @@ readonly class StoreVideoAction
         $validated = $request->safe()->merge([
             'slug' => $request->string('title')->slug(),
             'scheduled_at' => $request->date('scheduled_at'),
-            'published_at' => $this->determinePublishedAt($request)
+            'published_at' => $this->determinePublishedAt($request),
         ])->toArray();
 
         $video->update($validated);
@@ -36,13 +36,13 @@ readonly class StoreVideoAction
 
     private function determinePublishedAt(StoreVideoRequest $request): ?CarbonInterface
     {
-        return match($request->integer('status')) {
+        return match ($request->integer('status')) {
             VideoStatus::PUBLIC->value, VideoStatus::UNLISTED->value => now(),
             default => null,
         };
     }
 
-    private function syncPlaylists (Video $video, array $playlistIds): void
+    private function syncPlaylists(Video $video, array $playlistIds): void
     {
         $playlists = Playlist::query()
             ->whereIn('id', $playlistIds)
@@ -51,7 +51,7 @@ readonly class StoreVideoAction
 
         foreach ($playlists as $playlist) {
             $playlist->videos()->attach([
-                $video->id => ['position' => is_null($playlist->last_position) ? 0 : $playlist->last_position + 1]
+                $video->id => ['position' => is_null($playlist->last_position) ? 0 : $playlist->last_position + 1],
             ]);
         }
     }

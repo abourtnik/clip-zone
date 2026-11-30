@@ -16,7 +16,7 @@ class ThumbnailFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'file' => fake()->regexify('^[a-zA-Z0-9]{40}\.jpg$'),
@@ -34,10 +34,8 @@ class ThumbnailFactory extends Factory
 
     /**
      * Indicate that the thumbnail is generated.
-     *
-     * @return Factory
      */
-    public function generated() : Factory
+    public function generated(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
@@ -48,10 +46,8 @@ class ThumbnailFactory extends Factory
 
     /**
      * Indicate that the thumbnail is uploaded.
-     *
-     * @return Factory
      */
-    public function uploaded() : Factory
+    public function uploaded(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
@@ -62,10 +58,8 @@ class ThumbnailFactory extends Factory
 
     /**
      * Indicate that the thumbnail is error.
-     *
-     * @return Factory
      */
-    public function error() : Factory
+    public function error(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
@@ -76,17 +70,13 @@ class ThumbnailFactory extends Factory
 
     /**
      * Indicate that the thumbnail is active.
-     *
-     * @return Factory
      */
-    public function active() : Factory
+    public function active(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'is_active' => true
+                'is_active' => true,
             ];
         });
     }
-
-
 }

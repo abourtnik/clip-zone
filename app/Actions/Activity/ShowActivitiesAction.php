@@ -2,12 +2,10 @@
 
 namespace App\Actions\Activity;
 
-
 use App\Models\Activity;
 use App\Models\Comment;
 use App\Models\Interaction;
 use App\Models\Video;
-
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Query\JoinClause;
@@ -18,10 +16,10 @@ class ShowActivitiesAction
 {
     public function data(): array
     {
-       return [
-           'activities' => $this->getActivities(),
-           'count' => $this->buildCountsQuery(),
-       ];
+        return [
+            'activities' => $this->getActivities(),
+            'count' => $this->buildCountsQuery(),
+        ];
     }
 
     public function getActivities(): LengthAwarePaginator
@@ -42,10 +40,10 @@ class ShowActivitiesAction
                                         $query->withTrashed();
                                     }],
                                 ]);
-                            }
+                            },
                         ],
                     ]);
-                }
+                },
             ])
             ->latest('perform_at')
             ->paginate(12)

@@ -2,8 +2,8 @@
 
 namespace App\Data;
 
-use App\Models\Video;
 use App\Models\Playlist;
+use App\Models\Video;
 
 class NextVideoDTO
 {

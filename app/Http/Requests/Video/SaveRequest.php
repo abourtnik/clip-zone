@@ -13,10 +13,8 @@ class SaveRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -33,22 +31,22 @@ class SaveRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'video_id' => [
                 'required',
-                Rule::exists('videos', 'id')->where(function (Builder $query){
+                Rule::exists('videos', 'id')->where(function (Builder $query) {
                     return $query->whereIn('status', [VideoStatus::PUBLIC, VideoStatus::UNLISTED])->orWhere('user_id', Auth::user()->id);
                 }),
             ],
             'playlist_id' => [
                 'required',
-                Rule::exists('playlists', 'id')->where(function (Builder $query){
+                Rule::exists('playlists', 'id')->where(function (Builder $query) {
                     return $query
                         ->where('user_id', $this->user()->id)
                         ->whereNot('title', LikedVideosPlaylist::getName());
-                })
+                }),
             ],
         ];
     }

@@ -6,7 +6,7 @@ use Illuminate\Support\Str;
 
 class MeilisearchFilter extends DriverFilter
 {
-    public function apply() : array
+    public function apply(): array
     {
         $filters = [];
 

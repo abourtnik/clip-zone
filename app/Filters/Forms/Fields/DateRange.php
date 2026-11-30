@@ -4,11 +4,11 @@ namespace App\Filters\Forms\Fields;
 
 use Kris\LaravelFormBuilder\Fields\FormField;
 
-class DateRange extends FormField {
-
+class DateRange extends FormField
+{
     public const string NAME = 'date_range';
 
-    protected function getTemplate() : string
+    protected function getTemplate(): string
     {
         return 'forms.fields.date_range';
     }

@@ -17,15 +17,17 @@ use Symfony\Component\Intl\Countries;
 
 class ProfileController
 {
-    public function edit(): View {
+    public function edit(): View
+    {
         return view('users.profile.edit', [
             'user' => Auth::user()->load('premium_subscription'),
             'billing_profile_url' => Auth::user()->stripe_id ? Auth::user()->billingPortalUrl(route('user.edit')) : null,
-            'countries' => Countries::getNames(Auth::user()->preferredLocale())
+            'countries' => Countries::getNames(Auth::user()->preferredLocale()),
         ]);
     }
 
-    public function update(UpdateUserRequest $request) : RedirectResponse {
+    public function update(UpdateUserRequest $request): RedirectResponse
+    {
 
         $user = auth()->user();
 
@@ -36,7 +38,7 @@ class ProfileController
 
         $user->update($validated);
 
-        if ($request->string('email')->isNotEmpty() && !$request->string('email')->is($user->email) && !$user->getTemporaryEmailForVerification()) {
+        if ($request->string('email')->isNotEmpty() && ! $request->string('email')->is($user->email) && ! $user->getTemporaryEmailForVerification()) {
             EmailUpdated::dispatch($request->string('email'));
         }
 
@@ -47,14 +49,15 @@ class ProfileController
         return redirect()
             ->route('user.edit')
             ->with([
-                'status' => __('Your profile information has been updated successfully !')
+                'status' => __('Your profile information has been updated successfully !'),
             ]);
     }
 
-    public function updatePassword(Request $request): RedirectResponse {
+    public function updatePassword(Request $request): RedirectResponse
+    {
 
         $request->validate([
-            'new_password' => ['required', 'confirmed', Password::min(6)]
+            'new_password' => ['required', 'confirmed', Password::min(6)],
         ]);
 
         PasswordUpdated::dispatch($request->string('new_password'));
@@ -62,11 +65,12 @@ class ProfileController
         return redirect()
             ->route('user.edit')
             ->with([
-                'status' => __('Your password has been updated successfully !')
+                'status' => __('Your password has been updated successfully !'),
             ]);
     }
 
-    public function delete(): RedirectResponse {
+    public function delete(): RedirectResponse
+    {
 
         DeleteUser::dispatch(Auth::user());
 
@@ -74,5 +78,4 @@ class ProfileController
 
         return redirect()->route('pages.home');
     }
-
 }

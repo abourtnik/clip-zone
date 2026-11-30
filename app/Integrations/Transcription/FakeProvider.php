@@ -26,10 +26,10 @@ class FakeProvider implements TranscriptionContract
     public function getTranscript(string $transcriptId): array
     {
         return [
-            'id'            => $transcriptId,
-            'status'        => 'completed',
+            'id' => $transcriptId,
+            'status' => 'completed',
             'language_code' => 'en',
-            'text'          => 'Fake transcript',
+            'text' => 'Fake transcript',
         ];
     }
 

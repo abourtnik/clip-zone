@@ -12,10 +12,8 @@ class ToggleSubtitleRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -30,7 +28,7 @@ class ToggleSubtitleRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         /** @var Video $video */
         $video = $this->route('video');
@@ -55,7 +53,7 @@ class ToggleSubtitleRequest extends FormRequest
         ];
     }
 
-    public function messages() : array
+    public function messages(): array
     {
         return [
             'language.unique' => __('This language is already used for another active subtitle'),

@@ -9,10 +9,8 @@ class UserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run() : void
+    public function run(): void
     {
         // Admin
         User::factory()
@@ -20,7 +18,7 @@ class UserSeeder extends Seeder
             ->withDefaultPlaylists()
             ->create([
                 'username' => 'admin',
-                'password' => 'admin'
+                'password' => 'admin',
             ]);
 
         // Basic users

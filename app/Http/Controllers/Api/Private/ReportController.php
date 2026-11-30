@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class ReportController extends Controller
 {
-    public function report (ReportRequest $request) : Response {
+    public function report(ReportRequest $request): Response
+    {
 
         /** @var class-string<Video|Comment> $type */
         $type = $request->string('type')->value();

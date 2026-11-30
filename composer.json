@@ -39,7 +39,7 @@
         "barryvdh/laravel-ide-helper": "^v3.5.4",
         "fruitcake/laravel-debugbar": "^4.0",
         "larastan/larastan": "^v3.0.2",
-        "laravel/pint": "^1.0",
+        "laravel/pint": "^1.32",
         "mockery/mockery": "^1.5",
         "nunomaduro/collision": "^8.1",
         "phpunit/phpunit": "^12.0"

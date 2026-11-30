@@ -20,31 +20,24 @@ class ExportError extends Notification
         $this->export = $export;
     }
 
-
     /**
      * Get the notification's delivery channels.
-     *
-     * @param User $notifiable
-     * @return array
      */
-    public function via(User $notifiable) : array
+    public function via(User $notifiable): array
     {
         return ['database', 'broadcast'];
     }
 
     /**
      * Get the array representation of the notification.
-     *
-     * @param  User $notifiable
-     * @return array
      */
-    public function toArray(User $notifiable) : array
+    public function toArray(User $notifiable): array
     {
         return [
             'message' => __('Your export was failed !'),
             'url' => route('admin.exports.index'),
             'created_at' => now(),
-            'is_read' => false
+            'is_read' => false,
         ];
     }
 }

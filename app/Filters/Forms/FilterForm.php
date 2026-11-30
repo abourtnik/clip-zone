@@ -11,7 +11,7 @@ class FilterForm extends Form
         'url' => null,
         'attr' => [
             'class' => 'mb-4 row align-items-end gx-2 gy-2',
-            'x-show.important' => 'filters'
+            'x-show.important' => 'filters',
         ],
         'template' => 'forms.filter_form',
     ];

@@ -6,9 +6,9 @@ use App\Filters\SearchFilters;
 use App\Http\Requests\SearchRequest;
 use App\Models\User;
 use App\Models\Video;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\View\View;
 use Meilisearch\Client;
 use Meilisearch\Contracts\FederationOptions;
@@ -20,7 +20,9 @@ class PerformSearch
     const int PER_PAGE = 12;
 
     private ?string $q;
+
     private SearchFilters $filters;
+
     private SearchRequest $searchRequest;
 
     public function execute(SearchRequest $searchRequest, SearchFilters $filters): View
@@ -29,17 +31,17 @@ class PerformSearch
         $this->filters = $filters;
         $this->q = $searchRequest->validated('q');
 
-        if (!$this->q) {
+        if (! $this->q) {
             return view('pages.search', [
                 'search' => $this->q,
-                'results' => collect()
+                'results' => collect(),
             ]);
         }
 
         return view('pages.search', [
             'search' => $this->q,
             'results' => $this->getResults(),
-            'filters' => $filters->receivedFilters()
+            'filters' => $filters->receivedFilters(),
         ]);
     }
 
@@ -51,7 +53,7 @@ class PerformSearch
 
         $offset = ($page - 1) * self::PER_PAGE;
 
-        $federation = (new MultiSearchFederation())
+        $federation = (new MultiSearchFederation)
             ->setLimit(self::PER_PAGE)
             ->setOffset($offset);
 
@@ -99,7 +101,6 @@ class PerformSearch
             ->groupBy(fn ($hit) => $indexToResource->get($hit['_federation']['indexUid'] ?? null))
             ->map(fn (Collection $group) => $group->pluck('id')->all());
 
-
         $modelsByResource = $idsByResource->map(
             fn (array $ids, string $resourceKey) => $resources[$resourceKey]['hydrate']($ids)->keyBy('id')
         );
@@ -122,8 +123,8 @@ class PerformSearch
         return [
             'video' => [
                 'model' => Video::class,
-                'query' => (new SearchQuery())
-                    ->setIndexUid((new Video())->searchableAs())
+                'query' => (new SearchQuery)
+                    ->setIndexUid((new Video)->searchableAs())
                     ->setAttributesToRetrieve(['id'])
                     ->setAttributesToHighlight(['title', 'description', 'user'])
                     ->setAttributesToCrop(['description:50'])
@@ -138,14 +139,14 @@ class PerformSearch
             ],
             'user' => [
                 'model' => User::class,
-                'query' => (new SearchQuery())
-                    ->setIndexUid((new User())->searchableAs())
+                'query' => (new SearchQuery)
+                    ->setIndexUid((new User)->searchableAs())
                     ->setAttributesToRetrieve(['id'])
-                    ->setAttributesToHighlight(['username','description', 'website', 'slug'])
+                    ->setAttributesToHighlight(['username', 'description', 'website', 'slug'])
                     ->setAttributesToCrop(['description:50'])
                     ->setSort(['videos:desc', 'created_at:desc'])
                     ->setQuery($this->q)
-                    ->setFederationOptions((new FederationOptions())->setWeight(1.2)),
+                    ->setFederationOptions((new FederationOptions)->setWeight(1.2)),
                 'hydrate' => fn (array $ids): EloquentCollection => User::query()
                     ->whereIn('id', $ids)
                     ->withCount(['videos', 'subscribers'])

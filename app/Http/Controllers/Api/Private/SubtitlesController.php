@@ -33,7 +33,7 @@ class SubtitlesController extends Controller
     {
         $validated = $request->safe()->merge([
             'file' => File::storeAndDelete($request->file('file'), Subtitle::FILE_FOLDER),
-            'status' => SubtitleStatus::UPLOADED
+            'status' => SubtitleStatus::UPLOADED,
         ])->toArray();
 
         $subtitle = $video->subtitles()->create($validated);
@@ -54,7 +54,7 @@ class SubtitlesController extends Controller
 
     public function toggle(ToggleSubtitleRequest $request, Video $video, Subtitle $subtitle): SubtitleListResource
     {
-        $subtitle->update(['is_enabled' => !$subtitle->is_enabled]);
+        $subtitle->update(['is_enabled' => ! $subtitle->is_enabled]);
 
         return new SubtitleListResource($subtitle);
     }
@@ -62,6 +62,7 @@ class SubtitlesController extends Controller
     public function destroy(Video $video, Subtitle $subtitle): Response
     {
         $subtitle->delete();
+
         return response()->noContent();
     }
 }

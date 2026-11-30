@@ -9,14 +9,15 @@ use App\Models\Video;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Testing\Fluent\AssertableJson;
-use Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
 
 class SubtitleTest extends TestCase
 {
     use RefreshDatabase;
 
     private Video $video;
+
     private User $user;
 
     protected function setUp(): void
@@ -39,24 +40,22 @@ class SubtitleTest extends TestCase
 
         $response
             ->assertStatus(200)
-            ->assertJson(fn (AssertableJson $json) =>
-                $json
-                    ->has('data', 3, fn (AssertableJson $json) =>
-                        $json
-                            ->whereType('id', 'integer')
-                            ->whereType('video_id', 'string')
-                            ->whereType('name', 'string')
-                            ->whereType('language', 'string|null')
-                            ->whereType('file_name', 'string|null')
-                            ->whereType('file_url', 'string|null')
-                            ->whereType('status', 'integer')
-                            ->whereType('is_generated', 'boolean')
-                            ->whereType('is_uploaded', 'boolean')
-                            ->whereType('is_enabled', 'boolean')
-                            ->whereType('is_empty', 'boolean')
-                            ->whereType('created_at', 'string')
-                            ->etc()
-                    )
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 3, fn (AssertableJson $json) => $json
+                    ->whereType('id', 'integer')
+                    ->whereType('video_id', 'string')
+                    ->whereType('name', 'string')
+                    ->whereType('language', 'string|null')
+                    ->whereType('file_name', 'string|null')
+                    ->whereType('file_url', 'string|null')
+                    ->whereType('status', 'integer')
+                    ->whereType('is_generated', 'boolean')
+                    ->whereType('is_uploaded', 'boolean')
+                    ->whereType('is_enabled', 'boolean')
+                    ->whereType('is_empty', 'boolean')
+                    ->whereType('created_at', 'string')
+                    ->etc()
+                )
             );
     }
 
@@ -106,7 +105,7 @@ class SubtitleTest extends TestCase
 
         $this
             ->actingAs($this->user)
-            ->patch(route('subtitles.toggle', ['subtitle' => $subtitle, 'video' => $this->video]),)
+            ->patch(route('subtitles.toggle', ['subtitle' => $subtitle, 'video' => $this->video]))
             ->assertStatus(200);
 
         $this->assertNotEquals($subtitle->is_enabled, $subtitle->fresh()->is_enabled);

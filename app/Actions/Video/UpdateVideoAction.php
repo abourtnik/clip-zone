@@ -34,7 +34,7 @@ readonly class UpdateVideoAction
 
     private function determineScheduledAt(UpdateVideoRequest $request): ?string
     {
-        return match($request->integer('status')) {
+        return match ($request->integer('status')) {
             VideoStatus::SCHEDULED->value => $request->date('scheduled_at'),
             default => null,
         };
@@ -48,13 +48,13 @@ readonly class UpdateVideoAction
             return $video->published_at;
         }
 
-        return match($request->integer('status')) {
+        return match ($request->integer('status')) {
             VideoStatus::PUBLIC->value, VideoStatus::UNLISTED->value => now(),
             default => null,
         };
     }
 
-    private function syncPlaylists (Video $video, array $playlistIds): void
+    private function syncPlaylists(Video $video, array $playlistIds): void
     {
         $dataToSync = [];
 
@@ -67,7 +67,7 @@ readonly class UpdateVideoAction
 
             $playlist = $playlists->where('id', $playlist_id)->first();
 
-            if (!$playlist) {
+            if (! $playlist) {
                 continue;
             }
 
@@ -75,6 +75,7 @@ readonly class UpdateVideoAction
 
             if ($playlistVideo) {
                 $dataToSync[$playlist_id] = ['position' => $playlistVideo->pivot->position];
+
                 continue;
             }
 

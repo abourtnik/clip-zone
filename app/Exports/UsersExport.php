@@ -5,13 +5,12 @@ namespace App\Exports;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Maatwebsite\Excel\Concerns\WithColumnFormatting;
-use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 
-class UsersExport implements FromCollection, WithHeadings, WithMapping, WithColumnFormatting
+class UsersExport implements FromCollection, WithColumnFormatting, WithHeadings, WithMapping
 {
     public string $fileName = 'users';
 
@@ -22,7 +21,7 @@ class UsersExport implements FromCollection, WithHeadings, WithMapping, WithColu
         $this->filters = $filters;
     }
 
-    public function collection() : Collection
+    public function collection(): Collection
     {
         return User::filter($this->filters)->get();
     }
@@ -45,7 +44,7 @@ class UsersExport implements FromCollection, WithHeadings, WithMapping, WithColu
             $row->id,
             $row->username,
             $row->email,
-            $row->is_admin ? 'X': '',
+            $row->is_admin ? 'X' : '',
             $row->created_at->format('Y-m-d H:i:s'),
             $row->updated_at->format('Y-m-d H:i:s'),
         ];

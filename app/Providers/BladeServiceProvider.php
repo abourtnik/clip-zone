@@ -9,8 +9,6 @@ class BladeServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register(): void
     {
@@ -19,13 +17,12 @@ class BladeServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
     public function boot(): void
     {
         Blade::directive('size', function ($expression) {
             $sizeVar = trim(explode(',', $expression)[0]);
+
             return "<?php echo is_null({$sizeVar}) ? '' : Number::fileSize({$expression}) ?>";
         });
 

@@ -29,12 +29,12 @@ class Subscription extends Model
         'card_expired_at' => 'date',
     ];
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function plan() : BelongsTo
+    public function plan(): BelongsTo
     {
         return $this->belongsTo(Plan::class);
     }
@@ -42,7 +42,7 @@ class Subscription extends Model
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => !$this->is_canceled && !$this->is_unpaid
+            get: fn () => ! $this->is_canceled && ! $this->is_unpaid
         );
     }
 
@@ -56,7 +56,7 @@ class Subscription extends Model
     protected function isTrialCanceled(): Attribute
     {
         return Attribute::make(
-            get: fn () => !is_null($this->ends_at)
+            get: fn () => ! is_null($this->ends_at)
         );
     }
 
@@ -77,7 +77,7 @@ class Subscription extends Model
     protected function status(): Attribute
     {
         return Attribute::make(
-            get: fn () => match($this->stripe_status) {
+            get: fn () => match ($this->stripe_status) {
                 StripeSubscription::STATUS_ACTIVE => __('Active'),
                 StripeSubscription::STATUS_TRIALING => __('In trial period'),
                 StripeSubscription::STATUS_CANCELED => __('Canceled'),
@@ -92,9 +92,6 @@ class Subscription extends Model
 
     /**
      * Scope a query to only include active subscriptions.
-     *
-     * @param  Builder $query
-     * @return void
      */
     public function scopeActive(Builder $query): void
     {

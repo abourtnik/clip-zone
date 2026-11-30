@@ -24,17 +24,15 @@ class DeleteUnconfirmedUsers extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $count = User::query()
             ->whereNull('email_verified_at')
             ->where('created_at', '<', now()->subMinutes(Config::get('auth.verification.expire', 1440)))
             ->forceDelete();
 
-        $this->info(now()->format('Y-m-d H:i:s').' - Delete ' .$count. ' unconfirmed users');
+        $this->info(now()->format('Y-m-d H:i:s').' - Delete '.$count.' unconfirmed users');
 
         return self::SUCCESS;
     }

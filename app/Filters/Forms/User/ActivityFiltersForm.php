@@ -21,11 +21,11 @@ class ActivityFiltersForm extends FilterForm
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-md'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 
-    private function getTypes () : array
+    private function getTypes(): array
     {
         return [
             'video_likes' => __('Liked videos'),

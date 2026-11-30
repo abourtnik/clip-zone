@@ -6,5 +6,5 @@ return [
     'email_reminder' => 'Nous vous enverrons un e-mail de rappel :days jours avant la fin de votre période d\'essai :app_name Premium.',
     'get' => 'Obtenir :app_name Premium',
     'billing_without_trial' => 'La facturation débutera le :date, et sera reconduite automatiquement chaque :period.',
-    'exist' => "Vous disposez déjà d'un abonnement, veuillez le gérer sur votre <a href=':route'>compte</a>."
+    'exist' => "Vous disposez déjà d'un abonnement, veuillez le gérer sur votre <a href=':route'>compte</a>.",
 ];

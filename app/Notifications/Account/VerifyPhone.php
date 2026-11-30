@@ -5,19 +5,17 @@ namespace App\Notifications\Account;
 use App\Channels\SmsChannel;
 use App\Channels\SmsMessage;
 use App\Models\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Bus\Queueable;
 
 class VerifyPhone extends Notification implements ShouldQueue
 {
     use Queueable;
+
     /**
      * Get the notification's channels.
-     *
-     * @param User $notifiable
-     * @return array|string
      */
     public function via(User $notifiable): array|string
     {
@@ -26,9 +24,6 @@ class VerifyPhone extends Notification implements ShouldQueue
 
     /**
      * Build the mail representation of the notification.
-     *
-     * @param User $notifiable
-     * @return MailMessage
      */
     public function toMail(User $notifiable): MailMessage
     {

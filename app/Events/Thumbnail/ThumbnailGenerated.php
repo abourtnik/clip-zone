@@ -4,10 +4,10 @@ namespace App\Events\Thumbnail;
 
 use App\Models\Thumbnail;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
-use Illuminate\Broadcasting\PrivateChannel;
 
 class ThumbnailGenerated implements ShouldBroadcast
 {
@@ -27,12 +27,10 @@ class ThumbnailGenerated implements ShouldBroadcast
 
     /**
      * Get the channels the event should broadcast on.
-     *
-     * @return PrivateChannel
      */
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.' .$this->thumbnail->video->user_id);
+        return new PrivateChannel('App.Models.User.'.$this->thumbnail->video->user_id);
     }
 
     /**
@@ -43,7 +41,8 @@ class ThumbnailGenerated implements ShouldBroadcast
         return 'thumbnail.generated';
     }
 
-    public function broadcastWith(): array {
+    public function broadcastWith(): array
+    {
 
         return [
             'id' => $this->thumbnail->id,

@@ -3,12 +3,12 @@
 namespace App\Services;
 
 use App\Models\Transaction;
-use Barryvdh\DomPDF\PDF;
 use Barryvdh\DomPDF\Facade\Pdf as PdfFacade;
+use Barryvdh\DomPDF\PDF;
 use Illuminate\Support\Traits\Localizable;
 
-class InvoiceService {
-
+class InvoiceService
+{
     use Localizable;
 
     public function generate(Transaction $transaction): PDF

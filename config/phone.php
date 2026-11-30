@@ -6,6 +6,6 @@ return [
             'prefix' => '+33',
             'code' => 'FR',
             'flag' => '🇫🇷',
-        ]
+        ],
     ],
 ];

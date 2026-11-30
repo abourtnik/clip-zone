@@ -13,8 +13,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class UserShowResource extends JsonResource
 {
-
     public static $wrap = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -30,7 +30,7 @@ class UserShowResource extends JsonResource
             'banner' => $this->banner_url,
             'show_subscribers' => $this->show_subscribers,
             $this->mergeWhen($this->show_subscribers, [
-                'subscribers' => $this->subscribers_count
+                'subscribers' => $this->subscribers_count,
             ]),
             $this->mergeWhen(auth()->check(), [
                 'subscribed_by_auth_user' => $this->resource->subscribed_by_auth_user,
@@ -40,10 +40,10 @@ class UserShowResource extends JsonResource
             'description' => $this->description,
             'website' => $this->website,
             'country_code' => $this->country,
-            'country' => $this->when(!is_null($this->country), $this->country_name),
+            'country' => $this->when(! is_null($this->country), $this->country_name),
             'views' => $this->whenCounted('videos_views'),
             'created_at' => $this->created_at,
-            'pinned_video' => $this->when(!is_null($this->pinned_video), function () {
+            'pinned_video' => $this->when(! is_null($this->pinned_video), function () {
                 return VideoListResource::make($this->pinned_video);
             }, null),
             'videos' => VideoListResource::collection($this->videos),

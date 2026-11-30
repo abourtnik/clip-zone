@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Auth;
 
 class SearchController
 {
-    public function users(SearchRequest $request): ResourceCollection {
+    public function users(SearchRequest $request): ResourceCollection
+    {
 
         $q = $request->string('q');
 
@@ -34,7 +35,8 @@ class SearchController
         );
     }
 
-    public function videos(SearchRequest $request): ResourceCollection {
+    public function videos(SearchRequest $request): ResourceCollection
+    {
 
         $q = $request->string('q');
 
@@ -43,15 +45,15 @@ class SearchController
         return VideoListResource::collection(
             Video::query()
                 ->where(
-                    fn($q) => $q
+                    fn ($q) => $q
                         ->active()
-                        ->orWhere(fn($q) => $q
-                            ->where('user_id' , Auth::user()->id)
+                        ->orWhere(fn ($q) => $q
+                            ->where('user_id', Auth::user()->id)
                             ->whereNotNull('uploaded_at'))
                         ->whereNotIn('status', [VideoStatus::DRAFT, VideoStatus::BANNED, VideoStatus::FAILED])
                 )
                 ->where(
-                    fn($query) => $query
+                    fn ($query) => $query
                         ->whereAny(['title', 'description'], 'LIKE', '%'.$q.'%')
                         ->orWhereRelation('user', 'username', 'LIKE', $match)
                 )

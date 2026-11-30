@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Listable;
 
-enum ExportStatus : int {
-
+enum ExportStatus: int
+{
     use Listable;
 
     case PENDING = 0;
@@ -14,8 +14,7 @@ enum ExportStatus : int {
 
     public function color(): string
     {
-        return match($this)
-        {
+        return match ($this) {
             self::PENDING => 'warning',
             self::COMPLETED => 'success',
             self::ERROR => 'danger',
@@ -24,8 +23,7 @@ enum ExportStatus : int {
 
     public function icon(): string
     {
-        return match($this)
-        {
+        return match ($this) {
             self::PENDING => 'clock',
             self::COMPLETED => 'check',
             self::ERROR => 'circle-exclamation',

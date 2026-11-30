@@ -20,18 +20,18 @@ class CommentFilters extends MySQLFilter
         return $this->builder->where('content', 'LIKE', $match);
     }
 
-    public function replies (string $value): Builder
+    public function replies(string $value): Builder
     {
         return $this->builder
-            ->when($value === 'with', fn($query) => $query->has('replies'))
-            ->when($value === 'without', fn($query) => $query->doesntHave('replies'));
+            ->when($value === 'with', fn ($query) => $query->has('replies'))
+            ->when($value === 'without', fn ($query) => $query->doesntHave('replies'));
     }
 
-    public function ban (string $value): Builder
+    public function ban(string $value): Builder
     {
         return $this->builder
-            ->when($value === 'banned', fn($query) => $query->whereNotNull('banned_at'))
-            ->when($value === 'not_banned', fn($query) => $query->whereNull('banned_at'));
+            ->when($value === 'banned', fn ($query) => $query->whereNotNull('banned_at'))
+            ->when($value === 'not_banned', fn ($query) => $query->whereNull('banned_at'));
     }
 
     public function video(string $value): Builder

@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Auth;
 
 class ReportController extends Controller
 {
-    public function index() : View {
+    public function index(): View
+    {
         return view('users.reports.index', [
             'reports' => Report::filter()
                 ->where('user_id', Auth::id())
@@ -23,17 +24,18 @@ class ReportController extends Controller
                         $morphTo->morphWith([
                             User::class,
                             Video::class => ['user'],
-                            Comment::class => ['video', 'user']
+                            Comment::class => ['video', 'user'],
                         ]);
-                    }
+                    },
                 ])
                 ->orderBy('created_at', 'desc')
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function cancel (Report $report) : RedirectResponse {
+    public function cancel(Report $report): RedirectResponse
+    {
 
         $report->delete();
 

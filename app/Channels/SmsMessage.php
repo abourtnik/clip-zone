@@ -5,7 +5,9 @@ namespace App\Channels;
 class SmsMessage
 {
     protected string $to;
+
     protected string $from;
+
     protected array $lines;
 
     /**

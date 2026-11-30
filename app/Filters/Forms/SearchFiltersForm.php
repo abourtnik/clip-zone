@@ -10,7 +10,7 @@ class SearchFiltersForm extends FilterForm
     {
         $this
             ->add('q', Field::HIDDEN, [
-                'value' => $this->request->string('q')
+                'value' => $this->request->string('q'),
             ])
             ->add('type', Field::SELECT, [
                 'label' => __('Type'),
@@ -29,7 +29,7 @@ class SearchFiltersForm extends FilterForm
                     'today' => __('Today'),
                     'week' => __('This week'),
                     'month' => __('This month'),
-                    'year' => __('This year')
+                    'year' => __('This year'),
                 ],
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-lg'],
                 'empty_value' => __('All'),
@@ -40,7 +40,7 @@ class SearchFiltersForm extends FilterForm
                 'choices' => [
                     '4' => __('Under 4 minutes'),
                     '4-20' => __('4-20 minutes'),
-                    '20' => __('Over 20 minutes')
+                    '20' => __('Over 20 minutes'),
                 ],
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-lg'],
                 'empty_value' => __('All'),

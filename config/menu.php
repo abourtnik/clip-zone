@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\CustomPlaylistType;
+
 return [
     'front' => [
         'top' => [
@@ -37,17 +39,17 @@ return [
                     'icon' => 'clock',
                     'route' => 'custom-playlist.show',
                     'params' => [
-                        'type' => \App\Enums\CustomPlaylistType::WATCH_LATER
-                    ]
+                        'type' => CustomPlaylistType::WATCH_LATER,
+                    ],
                 ],
                 [
                     'title' => 'Liked videos',
                     'icon' => 'thumbs-up',
                     'route' => 'custom-playlist.show',
                     'params' => [
-                        'type' => \App\Enums\CustomPlaylistType::LIKED_VIDEOS
-                    ]
-                ]
+                        'type' => CustomPlaylistType::LIKED_VIDEOS,
+                    ],
+                ],
             ],
         ],
     ],
@@ -91,7 +93,7 @@ return [
             'title' => 'Invoices',
             'icon' => 'receipt',
             'route' => 'user.invoices.index',
-        ]
+        ],
     ],
     'admin' => [
         [
@@ -155,6 +157,6 @@ return [
             'icon' => 'bars-progress',
             'route' => 'admin.horizon',
             'new_tab' => true,
-        ]
-    ]
+        ],
+    ],
 ];

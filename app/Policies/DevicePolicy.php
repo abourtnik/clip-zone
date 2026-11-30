@@ -13,10 +13,6 @@ class DevicePolicy
 
     /**
      * Determine whether the user can update the device.
-     *
-     * @param User $user
-     * @param Device $device
-     * @return Response|bool
      */
     public function update(User $user, Device $device): Response|bool
     {
@@ -27,10 +23,6 @@ class DevicePolicy
 
     /**
      * Determine whether the user can delete the device.
-     *
-     * @param User $user
-     * @param Device $device
-     * @return Response|bool
      */
     public function delete(User $user, Device $device): Response|bool
     {

@@ -2,20 +2,17 @@
 
 namespace App\Http\Requests\Device;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Illuminate\Database\Query\Builder;
-
 
 class UpdateDeviceRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -25,7 +22,7 @@ class UpdateDeviceRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'name' => [
@@ -34,8 +31,8 @@ class UpdateDeviceRequest extends FormRequest
                 'max:50',
                 Rule::unique('personal_access_tokens', 'name')
                     ->where(fn (Builder $query) => $query->where('tokenable_id', Auth::user()->id))
-                    ->ignore($this->route('device'))
-            ]
+                    ->ignore($this->route('device')),
+            ],
         ];
     }
 }

@@ -1,15 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ExportController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CommentController;
+use App\Http\Controllers\Admin\ExportController;
+use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SpamController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VideoController;
-use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\PlanController;
-use App\Http\Controllers\Admin\InvoiceController;
-use App\Http\Controllers\Admin\SpamController;
 
 Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function () {
 
@@ -86,14 +86,12 @@ Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function ()
     });
 
     // Logs
-    Route::get('/logs', fn() => redirect('logs'))->name('logs');
+    Route::get('/logs', fn () => redirect('logs'))->name('logs');
 
     // Horizon
-    Route::get('/horizon', fn() => redirect('horizon'))->name('horizon');
+    Route::get('/horizon', fn () => redirect('horizon'))->name('horizon');
 
     // IMPERSONATE
     Route::impersonate();
 
 });
-
-

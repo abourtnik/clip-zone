@@ -13,10 +13,6 @@ class NotificationPolicy
 
     /**
      * Determine whether the user can read notification.
-     *
-     * @param User $user
-     * @param Notification $notification
-     * @return Response|bool
      */
     public function read(User $user, Notification $notification): Response|bool
     {
@@ -27,10 +23,6 @@ class NotificationPolicy
 
     /**
      * Determine whether the user can unread notification.
-     *
-     * @param User $user
-     * @param Notification $notification
-     * @return Response|bool
      */
     public function unread(User $user, Notification $notification): Response|bool
     {
@@ -41,10 +33,6 @@ class NotificationPolicy
 
     /**
      * Determine whether the user can view click on notification.
-     *
-     * @param User $user
-     * @param Notification $notification
-     * @return Response|bool
      */
     public function click(User $user, Notification $notification): Response|bool
     {
@@ -55,10 +43,6 @@ class NotificationPolicy
 
     /**
      * Determine whether the user can delete notification.
-     *
-     * @param User $user
-     * @param Notification $notification
-     * @return Response|bool
      */
     public function delete(User $user, Notification $notification): Response|bool
     {

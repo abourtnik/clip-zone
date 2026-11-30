@@ -4,23 +4,20 @@ namespace App\Http\Requests\Video;
 
 use App\Enums\VideoType;
 use App\Rules\MimetypeEnum;
-use Illuminate\Support\Number;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Number;
 use Illuminate\Validation\Rule;
-use Closure;
 
 class FileRequest extends FormRequest
 {
     public const int CHUNK_SIZE = 10_240; // 10 MB
 
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -30,14 +27,14 @@ class FileRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'resumableFilename' => [
                 'required',
                 function (string $attribute, string $value, Closure $fail) {
                     if (mb_strlen(pathinfo($value, PATHINFO_FILENAME), 'UTF-8') > 100) {
-                        $fail(__("Your file name does not exceed 100 characters"));
+                        $fail(__('Your file name does not exceed 100 characters'));
                     }
                 },
             ],
@@ -47,7 +44,7 @@ class FileRequest extends FormRequest
                 'file',
                 // file mimetype only available on first chunk other chunk mimetype are application/octet-stream
                 Rule::when($this->integer('resumableChunkNumber') == 1, [new MimetypeEnum(VideoType::class)]),
-                'max:'.self::CHUNK_SIZE // Chunk size 10mo
+                'max:'.self::CHUNK_SIZE, // Chunk size 10mo
             ],
             'resumableIdentifier' => ['required', 'string', 'regex:/^[a-zA-Z0-9_-]{1,100}$/'],
             'resumableChunkNumber' => 'required|integer|min:1',

@@ -22,7 +22,8 @@ class PlaylistController extends Controller
         $this->authorizeResource(Playlist::class, 'playlist');
     }
 
-    public function index(): View {
+    public function index(): View
+    {
         return view('users.playlists.index', [
             'playlists' => Playlist::filter()
                 ->where('user_id', Auth::user()->id)
@@ -30,34 +31,38 @@ class PlaylistController extends Controller
                 ->withCount(['videos'])
                 ->latest('created_at')
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function create(): View {
+    public function create(): View
+    {
         return view('users.playlists.create', [
             'status' => PlaylistStatus::get(),
-            'sorts' => PlaylistSort::get()
+            'sorts' => PlaylistSort::get(),
         ]);
     }
 
-    public function store(StorePlaylistRequest $request, StorePlaylistAction $storePlaylistAction): RedirectResponse {
+    public function store(StorePlaylistRequest $request, StorePlaylistAction $storePlaylistAction): RedirectResponse
+    {
 
         $storePlaylistAction->execute($request);
 
         return redirect()->route('user.playlists.index');
     }
 
-    public function edit(Playlist $playlist): View|RedirectResponse {
+    public function edit(Playlist $playlist): View|RedirectResponse
+    {
 
         return view('users.playlists.edit', [
             'playlist' => $playlist,
             'status' => PlaylistStatus::get(),
-            'sorts' => PlaylistSort::get()
+            'sorts' => PlaylistSort::get(),
         ]);
     }
 
-    public function update(UpdatePlaylistRequest $request, Playlist $playlist, UpdatePlaylistAction $updatePlaylistAction): RedirectResponse {
+    public function update(UpdatePlaylistRequest $request, Playlist $playlist, UpdatePlaylistAction $updatePlaylistAction): RedirectResponse
+    {
 
         $updatePlaylistAction->execute($request, $playlist);
 
@@ -68,16 +73,19 @@ class PlaylistController extends Controller
         return redirect()->route('user.playlists.index');
     }
 
-    public function destroy(Playlist $playlist): RedirectResponse {
+    public function destroy(Playlist $playlist): RedirectResponse
+    {
 
         $playlist->delete();
 
         return redirect()->route('user.playlists.index');
     }
 
-    public function favorite (Playlist $playlist) : Response {
+    public function favorite(Playlist $playlist): Response
+    {
 
         Auth::user()->favorites_playlist()->toggle($playlist->id);
+
         return response()->noContent();
     }
 }

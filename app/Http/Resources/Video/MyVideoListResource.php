@@ -3,8 +3,8 @@
 namespace App\Http\Resources\Video;
 
 use App\Models\Video;
-use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @mixin Video
@@ -16,10 +16,9 @@ class MyVideoListResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request  $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->id,
@@ -34,7 +33,7 @@ class MyVideoListResource extends JsonResource
             'is_public' => $this->is_public,
             'status' => $this->status,
             'like_count' => $this->likes_count,
-            'comments_count' => $this->comments_count
+            'comments_count' => $this->comments_count,
         ];
     }
 }

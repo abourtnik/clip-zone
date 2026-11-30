@@ -10,12 +10,13 @@ use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller
 {
-    public function index(ShowDashboardAction $showDashboardAction) : View
+    public function index(ShowDashboardAction $showDashboardAction): View
     {
         return view('users.index', $showDashboardAction->data());
     }
 
-    public function subscribers() : View {
+    public function subscribers(): View
+    {
         return view('users.subscribers', [
             'subscriptions' => Subscription::query()
                 ->where('user_id', Auth::id())
@@ -25,13 +26,13 @@ class PageController extends Controller
                         return $query
                             ->withCount('subscribers')
                             ->withExists([
-                                'subscribers as is_current_user_subscribe' => fn($query) => $query->where('subscriber_id', Auth::id())
+                                'subscribers as is_current_user_subscribe' => fn ($query) => $query->where('subscriber_id', Auth::id()),
                             ]);
-                    }
+                    },
                 ])
                 ->orderBy('subscribe_at', 'desc')
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 }

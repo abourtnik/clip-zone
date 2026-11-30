@@ -3,8 +3,8 @@
 namespace App\Jobs;
 
 use App\Helpers\WebhookUrl;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Http;
@@ -24,7 +24,7 @@ class SimulateTranscriptionWebhookJob implements ShouldQueue
             ])
             ->post(WebhookUrl::for('webhook.transcript'), [
                 'transcript_id' => $this->transcriptId,
-                'status'        => 'completed',
+                'status' => 'completed',
             ])
             ->throw();
     }

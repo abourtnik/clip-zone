@@ -26,7 +26,8 @@ class VideoController extends Controller
         $this->authorizeResource(Video::class, 'video');
     }
 
-    public function index(): View {
+    public function index(): View
+    {
         return view('users.videos.index', [
             'videos' => Video::filter()
                 ->where('user_id', Auth::id())
@@ -35,19 +36,20 @@ class VideoController extends Controller
                     'user:id,pinned_video_id',
                 ])
                 ->withCount(['likes', 'dislikes', 'interactions', 'comments'])
-                ->orderByDesc((new VideoFilters())->getDateField())
+                ->orderByDesc((new VideoFilters)->getDateField())
                 ->latest('id')
                 ->paginate(15)
                 ->withQueryString(),
         ]);
     }
 
-    public function create(Video $video): View|RedirectResponse {
+    public function create(Video $video): View|RedirectResponse
+    {
 
         // Refresh video data to get real uploaded_at
         $video->refresh();
 
-        if (!$video->is_draft) {
+        if (! $video->is_draft) {
             return redirect()->route('user.videos.edit', $video);
         }
 
@@ -56,30 +58,33 @@ class VideoController extends Controller
             'status' => VideoStatus::getActive(),
             'categories' => Category::all(),
             'languages' => Video::languages(),
-            'playlists' => Auth::user()->playlists()->where('is_deletable', true)->get()
+            'playlists' => Auth::user()->playlists()->where('is_deletable', true)->get(),
         ]);
     }
 
-    public function store(StoreVideoRequest $request, Video $video, StoreVideoAction $storeVideoAction): RedirectResponse {
+    public function store(StoreVideoRequest $request, Video $video, StoreVideoAction $storeVideoAction): RedirectResponse
+    {
 
         $storeVideoAction->execute($request, $video);
 
         return redirect()->route('user.videos.index');
     }
 
-    public function show(Video $video): View {
+    public function show(Video $video): View
+    {
         return view('users.videos.show', [
             'video' => $video->loadCount([
                 'likes',
                 'dislikes',
                 'comments',
-                'interactions'
+                'interactions',
             ]),
-            'chart' => (new VideoStatsChart($video))->build()
+            'chart' => (new VideoStatsChart($video))->build(),
         ]);
     }
 
-    public function edit(Video $video): View|RedirectResponse {
+    public function edit(Video $video): View|RedirectResponse
+    {
 
         if ($video->is_draft) {
             return redirect()->route('user.videos.create', $video);
@@ -94,13 +99,14 @@ class VideoController extends Controller
                 ->where('user_id', Auth::id())
                 ->where('is_deletable', true)
                 ->withExists([
-                    'videos as has_video' => fn($q) => $q->where('video_id', $video->id)
+                    'videos as has_video' => fn ($q) => $q->where('video_id', $video->id),
                 ])
-                ->get()
+                ->get(),
         ]);
     }
 
-    public function update(UpdateVideoRequest $request, Video $video, UpdateVideoAction $updateVideoAction): RedirectResponse {
+    public function update(UpdateVideoRequest $request, Video $video, UpdateVideoAction $updateVideoAction): RedirectResponse
+    {
 
         $updateVideoAction->execute($request, $video);
 
@@ -111,17 +117,18 @@ class VideoController extends Controller
         return redirect()->route('user.videos.index');
     }
 
-    public function destroy(Video $video, DeleteVideoAction $deleteVideoAction): RedirectResponse {
+    public function destroy(Video $video, DeleteVideoAction $deleteVideoAction): RedirectResponse
+    {
 
         $deleteVideoAction->execute($video);
 
         return redirect()->back();
     }
 
-    public function pin (Video $video) : RedirectResponse
+    public function pin(Video $video): RedirectResponse
     {
         $video->user->update([
-            'pinned_video_id' => $video->id
+            'pinned_video_id' => $video->id,
         ]);
 
         return redirect()->back();
@@ -130,7 +137,7 @@ class VideoController extends Controller
     public function unpin(Video $video): RedirectResponse
     {
         $video->user->update([
-            'pinned_video_id' => null
+            'pinned_video_id' => null,
         ]);
 
         return redirect()->back();
@@ -144,10 +151,10 @@ class VideoController extends Controller
 
         $count = $videos->count();
 
-        $videos->each(fn(Video $video) => $deleteVideoAction->execute($video));
+        $videos->each(fn (Video $video) => $deleteVideoAction->execute($video));
 
         return redirect()
             ->route('user.videos.index')
-            ->withSuccess(trans_choice('videos', $count). ' deleted with success');
+            ->withSuccess(trans_choice('videos', $count).' deleted with success');
     }
 }

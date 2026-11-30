@@ -15,11 +15,11 @@ class ActivityEventSubscriber
      */
     public function handleActivityCreated(ActivityCreated $event): void
     {
-          Auth::user()->activity()->create([
-              'subject_type' => get_class($event->model),
-              'subject_id' => $event->model->id,
-              'perform_at' => $event->model->created_at
-          ]);
+        Auth::user()->activity()->create([
+            'subject_type' => get_class($event->model),
+            'subject_id' => $event->model->id,
+            'perform_at' => $event->model->created_at,
+        ]);
     }
 
     /**
@@ -31,7 +31,7 @@ class ActivityEventSubscriber
             'subject_type' => get_class($event->model),
             'subject_id' => $event->model->id,
         ])->update([
-            'perform_at' => $event->model->created_at
+            'perform_at' => $event->model->created_at,
         ]);
     }
 

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 return [
 
     /*
@@ -43,7 +45,7 @@ return [
         'api' => [
             'driver' => 'session',
             'provider' => 'users',
-        ]
+        ],
     ],
 
     /*
@@ -66,7 +68,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => App\Models\User::class,
+            'model' => User::class,
         ],
 
         // 'users' => [
@@ -120,7 +122,7 @@ return [
     */
 
     'verification' => [
-        'expire' => 1440 // 1 day
-    ]
+        'expire' => 1440, // 1 day
+    ],
 
 ];

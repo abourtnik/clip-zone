@@ -12,17 +12,16 @@ class TranscriptionServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register() : void
+    public function register(): void
     {
         $this->app->bind(
             TranscriptionContract::class,
             function (Container $app) {
                 $driver = config('transcription.default');
+
                 return match ($driver) {
-                    'fake' => new FakeProvider(),
+                    'fake' => new FakeProvider,
                     'assemblyai' => new AssemblyAIProvider(config('transcription.providers.assemblyai.api_key'))
                 };
             }
@@ -31,11 +30,6 @@ class TranscriptionServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot() :void
-    {
-
-    }
+    public function boot(): void {}
 }

@@ -4,8 +4,8 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class IsPremium
 {
@@ -14,7 +14,7 @@ class IsPremium
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::user()->is_premium){
+        if (! Auth::user()->is_premium) {
             return redirect()
                 ->route('pages.premium');
         }

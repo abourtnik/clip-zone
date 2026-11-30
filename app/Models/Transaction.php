@@ -26,12 +26,12 @@ class Transaction extends Model
 
     public const string INVOICE_FOLDER = 'invoices';
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function subscription() : BelongsTo
+    public function subscription(): BelongsTo
     {
         return $this->belongsTo(Subscription::class);
     }
@@ -39,8 +39,8 @@ class Transaction extends Model
     protected function amountWithoutTax(): Attribute
     {
         return Attribute::make(
-            get: fn () => (new MoneyCast())
-                ->get($this, 'amount_without_tax',  $this->getRawOriginal('amount') - $this->getRawOriginal('tax'), ['country' => $this->country])
+            get: fn () => (new MoneyCast)
+                ->get($this, 'amount_without_tax', $this->getRawOriginal('amount') - $this->getRawOriginal('tax'), ['country' => $this->country])
         );
     }
 
@@ -61,7 +61,7 @@ class Transaction extends Model
     protected function invoiceName(): Attribute
     {
         return Attribute::make(
-            get: fn () => 'Invoice' . $this->id . '-' .$this->date->format('Y-m-d').'.pdf'
+            get: fn () => 'Invoice'.$this->id.'-'.$this->date->format('Y-m-d').'.pdf'
         );
     }
 

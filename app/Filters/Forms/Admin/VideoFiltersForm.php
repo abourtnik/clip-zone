@@ -17,13 +17,13 @@ class VideoFiltersForm extends FilterForm
                 'label' => __('Search'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
                 'attr' => [
-                    'placeholder' => __('Search')
+                    'placeholder' => __('Search'),
                 ],
-                'value' => $this->request->string('search')
+                'value' => $this->request->string('search'),
             ])
             ->add('status', Field::SELECT, [
                 'label' => __('Status'),
-                'choices' =>$this->getVideoStatus(),
+                'choices' => $this->getVideoStatus(),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
                 'empty_value' => __('All'),
                 'selected' => $this->getSelectedStatus(),
@@ -39,12 +39,12 @@ class VideoFiltersForm extends FilterForm
             ])
             ->add('user', 'autocomplete', [
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
-                'endpoint' => route('admin.search.users')
+                'endpoint' => route('admin.search.users'),
             ])
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 

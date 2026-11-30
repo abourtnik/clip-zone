@@ -14,7 +14,7 @@ trait DateFilter
         return $this->dateField;
     }
 
-    public function date (string $date): Builder
+    public function date(string $date): Builder
     {
         $dateField = $this->getDateField();
 

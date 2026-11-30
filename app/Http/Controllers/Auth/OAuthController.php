@@ -9,22 +9,24 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Contracts\User as SocialUser;
+use Laravel\Socialite\Facades\Socialite;
 
 class OAuthController
 {
     public function __construct(
         protected StoreUserAction $storeUserAction,
-    ){}
+    ) {}
 
-    public function connect(string $service): RedirectResponse {
+    public function connect(string $service): RedirectResponse
+    {
         return Socialite::driver($service)
             ->with(['auth_type' => 'rerequest'])
             ->redirect();
     }
 
-    public function callback(string $service): RedirectResponse {
+    public function callback(string $service): RedirectResponse
+    {
 
         $route = match (Auth::check()) {
             true => 'user.edit',
@@ -33,7 +35,7 @@ class OAuthController
 
         $user = Socialite::driver($service)->user();
 
-        if (!$user->getEmail()) {
+        if (! $user->getEmail()) {
             return redirect()->route($route)->with(['error' => __('Please agree to give your email')]);
         }
 
@@ -43,12 +45,13 @@ class OAuthController
         };
     }
 
-    public function unlink(string $service): RedirectResponse {
+    public function unlink(string $service): RedirectResponse
+    {
 
         $service_id = $service.'_id';
 
         Auth::user()->update([
-            $service_id => null
+            $service_id => null,
         ]);
 
         return redirect()
@@ -56,7 +59,8 @@ class OAuthController
             ->with(['status' => __('Your account has been successfully unlinked from :service', ['service' => Str::ucfirst($service)])]);
     }
 
-    public function link(string $service, SocialUser $socialUser): RedirectResponse {
+    public function link(string $service, SocialUser $socialUser): RedirectResponse
+    {
 
         $serviceId = $service.'_id';
 
@@ -71,7 +75,7 @@ class OAuthController
         }
 
         Auth::user()->update([
-            $service.'_id' => $socialUser->getId()
+            $service.'_id' => $socialUser->getId(),
         ]);
 
         return redirect()
@@ -80,7 +84,8 @@ class OAuthController
 
     }
 
-    public function register (string $service, SocialUser $socialUser) : RedirectResponse {
+    public function register(string $service, SocialUser $socialUser): RedirectResponse
+    {
 
         $serviceId = $service.'_id';
 
@@ -105,7 +110,7 @@ class OAuthController
             ?? Str::before($socialUser->getEmail(), '@');
 
         $username = User::query()->where('username', $socialUsername)->exists()
-            ? $socialUsername . '-' . Str::lower(Str::random(6))
+            ? $socialUsername.'-'.Str::lower(Str::random(6))
             : $socialUsername;
 
         $user = $this->storeUserAction->execute([
@@ -121,16 +126,16 @@ class OAuthController
         return $user;
     }
 
-    private function downloadAvatar(User $user, string|null $avatar): void
+    private function downloadAvatar(User $user, ?string $avatar): void
     {
-        if (!$avatar) {
+        if (! $avatar) {
             return;
         }
 
         $response = Http::timeout(5)->get($avatar);
 
         if ($response->successful()) {
-            $fileName = Str::random(40) . '.png';
+            $fileName = Str::random(40).'.png';
             Storage::put(User::AVATAR_FOLDER.'/'.$fileName, $response->body());
             $user->update(['avatar' => $fileName]);
         }

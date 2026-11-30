@@ -8,10 +8,8 @@ class EmailVerificationUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         if (! hash_equals((string) $this->user()->getKey(), (string) $this->route('id'))) {
             return false;
@@ -26,8 +24,6 @@ class EmailVerificationUpdateRequest extends FormRequest
 
     /**
      * Fulfill the email verification request.
-     *
-     * @return void
      */
     public function fulfill(): void
     {
@@ -35,7 +31,7 @@ class EmailVerificationUpdateRequest extends FormRequest
 
         $this->user()->update([
             'email' => $this->user()->getTemporaryEmailForVerification(),
-            'temporary_email' => null
+            'temporary_email' => null,
         ]);
     }
 }

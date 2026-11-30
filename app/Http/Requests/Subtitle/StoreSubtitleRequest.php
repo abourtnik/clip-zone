@@ -13,10 +13,8 @@ class StoreSubtitleRequest extends FormRequest
 
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -26,7 +24,7 @@ class StoreSubtitleRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         /** @var Video $video */
         $video = $this->route('video');
@@ -57,11 +55,11 @@ class StoreSubtitleRequest extends FormRequest
             'is_enabled' => [
                 'required',
                 'boolean',
-            ]
+            ],
         ];
     }
 
-    public function messages() : array
+    public function messages(): array
     {
         return [
             'language.unique' => __('This language is already used for another active subtitle'),

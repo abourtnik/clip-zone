@@ -8,14 +8,14 @@ use App\Models\Video;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 
-class VideoService {
-
+class VideoService
+{
     public function getSuggestedVideos(Video $parentVideo): Collection
     {
         $user_videos = Video::whereNot('id', $parentVideo->id)
             ->where('user_id', $parentVideo->user->id)
             ->active()
-            ->when($parentVideo->category, fn($q) => $q->orderByRaw("FIELD(category_id, ".$parentVideo->category->id.") DESC"))
+            ->when($parentVideo->category, fn ($q) => $q->orderByRaw('FIELD(category_id, '.$parentVideo->category->id.') DESC'))
             ->inRandomOrder()
             ->orderBy('views', 'desc')
             ->limit(3)
@@ -43,7 +43,8 @@ class VideoService {
         return $user_videos->merge($category_videos)->merge($random_videos)->load('user');
     }
 
-    public function getNextVideo (Collection $suggestedVideos, ?Playlist $playlist, ?Collection $playlistVideos, ?int $currentIndex) : NextVideoDTO|null {
+    public function getNextVideo(Collection $suggestedVideos, ?Playlist $playlist, ?Collection $playlistVideos, ?int $currentIndex): ?NextVideoDTO
+    {
 
         if ($playlist && ($currentIndex + 1 < $playlist->videos_count)) {
 

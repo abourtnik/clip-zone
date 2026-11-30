@@ -10,8 +10,8 @@ use App\Events\Video\VideoPublished;
 use App\Events\Video\VideoUploaded;
 use App\Notifications\Activity\NewVideo;
 use App\Notifications\Video\VideoBanned as VideoBannedNotification;
-use App\Notifications\Video\VideoUploaded as VideoUploadedNotification;
 use App\Notifications\Video\VideoError as VideoErrorNotification;
+use App\Notifications\Video\VideoUploaded as VideoUploadedNotification;
 use App\Playlists\PlaylistManager;
 
 class VideoEventSubscriber

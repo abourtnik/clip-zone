@@ -10,26 +10,28 @@ use Illuminate\Http\RedirectResponse;
 
 class VideoController
 {
-    public function index () : View {
+    public function index(): View
+    {
         return view('admin.videos.index', [
             'videos' => Video::filter()
                 ->with([
                     'category:id,title',
-                    'user' => fn($q) => $q->withCount(['videos', 'subscribers'])->withTrashed(),
+                    'user' => fn ($q) => $q->withCount(['videos', 'subscribers'])->withTrashed(),
                 ])
                 ->withCount(['likes', 'dislikes', 'interactions', 'comments'])
                 ->latest('created_at')
                 ->withTrashed()
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function ban (Video $video) : RedirectResponse {
+    public function ban(Video $video): RedirectResponse
+    {
 
         $video->update([
-           'status' => VideoStatus::BANNED,
-           'banned_at' => now()
+            'status' => VideoStatus::BANNED,
+            'banned_at' => now(),
         ]);
 
         VideoBanned::dispatch($video);
@@ -37,7 +39,8 @@ class VideoController
         return redirect()->route('admin.videos.index');
     }
 
-    public function export (): RedirectResponse {
+    public function export(): RedirectResponse
+    {
         return redirect()->route('admin.users.index')->withSuccess('Votre export a bien été pris en compte. Vous recevrez une <strong>notification</strong> quand celui-ci sera disponible.');
     }
 }

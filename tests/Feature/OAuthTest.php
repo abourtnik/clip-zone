@@ -2,20 +2,20 @@
 
 namespace Tests\Feature;
 
-use Laravel\Socialite\Socialite;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-use PHPUnit\Framework\Attributes\Test;
-use Laravel\Socialite\Two\User as SocialiteUser;
-use Illuminate\Support\Facades\Storage;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Socialite\Socialite;
+use Laravel\Socialite\Two\User as SocialiteUser;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
 
 class OAuthTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -26,7 +26,7 @@ class OAuthTest extends TestCase
             'nickname' => 'john.doe',
             'name' => 'John Doe',
             'email' => 'john.doe@google.com',
-            'avatar' => 'https://example.com/avatar.jpg'
+            'avatar' => 'https://example.com/avatar.jpg',
         ]));
 
         Storage::fake('local');
@@ -39,7 +39,7 @@ class OAuthTest extends TestCase
     }
 
     #[Test]
-    public function redirectProvider() :void
+    public function redirect_provider(): void
     {
         $this
             ->get(route('oauth.connect', ['service' => 'google']))
@@ -47,7 +47,7 @@ class OAuthTest extends TestCase
     }
 
     #[Test]
-    public function callbackProviderGuest() :void
+    public function callback_provider_guest(): void
     {
         $this
             ->get(route('oauth.callback', ['service' => 'google']))
@@ -66,7 +66,7 @@ class OAuthTest extends TestCase
     }
 
     #[Test]
-    public function callbackProviderConnected() :void
+    public function callback_provider_connected(): void
     {
         $this
             ->actingAs($this->user)
@@ -77,10 +77,10 @@ class OAuthTest extends TestCase
     }
 
     #[Test]
-    public function unlink() :void
+    public function unlink(): void
     {
         $user = User::factory()->create([
-            'google_id' => 'google-123'
+            'google_id' => 'google-123',
         ]);
 
         $this

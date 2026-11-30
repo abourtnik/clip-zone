@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Models\Traits\Filterable;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @mixin IdeHelperActivity
@@ -19,7 +19,7 @@ class Activity extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'perform_at' => 'datetime'
+        'perform_at' => 'datetime',
     ];
 
     public $timestamps = false;
@@ -35,8 +35,7 @@ class Activity extends Model
     protected function type(): Attribute
     {
         return Attribute::make(
-            get: fn () => strtolower(class_basename($this->subject)) . ($this->subject->likeable ? '_'.strtolower(class_basename($this->subject->likeable)) : ''),
+            get: fn () => strtolower(class_basename($this->subject)).($this->subject->likeable ? '_'.strtolower(class_basename($this->subject->likeable)) : ''),
         );
     }
-
 }

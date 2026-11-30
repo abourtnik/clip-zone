@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Listable;
 
-enum ReportReason : int {
-
+enum ReportReason: int
+{
     use Listable;
 
     case SEXUAL_CONTENT = 0;

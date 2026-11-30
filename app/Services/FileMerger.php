@@ -12,14 +12,13 @@ class FileMerger
     /**
      * FileMerger constructor.
      *
-     * @param string $targetFile
      *
      * @throws \Exception
      */
     public function __construct(string $targetFile)
     {
         // open the target file
-        if (!$this->destinationFile = @fopen($targetFile, 'ab')) {
+        if (! $this->destinationFile = @fopen($targetFile, 'ab')) {
             throw new \Exception('Failed to open output stream.', 102);
         }
     }
@@ -27,7 +26,6 @@ class FileMerger
     /**
      * Appends given file.
      *
-     * @param string $sourceFilePath
      *
      * @return $this
      *
@@ -36,7 +34,7 @@ class FileMerger
     public function appendFile(string $sourceFilePath): FileMerger
     {
         // open the new uploaded chunk
-        if (!$in = @fopen($sourceFilePath, 'rb')) {
+        if (! $in = @fopen($sourceFilePath, 'rb')) {
             @fclose($this->destinationFile);
             throw new \Exception('Failed to open input stream', 101);
         }

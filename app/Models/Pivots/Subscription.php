@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  */
 class Subscription extends Pivot
 {
-    use HasFactory, Filterable;
+    use Filterable, HasFactory;
 
     protected $table = 'subscriptions';
 
@@ -26,11 +26,13 @@ class Subscription extends Pivot
 
     public $timestamps = false;
 
-    public function subscriber () : HasOne {
+    public function subscriber(): HasOne
+    {
         return $this->hasOne(User::class, 'id', 'subscriber_id');
     }
 
-    public function user () : HasOne {
+    public function user(): HasOne
+    {
         return $this->hasOne(User::class, 'id', 'user_id');
     }
 }

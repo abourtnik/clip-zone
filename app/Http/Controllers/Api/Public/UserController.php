@@ -28,7 +28,7 @@ class UserController
                     },
                     'playlists' => function ($q) {
                         $q->withCount('videos')
-                            ->withWhereHas('videos', function($q) {
+                            ->withWhereHas('videos', function ($q) {
                                 $q->active()
                                     ->with('user')
                                     ->limit(8);
@@ -39,7 +39,7 @@ class UserController
                     },
                 ])
                 ->loadExists([
-                    'subscribers as subscribed_by_auth_user' => fn($q) => $q->where('subscriber_id', Auth::id()),
+                    'subscribers as subscribed_by_auth_user' => fn ($q) => $q->where('subscriber_id', Auth::id()),
                 ])
         );
     }
@@ -53,11 +53,11 @@ class UserController
         return VideoListResource::collection(
             $user->videos()
                 ->active()
-                ->when($excludePinned, fn($query) => $query->where('id', '!=', $user->pinned_video->id))
+                ->when($excludePinned, fn ($query) => $query->where('id', '!=', $user->pinned_video->id))
                 ->with('user')
-                ->when($sort === VideoSort::LATEST, fn($query) => $query->latest('published_at'))
-                ->when($sort === VideoSort::POPULAR, fn($query) => $query->orderBy('views', 'DESC'))
-                ->when($sort === VideoSort::OLDEST, fn($query) => $query->oldest('published_at'))
+                ->when($sort === VideoSort::LATEST, fn ($query) => $query->latest('published_at'))
+                ->when($sort === VideoSort::POPULAR, fn ($query) => $query->orderBy('views', 'DESC'))
+                ->when($sort === VideoSort::OLDEST, fn ($query) => $query->oldest('published_at'))
                 ->cursorPaginate(24)
         );
     }

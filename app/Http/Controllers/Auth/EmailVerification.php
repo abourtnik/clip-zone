@@ -5,10 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Requests\Auth\EmailVerificationUpdateRequest;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use Illuminate\Validation\ValidationException;
 
 class EmailVerification
 {
@@ -28,7 +27,7 @@ class EmailVerification
     {
         $request->user()->sendEmailVerificationNotification();
 
-        return back()->with(['status' =>'Verification link sent successfully !']);
+        return back()->with(['status' => 'Verification link sent successfully !']);
     }
 
     public function verifyUpdate(EmailVerificationUpdateRequest $request)
@@ -36,7 +35,7 @@ class EmailVerification
         $emailExists = User::query()->where('email', $request->user()->getTemporaryEmailForVerification())->exists();
 
         if ($emailExists) {
-            return redirect()->route('user.edit')->with(['error' =>'This email is already in use !']);
+            return redirect()->route('user.edit')->with(['error' => 'This email is already in use !']);
         }
 
         $request->fulfill();
@@ -48,7 +47,7 @@ class EmailVerification
     {
         $request->user()->sendUpdatedEmailVerificationNotification();
 
-        return back()->with(['status' =>'Verification link sent successfully !']);
+        return back()->with(['status' => 'Verification link sent successfully !']);
     }
 
     public function cancelUpdate(Request $request)

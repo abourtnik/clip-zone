@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\PublishScheduledVideos;
-use App\Models\Video;
 use App\Models\User;
+use App\Models\Video;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,8 +14,6 @@ class PageTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
     public function test_home(): void
     {
@@ -66,7 +64,6 @@ class PageTest extends TestCase
             ->get($video->route)
             ->assertStatus(404);
     }
-
 
     public function test_video_show(): void
     {

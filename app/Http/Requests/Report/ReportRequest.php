@@ -13,10 +13,8 @@ class ReportRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -30,33 +28,31 @@ class ReportRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules() : array
+    public function rules(): array
     {
         $model = $this->get('type');
 
         return [
             'reason' => [
                 'required',
-                Rule::enum(ReportReason::class)
+                Rule::enum(ReportReason::class),
             ],
             'comment' => [
                 'nullable',
                 'string',
-                'max:'.config('validation.report.comment.max')
+                'max:'.config('validation.report.comment.max'),
             ],
             'type' => [
                 'bail',
                 'required',
-                Rule::in([Video::class, Comment::class, User::class])
+                Rule::in([Video::class, Comment::class, User::class]),
             ],
             'id' => [
                 'required',
                 'numeric',
                 'exists:'.$model.',id',
-            ]
+            ],
         ];
     }
 

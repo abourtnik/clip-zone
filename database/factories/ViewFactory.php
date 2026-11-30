@@ -16,12 +16,12 @@ class ViewFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'ip' => fake()->ipv4(),
             'view_at' => fake()->dateTimeBetween('-1 year'),
-            'user_id' => User::inRandomOrder()->first()->id
+            'user_id' => User::inRandomOrder()->first()->id,
         ];
     }
 }

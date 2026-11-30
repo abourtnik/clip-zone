@@ -22,13 +22,15 @@ class Plan extends Model
         'price' => MoneyCast::class.':0',
     ];
 
-    public function period() : Attribute {
+    public function period(): Attribute
+    {
         return Attribute::make(
             get: fn () => $this->duration === 1 ? __('month') : __('year')
         );
     }
 
-    public function name() : Attribute {
+    public function name(): Attribute
+    {
         return Attribute::make(
             get: fn ($value) => __($value)
         );

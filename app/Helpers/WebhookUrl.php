@@ -9,7 +9,7 @@ class WebhookUrl
         $base = config('services.webhook_base_url');
 
         if ($base) {
-            return rtrim($base, '/') . route($routeName, $parameters, absolute: false);
+            return rtrim($base, '/').route($routeName, $parameters, absolute: false);
         }
 
         return route($routeName, $parameters);

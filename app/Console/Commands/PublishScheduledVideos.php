@@ -25,10 +25,8 @@ class PublishScheduledVideos extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         Video::query()
             ->where('status', VideoStatus::SCHEDULED)
@@ -39,13 +37,13 @@ class PublishScheduledVideos extends Command
                 $IsFirstPublication = is_null($video->published_at);
 
                 $video->update([
-                   'status' => VideoStatus::PUBLIC,
-                   'published_at' => $video->published_at ?? now()
+                    'status' => VideoStatus::PUBLIC,
+                    'published_at' => $video->published_at ?? now(),
                 ]);
 
                 VideoPublished::dispatchIf($IsFirstPublication, $video);
 
-                $this->info(now()->format('Y-m-d H:i:s') . " - Video : {$video->title} ({$video->id}) published.");
+                $this->info(now()->format('Y-m-d H:i:s')." - Video : {$video->title} ({$video->id}) published.");
             });
 
         return self::SUCCESS;

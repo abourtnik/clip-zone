@@ -16,7 +16,7 @@ class ShowUserAction
 
         $isSubscribed = $this->isSubscribed();
 
-        if ($isSubscribed){
+        if ($isSubscribed) {
             $this->updateReadDate();
         }
 
@@ -37,7 +37,7 @@ class ShowUserAction
             },
             'playlists' => function ($q) {
                 $q->withCount('videos')
-                    ->withWhereHas('videos', function($q) {
+                    ->withWhereHas('videos', function ($q) {
                         $q->active()
                             ->with('user')
                             ->limit(8);
@@ -47,9 +47,9 @@ class ShowUserAction
                     ->limit(12);
             },
             'pinned_video',
-            'reportByAuthUser'
+            'reportByAuthUser',
         ])->loadCount([
-            'videos' => fn($q) => $q->active(),
+            'videos' => fn ($q) => $q->active(),
             'subscribers',
             'videos_views',
         ]);
@@ -60,12 +60,13 @@ class ShowUserAction
         return Auth::user()?->isSubscribeTo($this->user) ?? false;
     }
 
-    private function updateReadDate () : void {
+    private function updateReadDate(): void
+    {
         Subscription::where([
             'user_id' => $this->user->id,
             'subscriber_id' => Auth::user()->id,
         ])->update([
-            'read_at' => now()
+            'read_at' => now(),
         ]);
     }
 }

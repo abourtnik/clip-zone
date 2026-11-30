@@ -3,30 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plan;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 
 class PremiumController extends Controller
 {
-    public function subscribe (Plan $plan)  {
+    public function subscribe(Plan $plan)
+    {
 
         $checkoutOptions = [
             'success_url' => route('pages.home', ['premium' => true]),
             'cancel_url' => route('pages.premium'),
             'billing_address_collection' => 'required',
             'automatic_tax' => [
-                'enabled' => true
+                'enabled' => true,
             ],
             'payment_method_types' => [
                 'card',
             ],
             'payment_method_collection' => 'always',
             'subscription_data' => [
-                'trial_period_days' => config('plans.trial_period.period')
+                'trial_period_days' => config('plans.trial_period.period'),
             ],
             'customer_update' => [
-                'address' => 'auto'
-            ]
+                'address' => 'auto',
+            ],
         ];
 
         if (Auth::user()->premium_subscription) {

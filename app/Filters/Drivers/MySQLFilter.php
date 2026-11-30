@@ -9,19 +9,15 @@ class MySQLFilter extends DriverFilter
 {
     /**
      * The field to use for date filter.
-     *
-     * @var string
      */
     protected string $dateField = 'created_at';
 
     /**
      * The builder instance.
-     *
-     * @var Builder
      */
     protected Builder $builder;
 
-    public function apply(Builder $builder) : Builder
+    public function apply(Builder $builder): Builder
     {
         foreach ($this->receivedFilters() as $name => $value) {
 

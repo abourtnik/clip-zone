@@ -15,22 +15,22 @@ class YoutubeClient
         $this->apiKey = $apiKey;
     }
 
-    public function getComments(string $videoID) : array|null
+    public function getComments(string $videoID): ?array
     {
-        $response = Http::get(self::API_ENDPOINT. '/commentThreads', [
+        $response = Http::get(self::API_ENDPOINT.'/commentThreads', [
             'key' => $this->apiKey,
             'part' => 'snippet,replies',
             'videoId' => $videoID,
             'order' => 'relevance',
-            'maxResults' => 100
+            'maxResults' => 100,
         ]);
 
         return $response->json();
     }
 
-    public function getChannelInfo(string $channelId) : array|null
+    public function getChannelInfo(string $channelId): ?array
     {
-        $response = Http::get(self::API_ENDPOINT. '/channels', [
+        $response = Http::get(self::API_ENDPOINT.'/channels', [
             'key' => $this->apiKey,
             'part' => 'snippet,brandingSettings',
             'id' => $channelId,
@@ -39,9 +39,9 @@ class YoutubeClient
         return $response->json();
     }
 
-    public function getVideo(string $videoId) : array|null
+    public function getVideo(string $videoId): ?array
     {
-        $response = Http::get(self::API_ENDPOINT. '/videos', [
+        $response = Http::get(self::API_ENDPOINT.'/videos', [
             'key' => $this->apiKey,
             'part' => 'statistics',
             'id' => $videoId,

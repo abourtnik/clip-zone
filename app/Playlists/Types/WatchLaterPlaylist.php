@@ -17,14 +17,14 @@ class WatchLaterPlaylist extends CustomPlaylist
     public function getVideos(): Collection
     {
         return $this->playlist
-            ->load(['videos' => fn(BelongsToMany $query) => $query->with('user')])
+            ->load(['videos' => fn (BelongsToMany $query) => $query->with('user')])
             ->videos;
     }
 
     public function getActions(): Collection
     {
         return collect([
-            'Remove watched videos' => route('custom-playlist.clear-watched-videos')
+            'Remove watched videos' => route('custom-playlist.clear-watched-videos'),
         ]);
     }
 

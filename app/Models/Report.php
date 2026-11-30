@@ -17,24 +17,25 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Report extends Model
 {
+    use Filterable;
+
     /** @use HasFactory<ReportFactory> */
     use HasFactory;
-    use Filterable;
 
     protected $guarded = ['id'];
 
     protected $casts = [
         'reason' => ReportReason::class,
         'status' => ReportStatus::class,
-        'first_report_at' => 'datetime'
+        'first_report_at' => 'datetime',
     ];
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function reportable() : MorphTo
+    public function reportable(): MorphTo
     {
         return $this->morphTo();
     }
@@ -42,7 +43,6 @@ class Report extends Model
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function type(): Attribute
     {
         return Attribute::make(

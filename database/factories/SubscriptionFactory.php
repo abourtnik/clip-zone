@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Subscription;
-use Stripe\Subscription as StripeSubscription;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Stripe\Subscription as StripeSubscription;
 
 /**
  * @extends Factory<Subscription>
@@ -16,7 +16,7 @@ class SubscriptionFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'stripe_status' => StripeSubscription::STATUS_ACTIVE,

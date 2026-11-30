@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Stringable;
 
-enum VideoType : string {
-
+enum VideoType: string
+{
     use Stringable;
 
     case MP4 = 'video/mp4';

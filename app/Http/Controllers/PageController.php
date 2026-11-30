@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\Auth;
 
 class PageController
 {
-    public function home(Request $request): View {
+    public function home(Request $request): View
+    {
         return view('pages.home', [
-            'showPremiumModal' => $request->has('premium') && Auth::check()
+            'showPremiumModal' => $request->has('premium') && Auth::check(),
         ]);
     }
 
@@ -32,18 +33,20 @@ class PageController
 
         return view('pages.category', [
             'category' => $category->loadCount([
-                'videos' => fn($query) => $query->active()
-            ])
+                'videos' => fn ($query) => $query->active(),
+            ]),
         ]);
     }
 
-    public function terms (): View {
+    public function terms(): View
+    {
         return view('pages.terms');
     }
 
-    public function premium (): View {
+    public function premium(): View
+    {
         return view('pages.premium', [
-            'plans' => Plan::query()->orderBy('duration')->get()
+            'plans' => Plan::query()->orderBy('duration')->get(),
         ]);
     }
 }

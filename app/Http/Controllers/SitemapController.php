@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\User;
 use App\Models\Video;
-use Illuminate\Http\Response;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
 class SitemapController extends Controller
@@ -59,5 +59,4 @@ class SitemapController extends Controller
 
         return response($content, 200)->header('Content-Type', 'application/xml');
     }
-
 }

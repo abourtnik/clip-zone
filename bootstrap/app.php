@@ -1,9 +1,6 @@
 <?php
 
 use App\Exceptions\SessionExpiredHandler;
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\IsBanned;
 use App\Http\Middleware\IsPremium;
@@ -13,6 +10,9 @@ use App\Http\Middleware\RateLimit;
 use App\Http\Middleware\RequirePassword;
 use App\Http\Middleware\Security;
 use App\Http\Middleware\StripEmptyParams;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -36,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/profile');
         $middleware->preventRequestForgery(except: [
-            'webhook/*'
+            'webhook/*',
         ]);
 
         // API
@@ -46,12 +46,12 @@ return Application::configure(basePath: dirname(__DIR__))
             Language::class,
         ]);
 
-        //ALIAS
+        // ALIAS
         $middleware->alias([
             'admin' => IsAdmin::class,
             'premium' => IsPremium::class,
             'rate' => RateLimit::class,
-            'password.confirm' => RequirePassword::class
+            'password.confirm' => RequirePassword::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -60,11 +60,11 @@ return Application::configure(basePath: dirname(__DIR__))
             return $request->is('api/*') || $request->expectsJson();
         });
         $exceptions->context(fn () => [
-            'url'        => request()->fullUrl(),
-            'method'     => request()->method(),
-            'ip'         => request()->ip(),
+            'url' => request()->fullUrl(),
+            'method' => request()->method(),
+            'ip' => request()->ip(),
             'user_agent' => request()->userAgent(),
-            'input'      => request()->except(['current_password', 'password', 'password_confirmation', 'token']),
+            'input' => request()->except(['current_password', 'password', 'password_confirmation', 'token']),
         ]);
 
         // CUSTOMS

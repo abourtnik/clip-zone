@@ -9,17 +9,17 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExportController
 {
-    public function index () : View {
+    public function index(): View
+    {
         return view('admin.exports.index', [
             'exports' => Export::latest()
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function download (Export $export): StreamedResponse
+    public function download(Export $export): StreamedResponse
     {
         return Storage::download($export->path);
     }
-
 }

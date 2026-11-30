@@ -19,25 +19,18 @@ class NewSubscriber extends Notification
         $this->subscriber = $subscriber;
     }
 
-
     /**
      * Get the notification's delivery channels.
-     *
-     * @param User $notifiable
-     * @return array
      */
-    public function via(User $notifiable) : array
+    public function via(User $notifiable): array
     {
         return ['database', 'broadcast'];
     }
 
     /**
      * Get the array representation of the notification.
-     *
-     * @param  User $notifiable
-     * @return array
      */
-    public function toArray(User $notifiable) : array
+    public function toArray(User $notifiable): array
     {
         return [
             'message' => __(':name has subscribed to your channel!', [
@@ -48,5 +41,4 @@ class NewSubscriber extends Notification
             'created_at' => now(),
         ];
     }
-
 }

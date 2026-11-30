@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Enums\ReportReason;
-use App\Enums\VideoStatus;
 use App\Models\Comment;
 use App\Models\Report;
 use App\Models\User;
@@ -17,9 +16,10 @@ class ReportTest extends TestCase
     use RefreshDatabase;
 
     private Video $video;
+
     private User $user;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -37,7 +37,7 @@ class ReportTest extends TestCase
     public function test_report_without_reason(): void
     {
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'));
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -47,10 +47,10 @@ class ReportTest extends TestCase
     public function test_report_with_bad_type(): void
     {
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
-            'type' => 'Bad type'
+            'type' => 'Bad type',
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -60,11 +60,11 @@ class ReportTest extends TestCase
     public function test_report_with_non_existing_record(): void
     {
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => 999
+            'id' => 999,
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -78,11 +78,11 @@ class ReportTest extends TestCase
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => $video->id
+            'id' => $video->id,
         ]);
 
         // Policy
@@ -98,15 +98,15 @@ class ReportTest extends TestCase
 
         $comment = Comment::factory()->createQuietly([
             'user_id' => $this->user->id,
-            'video_id' => $video->id
+            'video_id' => $video->id,
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Comment::class,
-            'id' => $comment->id
+            'id' => $comment->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -115,11 +115,11 @@ class ReportTest extends TestCase
     public function test_report_with_own_user(): void
     {
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => User::class,
-            'id' => $this->user->id
+            'id' => $this->user->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -132,11 +132,11 @@ class ReportTest extends TestCase
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => $video->id
+            'id' => $video->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -149,11 +149,11 @@ class ReportTest extends TestCase
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => $video->id
+            'id' => $video->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -167,15 +167,15 @@ class ReportTest extends TestCase
 
         $comment = Comment::factory()->banned()->createQuietly([
             'user_id' => User::factory()->create()->id,
-            'video_id' => $video->id
+            'video_id' => $video->id,
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Comment::class,
-            'id' => $comment->id
+            'id' => $comment->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -186,11 +186,11 @@ class ReportTest extends TestCase
         $user = User::factory()->banned()->create();
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => User::class,
-            'id' => $user->id
+            'id' => $user->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -205,15 +205,15 @@ class ReportTest extends TestCase
         Report::factory()->create([
             'user_id' => $this->user->id,
             'reportable_type' => Video::class,
-            'reportable_id' => $video->id
+            'reportable_id' => $video->id,
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => $video->id
+            'id' => $video->id,
         ]);
 
         $response->assertStatus(Response::HTTP_FORBIDDEN);
@@ -226,11 +226,11 @@ class ReportTest extends TestCase
         ]);
 
         $response = $this->actingAs($this->user)->withHeaders([
-            'Accept' => 'application/json'
+            'Accept' => 'application/json',
         ])->post(route('report'), [
             'reason' => ReportReason::SEXUAL_CONTENT->value,
             'type' => Video::class,
-            'id' => $video->id
+            'id' => $video->id,
         ]);
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);

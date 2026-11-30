@@ -27,68 +27,67 @@ class CommentController extends Controller
     }
 
     /**
-     * @param Video $video
-     * @param Request $request
-     * @return ResourceCollection
      * @throws AuthorizationException
      */
-    public function index(Video $video, Request $request) : ResourceCollection {
+    public function index(Video $video, Request $request): ResourceCollection
+    {
 
         $sort = $request->enum('sort', CommentSort::class, CommentSort::TOP);
 
-        return (CommentResource::collection(
+        return CommentResource::collection(
             $video
                 ->comments()
                 ->public()
                 ->whereNull('parent_id')
                 ->with([
                     'user',
-                    'video' => fn($q) => $q->with(['user', 'pinned_comment']),
-                    'replies' => function($q) {
+                    'video' => fn ($q) => $q->with(['user', 'pinned_comment']),
+                    'replies' => function ($q) {
                         return $q
                             ->public()
                             ->with([
                                 'user',
-                                'video' => fn($q) => $q->with('user'),
+                                'video' => fn ($q) => $q->with('user'),
                                 'replies',
                                 'reportByAuthUser',
                             ])
                             ->withCount([
                                 'likes',
-                                'dislikes'
+                                'dislikes',
                             ])
                             ->withExists([
-                                'likes as liked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                                'dislikes as disliked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
+                                'likes as liked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                                'dislikes as disliked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
                             ])
                             ->orderByRaw('likes_count - dislikes_count DESC')
                             ->latest()
                             ->limit(self::REPLIES_PER_PAGE);
                     },
-                    'reportByAuthUser'
+                    'reportByAuthUser',
                 ])
                 ->withCount([
-                    'replies as total_replies' => fn($q) => $q->public(),
+                    'replies as total_replies' => fn ($q) => $q->public(),
                     'likes',
-                    'dislikes'
+                    'dislikes',
                 ])
                 ->withExists([
-                    'likes as liked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                    'dislikes as disliked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                    'replies as is_video_author_reply' => fn($q) => $q->where('user_id', $video->user->id),
-                    'likes as is_video_author_like' => fn($q) => $q->where('user_id', $video->user->id),
+                    'likes as liked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                    'dislikes as disliked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                    'replies as is_video_author_reply' => fn ($q) => $q->where('user_id', $video->user->id),
+                    'likes as is_video_author_like' => fn ($q) => $q->where('user_id', $video->user->id),
                 ])
-                ->when($video->pinned_comment, fn($query) => $query->orderByRaw('id <> ' .$video->pinned_comment->id))
-                ->when($sort === CommentSort::TOP, fn($query) => $query->orderByRaw('likes_count - dislikes_count DESC'))
+                ->when($video->pinned_comment, fn ($query) => $query->orderByRaw('id <> '.$video->pinned_comment->id))
+                ->when($sort === CommentSort::TOP, fn ($query) => $query->orderByRaw('likes_count - dislikes_count DESC'))
                 ->latest()
                 ->simplePaginate(20)
                 ->withQueryString()
-        ))->additional([
+        )->additional([
             'count' => $video->comments()->public()->count(),
         ]);
     }
 
-    public function replies (Video $video, Comment $comment, Request $request) : ResourceCollection {
+    public function replies(Video $video, Comment $comment, Request $request): ResourceCollection
+    {
 
         $sort = $request->enum('sort', CommentSort::class, CommentSort::TOP);
 
@@ -98,19 +97,19 @@ class CommentController extends Controller
                 ->replies()
                 ->with([
                     'user',
-                    'video' => fn($q) => $q->with('user'),
+                    'video' => fn ($q) => $q->with('user'),
                     'replies',
-                    'reportByAuthUser'
+                    'reportByAuthUser',
                 ])
                 ->withCount([
                     'likes',
-                    'dislikes'
+                    'dislikes',
                 ])
                 ->withExists([
-                    'likes as liked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                    'dislikes as disliked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id())
+                    'likes as liked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                    'dislikes as disliked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
                 ])
-                ->when($sort === CommentSort::TOP, fn($query) => $query->orderByRaw('likes_count - dislikes_count DESC'))
+                ->when($sort === CommentSort::TOP, fn ($query) => $query->orderByRaw('likes_count - dislikes_count DESC'))
                 ->latest()
                 ->simplePaginate(self::REPLIES_PER_PAGE)
                 ->withQueryString()
@@ -120,7 +119,7 @@ class CommentController extends Controller
 
     }
 
-    public function store (Video $video, StoreCommentRequest $request) : CommentResource
+    public function store(Video $video, StoreCommentRequest $request): CommentResource
     {
         $validated = $request->safe()->merge([
             'user_id' => Auth::user()->id,
@@ -144,13 +143,14 @@ class CommentController extends Controller
     public function destroy(Video $video, Comment $comment): Response
     {
         $comment->delete();
+
         return response()->noContent();
     }
 
     public function pin(Video $video, Comment $comment): Response
     {
         $comment->video->update([
-            'pinned_comment_id' => $comment->id
+            'pinned_comment_id' => $comment->id,
         ]);
 
         return response()->noContent();
@@ -159,7 +159,7 @@ class CommentController extends Controller
     public function unpin(Video $video, Comment $comment): Response
     {
         $comment->video->update([
-            'pinned_comment_id' => null
+            'pinned_comment_id' => null,
         ]);
 
         return response()->noContent();

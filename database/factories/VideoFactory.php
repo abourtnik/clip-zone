@@ -23,7 +23,7 @@ class VideoFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         $date = fake()->dateTimeBetween('-1 year');
 
@@ -35,7 +35,7 @@ class VideoFactory extends Factory
             'slug' => Str::slug($title),
             'description' => fake()->paragraph(),
             'file' => 'default.webm',
-            'original_file_name' => fake()->word() . '.avi',
+            'original_file_name' => fake()->word().'.avi',
             'duration' => fake()->numberBetween(5, 4000),
             'original_mimetype' => Video::MIMETYPE,
             'status' => fake()->randomElement([VideoStatus::PUBLIC->value, VideoStatus::PRIVATE->value, VideoStatus::UNLISTED->value]),
@@ -44,10 +44,10 @@ class VideoFactory extends Factory
             'allow_comments' => fake()->boolean(90),
             'default_comments_sort' => fake()->randomElement(['top', 'newest']),
             'show_likes' => fake()->boolean(90),
-            "show_ad" => fake()->boolean(90),
+            'show_ad' => fake()->boolean(90),
             'created_at' => $date,
             'updated_at' => $date,
-            'uploaded_at' => $date
+            'uploaded_at' => $date,
         ];
     }
 
@@ -63,21 +63,21 @@ class VideoFactory extends Factory
     {
         return $this->state(fn () => [
             'status' => VideoStatus::SCHEDULED,
-            'scheduled_at' => $at ?? now()->subMinute()
+            'scheduled_at' => $at ?? now()->subMinute(),
         ]);
     }
 
     public function private(): Factory
     {
         return $this->state(fn () => [
-            'status' => VideoStatus::PRIVATE
+            'status' => VideoStatus::PRIVATE,
         ]);
     }
 
     public function unlisted(): Factory
     {
         return $this->state(fn () => [
-            'status' => VideoStatus::UNLISTED
+            'status' => VideoStatus::UNLISTED,
         ]);
     }
 
@@ -85,18 +85,18 @@ class VideoFactory extends Factory
     {
         return $this->state(fn () => [
             'status' => VideoStatus::BANNED,
-            'banned_at' => $at ?? now()
+            'banned_at' => $at ?? now(),
         ]);
     }
 
     public function deleted(?CarbonInterface $at = null): Factory
     {
         return $this->state(fn () => [
-            'deleted_at' => $at ?? now()
+            'deleted_at' => $at ?? now(),
         ]);
     }
 
-    public function withStatus(VideoStatus $status) : Factory
+    public function withStatus(VideoStatus $status): Factory
     {
         return $this->state(function (array $attributes) use ($status) {
             return [

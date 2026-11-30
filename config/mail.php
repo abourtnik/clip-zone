@@ -115,5 +115,5 @@ return [
         ],
     ],
     'support_mail' => env('SUPPORT_EMAIL'),
-    'server_mail' => env('SERVER_EMAIL')
+    'server_mail' => env('SERVER_EMAIL'),
 ];

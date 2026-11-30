@@ -11,8 +11,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class SubtitleListResource extends JsonResource
 {
-
     public static $wrap = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -28,7 +28,7 @@ class SubtitleListResource extends JsonResource
             'file_name' => $this->file_name,
             'file_url' => $this->download_url,
             'status' => $this->status,
-            'is_generated' => !$this->is_uploaded,
+            'is_generated' => ! $this->is_uploaded,
             'is_uploaded' => $this->is_uploaded,
             'is_enabled' => $this->is_enabled,
             'is_empty' => $this->is_empty,

@@ -13,10 +13,6 @@ class ExportPolicy
 
     /**
      * Determine whether the user can download export.
-     *
-     * @param User $user
-     * @param Export $export
-     * @return Response|bool
      */
     public function download(User $user, Export $export): Response|bool
     {

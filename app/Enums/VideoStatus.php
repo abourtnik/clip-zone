@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Listable;
 
-enum VideoStatus : int {
-
+enum VideoStatus: int
+{
     use Listable;
 
     case PUBLIC = 0;
@@ -16,11 +16,13 @@ enum VideoStatus : int {
     case BANNED = 5;
     case FAILED = 6;
 
-    public static function getAll(): array {
+    public static function getAll(): array
+    {
         return self::get();
     }
 
-    public static function getActive(): array {
+    public static function getActive(): array
+    {
         return [
             self::PUBLIC->value => ucfirst(strtolower(self::PUBLIC->name)),
             self::PRIVATE->value => ucfirst(strtolower(self::PRIVATE->name)),
@@ -29,7 +31,8 @@ enum VideoStatus : int {
         ];
     }
 
-    public static function validStatus () : array {
+    public static function validStatus(): array
+    {
 
         return [
             self::PUBLIC->value,
@@ -49,14 +52,14 @@ enum VideoStatus : int {
         return match ($this) {
             self::PRIVATE, self::DRAFT, self::FAILED => 'created_at',
             self::SCHEDULED => 'scheduled_at',
-            default       => 'published_at',
+            default => 'published_at',
         };
     }
 
     public function dateLabel(): string
     {
         return match ($this) {
-            self::PRIVATE, self::DRAFT, self::FAILED  => __('Uploaded'),
+            self::PRIVATE, self::DRAFT, self::FAILED => __('Uploaded'),
             self::SCHEDULED => __('Scheduled'),
             default => __('Published'),
         };

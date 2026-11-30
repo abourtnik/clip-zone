@@ -207,7 +207,7 @@ return [
             'tries' => 2,
             'backoff' => [60, 300],
             'timeout' => 600,
-        ]
+        ],
     ],
 
     'environments' => [
@@ -219,7 +219,7 @@ return [
             'heavy' => [
                 'minProcesses' => 1,
                 'maxProcesses' => 5,
-            ]
+            ],
         ],
 
         'local' => [
@@ -228,7 +228,7 @@ return [
             ],
             'heavy' => [
                 'maxProcesses' => 2,
-            ]
+            ],
         ],
     ],
 

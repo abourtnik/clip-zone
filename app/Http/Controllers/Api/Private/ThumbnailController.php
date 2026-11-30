@@ -11,8 +11,7 @@ class ThumbnailController extends Controller
 {
     public function index(Video $video): ResourceCollection
     {
-        return (
-            ThumbnailResource::collection($video->thumbnails)
-        );
+        return
+            ThumbnailResource::collection($video->thumbnails);
     }
 }

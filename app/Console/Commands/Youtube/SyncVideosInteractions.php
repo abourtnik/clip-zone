@@ -35,10 +35,8 @@ class SyncVideosInteractions extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $videoId = $this->argument('video');
 
@@ -47,28 +45,30 @@ class SyncVideosInteractions extends Command
             ->where('id', $videoId)
             ->first();
 
-        $this->info('Sync interactions for video : ' .$video->title. ' ...');
+        $this->info('Sync interactions for video : '.$video->title.' ...');
         $video->interactions->each->delete();
 
         $data = $this->youtubeClient->getVideo($video->youtube_id);
 
-        $likeCount =  $data['items'][0]['statistics']['likeCount'] ?? null;
+        $likeCount = $data['items'][0]['statistics']['likeCount'] ?? null;
 
         if (is_null($likeCount)) {
-            $this->info('Likes are not public : ' .$video->title);
+            $this->info('Likes are not public : '.$video->title);
+
             return self::SUCCESS;
         }
 
         $count = min($likeCount, 1000);
 
-        $this->info($count. ' likes for : '. $video->title);
+        $this->info($count.' likes for : '.$video->title);
 
         $this->generateInteraction($video, $count);
 
         return self::SUCCESS;
     }
 
-    private function getUsers (Carbon $createdBefore): Collection {
+    private function getUsers(Carbon $createdBefore): Collection
+    {
 
         return User::query()
             ->active()
@@ -79,7 +79,8 @@ class SyncVideosInteractions extends Command
             ->pluck('id');
     }
 
-    private function generateInteraction(Video $video, int $count) : void {
+    private function generateInteraction(Video $video, int $count): void
+    {
 
         $interactionsCount = $count;
 
@@ -93,7 +94,7 @@ class SyncVideosInteractions extends Command
             $video->interactions()->createQuietly([
                 'user_id' => $users->get($i),
                 'status' => fake()->boolean(95),
-                'perform_at' => fake()->dateTimeBetween($video->published_at)
+                'perform_at' => fake()->dateTimeBetween($video->published_at),
             ]);
         }
     }

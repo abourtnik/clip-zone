@@ -14,8 +14,6 @@ class VideoTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
     public function test_videos_index(): void
     {
@@ -28,7 +26,7 @@ class VideoTest extends TestCase
                     ->count(3)
             )
             ->create()
-            ->each(function($video) {
+            ->each(function ($video) {
                 Thumbnail::factory(3)
                     ->generated()
                     ->for($video)
@@ -39,10 +37,8 @@ class VideoTest extends TestCase
 
         $response
             ->assertStatus(200)
-            ->assertJson(fn (AssertableJson $json) =>
-            $json
-                ->has('data', $videos->count(), fn (AssertableJson $json) =>
-                $json
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', $videos->count(), fn (AssertableJson $json) => $json
                     ->whereType('id', 'integer')
                     ->whereType('uuid', 'string')
                     ->whereType('title', 'string')
@@ -52,14 +48,13 @@ class VideoTest extends TestCase
                     ->whereType('views', 'integer')
                     ->whereType('route', 'string')
                     ->whereType('published_at', 'string')
-                    ->has('user', fn (AssertableJson $json) =>
-                        $json->whereType('id', 'integer')
-                            ->whereType('username', 'string')
-                            ->whereType('slug', 'string')
-                            ->whereType('avatar', 'string')
-                            ->whereType('route', 'string')
-                            ->whereType('show_subscribers', 'boolean')
-                            ->whereType('created_at', 'string')
+                    ->has('user', fn (AssertableJson $json) => $json->whereType('id', 'integer')
+                        ->whereType('username', 'string')
+                        ->whereType('slug', 'string')
+                        ->whereType('avatar', 'string')
+                        ->whereType('route', 'string')
+                        ->whereType('show_subscribers', 'boolean')
+                        ->whereType('created_at', 'string')
                     )
                 )
                 ->has('links')
@@ -78,7 +73,7 @@ class VideoTest extends TestCase
                     ->count(3)
             )
             ->create()
-            ->each(function($video) {
+            ->each(function ($video) {
                 Thumbnail::factory(3)
                     ->generated()
                     ->for($video)
@@ -89,10 +84,8 @@ class VideoTest extends TestCase
 
         $response
             ->assertStatus(200)
-            ->assertJson(fn (AssertableJson $json) =>
-            $json
-                ->has('data', $videos->count(), fn (AssertableJson $json) =>
-                $json
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', $videos->count(), fn (AssertableJson $json) => $json
                     ->whereType('id', 'integer')
                     ->whereType('uuid', 'string')
                     ->whereType('title', 'string')
@@ -102,8 +95,7 @@ class VideoTest extends TestCase
                     ->whereType('views', 'integer')
                     ->whereType('route', 'string')
                     ->whereType('published_at', 'string')
-                    ->has('user', fn (AssertableJson $json) =>
-                    $json->whereType('id', 'integer')
+                    ->has('user', fn (AssertableJson $json) => $json->whereType('id', 'integer')
                         ->whereType('username', 'string')
                         ->whereType('slug', 'string')
                         ->whereType('avatar', 'string')
@@ -119,8 +111,6 @@ class VideoTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
     public function test_video_show_public(): void
     {
@@ -139,50 +129,45 @@ class VideoTest extends TestCase
         $response
             ->assertStatus(200)
             ->assertJsonIsObject()
-            ->assertJson(fn (AssertableJson $json) =>
-                $json
-                    ->whereType('id', 'integer')
-                    ->whereType('uuid', 'string')
-                    ->whereType('file', 'string')
-                    ->whereType('allow_comments', 'boolean')
-                    ->whereType('show_likes', 'boolean')
-                    ->when($video->show_likes, fn() =>
-                        $json->whereType('likes', 'integer')
-                            ->whereType('dislikes', 'integer')
-                    )
-                    ->whereType('default_comments_sort', 'string')
-                    ->whereType('title', 'string')
-                    ->whereType('short_title', 'string')
-                    ->whereType('short_description', 'string')
-                    ->whereType('description', 'string')
-                    ->whereType('description_is_long', 'boolean')
-                    ->whereType('thumbnail', 'string')
-                    ->whereType('duration', 'integer')
-                    ->whereType('formated_duration', 'string')
-                    ->whereType('views', 'integer')
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->whereType('id', 'integer')
+                ->whereType('uuid', 'string')
+                ->whereType('file', 'string')
+                ->whereType('allow_comments', 'boolean')
+                ->whereType('show_likes', 'boolean')
+                ->when($video->show_likes, fn () => $json->whereType('likes', 'integer')
+                    ->whereType('dislikes', 'integer')
+                )
+                ->whereType('default_comments_sort', 'string')
+                ->whereType('title', 'string')
+                ->whereType('short_title', 'string')
+                ->whereType('short_description', 'string')
+                ->whereType('description', 'string')
+                ->whereType('description_is_long', 'boolean')
+                ->whereType('thumbnail', 'string')
+                ->whereType('duration', 'integer')
+                ->whereType('formated_duration', 'string')
+                ->whereType('views', 'integer')
+                ->whereType('route', 'string')
+                ->has('user', fn (AssertableJson $json) => $json->whereType('id', 'integer')
+                    ->whereType('username', 'string')
+                    ->whereType('slug', 'string')
+                    ->whereType('avatar', 'string')
                     ->whereType('route', 'string')
-                    ->has('user', fn (AssertableJson $json) =>
-                        $json->whereType('id', 'integer')
-                            ->whereType('username', 'string')
-                            ->whereType('slug', 'string')
-                            ->whereType('avatar', 'string')
-                            ->whereType('route', 'string')
-                            ->whereType('show_subscribers', 'boolean')
-                            ->whereType('created_at', 'string')
-                            ->etc()
-                    )
-                    ->whereType('comments', 'integer')
-                    ->whereType('published_at', 'string')
-                    ->whereType('status', 'integer')
-                    ->whereType('first_comment', 'string|null')
-                    ->whereType('suggested', 'array')
+                    ->whereType('show_subscribers', 'boolean')
+                    ->whereType('created_at', 'string')
+                    ->etc()
+                )
+                ->whereType('comments', 'integer')
+                ->whereType('published_at', 'string')
+                ->whereType('status', 'integer')
+                ->whereType('first_comment', 'string|null')
+                ->whereType('suggested', 'array')
             );
     }
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
     public function test_video_show_private(): void
     {

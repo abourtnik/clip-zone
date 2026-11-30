@@ -5,9 +5,9 @@ use App\Console\Commands\DeleteUnconfirmedUsers;
 use App\Console\Commands\Premium\SendCardExpiration;
 use App\Console\Commands\Premium\SendTrialsEnd;
 use App\Console\Commands\PublishScheduledVideos;
-use Laravel\Scout\Console\ImportCommand;
 use Illuminate\Support\Facades\Schedule;
 use Laravel\Nightwatch\Console\Sample;
+use Laravel\Scout\Console\ImportCommand;
 
 $LOG_PATH = storage_path('logs/cron.log');
 
@@ -40,7 +40,6 @@ Schedule::command(SendCardExpiration::class)
 Schedule::command(DeleteExpiredChunks::class)
     ->dailyAt('4:00')
     ->appendOutputTo($LOG_PATH);
-
 
 Schedule::command(PublishScheduledVideos::class)
     ->everyMinute()

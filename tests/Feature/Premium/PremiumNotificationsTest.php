@@ -4,22 +4,23 @@ namespace Tests\Feature\Premium;
 
 use App\Console\Commands\Premium\SendCardExpiration;
 use App\Console\Commands\Premium\SendTrialsEnd;
+use App\Models\Subscription;
 use App\Models\User;
 use App\Notifications\Premium\CardExpired;
 use App\Notifications\Premium\TrialEnd;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\Subscription;
-use Stripe\Subscription as StripeSubscription;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Notification;
+use Stripe\Subscription as StripeSubscription;
 use Tests\TestCase;
+
 class PremiumNotificationsTest extends TestCase
 {
     use RefreshDatabase;
 
     public User $user;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

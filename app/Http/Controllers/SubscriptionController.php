@@ -10,7 +10,7 @@ class SubscriptionController extends Controller
 {
     public function index(): View
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return view('subscription.index');
         }
 
@@ -28,7 +28,7 @@ class SubscriptionController extends Controller
                     ->where('show_subscribers', true)
                     ->withCount([
                         'subscribers',
-                        'videos' => fn($query) => $query->active(),
+                        'videos' => fn ($query) => $query->active(),
                     ])
                     ->having('videos_count', '>', 0)
                     ->orderBy('subscribers_count', 'desc')
@@ -47,10 +47,10 @@ class SubscriptionController extends Controller
                 ->subscriptions()
                 ->withCount([
                     'subscribers',
-                    'videos'
+                    'videos',
                 ])
                 ->latest('subscribe_at')
-                ->get()
+                ->get(),
         ]);
     }
 
@@ -61,15 +61,15 @@ class SubscriptionController extends Controller
                 ->where('show_subscribers', true)
                 ->withCount([
                     'subscribers',
-                    'videos' => fn($query) => $query->active(),
+                    'videos' => fn ($query) => $query->active(),
                 ])
                 ->having('videos_count', '>', 0)
-                ->when(Auth::check(), fn($query) => $query->whereNotIn('id', Auth::user()->subscriptions()->pluck('users.id')->push(Auth::id())->toArray()))
+                ->when(Auth::check(), fn ($query) => $query->whereNotIn('id', Auth::user()->subscriptions()->pluck('users.id')->push(Auth::id())->toArray()))
                 ->orderBy('subscribers_count', 'desc')
                 ->orderBy('videos_count', 'desc')
                 ->orderBy('created_at', 'asc')
                 ->limit(100)
-                ->get()
+                ->get(),
         ]);
     }
 }

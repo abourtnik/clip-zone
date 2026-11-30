@@ -13,7 +13,6 @@ use Spatie\EloquentSortable\SortableTrait;
 /**
  * @mixin IdeHelperCategory
  */
-
 class Category extends Model implements Sortable
 {
     use SortableTrait;
@@ -26,7 +25,8 @@ class Category extends Model implements Sortable
 
     public const string IMAGE_FOLDER = 'categories';
 
-    public function videos () : HasMany {
+    public function videos(): HasMany
+    {
         return $this->hasMany(Video::class);
     }
 
@@ -49,7 +49,7 @@ class Category extends Model implements Sortable
         return Attribute::make(
             set: fn (string $value) => [
                 'title' => $value,
-                'slug'  => Str::slug($value),
+                'slug' => Str::slug($value),
             ],
         );
     }

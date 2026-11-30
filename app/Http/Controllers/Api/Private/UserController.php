@@ -18,7 +18,8 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController
 {
-    public function user (Request $request) : AccountResource{
+    public function user(Request $request): AccountResource
+    {
         return new AccountResource($request->user());
     }
 
@@ -28,7 +29,7 @@ class UserController
             $request
                 ->user()
                 ->videos()
-                ->withCount(['likes','comments'])
+                ->withCount(['likes', 'comments'])
                 ->latest('updated_at')
                 ->latest('id')
                 ->cursorPaginate(15)
@@ -50,7 +51,7 @@ class UserController
                 ->when($videoId, function (Builder $query) use ($videoId) {
                     $query
                         ->withExists([
-                            'videos as has_video' => fn(Builder $query) => $query->where('video_id', $videoId)
+                            'videos as has_video' => fn (Builder $query) => $query->where('video_id', $videoId),
                         ])
                         ->whereNot('title', LikedVideosPlaylist::getName());
                 })
@@ -58,9 +59,11 @@ class UserController
         );
     }
 
-    public function subscribe (Request $request, User $user) : Response {
+    public function subscribe(Request $request, User $user): Response
+    {
         $subscription = $request->user()->subscriptions()->toggle($user);
         UserSubscribed::dispatchIf($subscription['attached'], $user, $request->user());
+
         return response()->noContent();
     }
 
@@ -84,7 +87,7 @@ class UserController
                 ->user()
                 ->subscriptions()
                 ->withExists([
-                    'subscribers as subscribed_by_auth_user' => fn($q) => $q->where('subscriber_id', Auth::id()),
+                    'subscribers as subscribed_by_auth_user' => fn ($q) => $q->where('subscriber_id', Auth::id()),
                 ])
                 ->withCount('subscribers')
                 ->latest('subscribe_at')
@@ -92,11 +95,11 @@ class UserController
         );
     }
 
-    public function logout (Request $request): Response {
+    public function logout(Request $request): Response
+    {
 
         $request->user()->currentAccessToken()->delete();
 
         return response()->noContent();
     }
-
 }

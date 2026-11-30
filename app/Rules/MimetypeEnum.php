@@ -15,16 +15,13 @@ class MimetypeEnum implements ValidationRule
     {
         $this->enumClass = $enumClass;
     }
+
     /**
      * Run the validation rule.
-     * @param string $attribute
-     * @param mixed $value
-     * @param Closure $fail
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         /** @var UploadedFile $value */
-
         $validator = Validator::make(
             [$attribute => $value],
             [$attribute => 'mimetypes:'.$this->enumClass::toString()]

@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Contact\ContactRequest;
 use App\Notifications\Contact;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -15,9 +15,10 @@ class ContactController extends Controller
         return view('contact.show');
     }
 
-    public function contact (ContactRequest $request): RedirectResponse {
+    public function contact(ContactRequest $request): RedirectResponse
+    {
 
-        list('name' => $name, 'email' => $email, 'message' => $message) = $request->only('name', 'email', 'message');
+        ['name' => $name, 'email' => $email, 'message' => $message] = $request->only('name', 'email', 'message');
 
         Notification::route('mail', [
             config('mail.support_mail') => 'Anton Bourtnik',

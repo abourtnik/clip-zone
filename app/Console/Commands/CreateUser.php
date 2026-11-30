@@ -24,10 +24,8 @@ class CreateUser extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $count = $this->argument('count');
 
@@ -37,7 +35,7 @@ class CreateUser extends Command
             'show_subscribers' => true,
             'country' => null,
             'description' => null,
-            'website' => null
+            'website' => null,
         ]);
 
         return self::SUCCESS;

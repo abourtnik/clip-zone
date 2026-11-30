@@ -17,9 +17,9 @@ class VideoFiltersForm extends FilterForm
                 'label' => __('Search'),
                 'wrapper' => ['class' => 'col-12 col-sm-12 col-md-12 col-lg col-xl'],
                 'attr' => [
-                    'placeholder' => __('Search')
+                    'placeholder' => __('Search'),
                 ],
-                'value' => $this->request->string('search')
+                'value' => $this->request->string('search'),
             ])
             ->add('status', Field::SELECT, [
                 'label' => __('Status'),
@@ -38,7 +38,7 @@ class VideoFiltersForm extends FilterForm
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-sm-6 col-md-6 col-lg col-xl'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 

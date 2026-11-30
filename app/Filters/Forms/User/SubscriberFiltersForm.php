@@ -15,14 +15,14 @@ class SubscriberFiltersForm extends FilterForm
                 'label' => __('Search'),
                 'wrapper' => ['class' => 'col-12 col-md'],
                 'attr' => [
-                    'placeholder' => __('Search')
+                    'placeholder' => __('Search'),
                 ],
-                'value' => $this->request->string('search')
+                'value' => $this->request->string('search'),
             ])
             ->add('date', DateRange::NAME, [
                 'label' => __('Date'),
                 'wrapper' => ['class' => 'col-12 col-md'],
-                'selected' => $this->request->input('date')
+                'selected' => $this->request->input('date'),
             ]);
     }
 }

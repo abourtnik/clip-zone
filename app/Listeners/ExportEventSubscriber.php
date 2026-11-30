@@ -11,9 +11,6 @@ class ExportEventSubscriber
 {
     /**
      * Handle the event.
-     *
-     * @param ExportFinished  $event
-     * @return void
      */
     public function handleExportSuccess(ExportFinished $event): void
     {
@@ -22,9 +19,6 @@ class ExportEventSubscriber
 
     /**
      * Handle the event.
-     *
-     * @param ExportFail $event
-     * @return void
      */
     public function handleExportFail(ExportFail $event): void
     {

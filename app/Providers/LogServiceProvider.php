@@ -3,15 +3,13 @@
 namespace App\Providers;
 
 use App\Logs\CronLog;
-use Opcodes\LogViewer\Facades\LogViewer;
 use Illuminate\Support\ServiceProvider;
+use Opcodes\LogViewer\Facades\LogViewer;
 
 class LogServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register(): void
     {
@@ -20,8 +18,6 @@ class LogServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
     public function boot(): void
     {

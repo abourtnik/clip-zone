@@ -3,16 +3,16 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
 
 class AdminTest extends TestCase
 {
     use RefreshDatabase;
 
     #[Test]
-    public function admin_can_access_admin_routes() :void
+    public function admin_can_access_admin_routes(): void
     {
         $admin = User::factory()
             ->admin()
@@ -25,7 +25,7 @@ class AdminTest extends TestCase
     }
 
     #[Test]
-    public function non_admin_gets_404() :void
+    public function non_admin_gets_404(): void
     {
         $user = User::factory()->create();
 
@@ -36,7 +36,7 @@ class AdminTest extends TestCase
     }
 
     #[Test]
-    public function guest_gets_404() :void
+    public function guest_gets_404(): void
     {
         $this
             ->get(route('admin.index'))

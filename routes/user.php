@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\User\PageController;
-use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\ActivityController;
-use App\Http\Controllers\User\PlaylistController;
 use App\Http\Controllers\User\CommentController;
-use App\Http\Controllers\User\ReportController;
-use App\Http\Controllers\User\NotificationController;
 use App\Http\Controllers\User\InvoiceController;
+use App\Http\Controllers\User\NotificationController;
+use App\Http\Controllers\User\PageController;
+use App\Http\Controllers\User\PlaylistController;
+use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\ReportController;
 use App\Http\Controllers\User\VideoController;
 
 Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function () {
@@ -22,8 +22,8 @@ Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function ()
     Route::controller(ProfileController::class)->group(function () {
         Route::get('/edit', 'edit')->name('edit');
         Route::put('/update', 'update')->name('update');
-        Route::post('/update-password', 'updatePassword')->name('update.password')->middleware('password.confirm');;
-        Route::delete('/delete', 'delete')->name('delete')->middleware('password.confirm');;
+        Route::post('/update-password', 'updatePassword')->name('update.password')->middleware('password.confirm');
+        Route::delete('/delete', 'delete')->name('delete')->middleware('password.confirm');
     });
 
     // Videos
@@ -45,7 +45,7 @@ Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function ()
     });
 
     Route::resource('videos', VideoController::class)->except([
-        'create', 'store'
+        'create', 'store',
     ]);
 
     // Comments
@@ -81,6 +81,3 @@ Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function ()
             ->can('click', 'notification');
     });
 });
-
-
-

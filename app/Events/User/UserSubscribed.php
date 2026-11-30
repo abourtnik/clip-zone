@@ -12,6 +12,7 @@ class UserSubscribed
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public User $user;
+
     public User $subscriber;
 
     /**

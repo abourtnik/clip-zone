@@ -12,11 +12,13 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController
 {
-    public function show(): View {
+    public function show(): View
+    {
         return view('auth.login');
     }
 
-    public function login (LoginRequest $request) : RedirectResponse {
+    public function login(LoginRequest $request): RedirectResponse
+    {
 
         $credentials = $request->validated();
 
@@ -38,11 +40,9 @@ class LoginController
 
     /**
      * Log the user out of the application.
-     *
-     * @param Request  $request
-     * @return RedirectResponse
      */
-    public function logout (Request $request): RedirectResponse {
+    public function logout(Request $request): RedirectResponse
+    {
 
         $locale = session('app_locale');
 

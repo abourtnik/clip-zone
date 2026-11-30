@@ -2,10 +2,9 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-
-use App\Models\User;
 use App\Models\Interaction;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Interaction>
@@ -17,7 +16,7 @@ class InteractionFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'status' => fake()->boolean(),
@@ -30,7 +29,7 @@ class InteractionFactory extends Factory
      *
      * @return $this
      */
-    public function configure() : static
+    public function configure(): static
     {
         return $this->sequence(
             fn ($sequence) => ['user_id' => fake()->unique($sequence->index === 0)->randomElement(User::pluck('id'))]

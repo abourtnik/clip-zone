@@ -13,26 +13,24 @@ class LoginTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
-    public function test_login_view() :void
+    public function test_login_view(): void
     {
         $response = $this->get(route('login'));
 
         $response->assertViewIs('auth.login');
     }
 
-    public function test_login_success() :void
+    public function test_login_success(): void
     {
         $user = User::factory()->create([
             'email' => 'test@test.fr',
-            'password' => ($password = Hash::make('password'))
+            'password' => ($password = Hash::make('password')),
         ]);
 
         $response = $this->post(route('login.perform'), [
             'username' => $user->email,
-            'password' => $password
+            'password' => $password,
         ]);
 
         $response->assertRedirect(route('user.index'));
@@ -40,16 +38,16 @@ class LoginTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
-    public function test_login_failed() :void
+    public function test_login_failed(): void
     {
         $user = User::factory()->create([
             'email' => 'test@test.fr',
-            'password' => Hash::make('password')
+            'password' => Hash::make('password'),
         ]);
 
         $response = $this->from(route('login'))->post(route('login.perform'), [
             'username' => $user->email,
-            'password' => 'invalid password'
+            'password' => 'invalid password',
         ]);
 
         $response->assertRedirect(route('login'));
@@ -59,17 +57,17 @@ class LoginTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_login_banned_user() :void
+    public function test_login_banned_user(): void
     {
         $user = User::factory()->create([
             'email' => 'test@test.fr',
             'password' => ($password = Hash::make('password')),
-            'banned_at' => now()
+            'banned_at' => now(),
         ]);
 
         $response = $this->from(route('login'))->post(route('login.perform'), [
             'username' => $user->email,
-            'password' => $password
+            'password' => $password,
         ]);
 
         $response->assertRedirect(route('user.index'));

@@ -15,10 +15,8 @@ class UpdateVideoRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -28,7 +26,7 @@ class UpdateVideoRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         /** @var Video $video */
         $video = $this->route('video');
@@ -37,12 +35,12 @@ class UpdateVideoRequest extends FormRequest
             'title' => [
                 'required',
                 'string',
-                'max:'.config('validation.video.title.max')
+                'max:'.config('validation.video.title.max'),
             ],
             'description' => [
                 'nullable',
                 'string',
-                'max:'.config('validation.video.description.max')
+                'max:'.config('validation.video.description.max'),
             ],
             'thumbnail_file' => [
                 'sometimes',
@@ -56,7 +54,7 @@ class UpdateVideoRequest extends FormRequest
                 'min:0',
                 Rule::when($this->integer('thumbnail'), Rule::exists('thumbnails', 'id')->where(function (Builder $query) use ($video) {
                     return $query->where('video_id', $video->id);
-                }))
+                })),
             ],
             'status' => [
                 'required',
@@ -66,7 +64,7 @@ class UpdateVideoRequest extends FormRequest
                 Rule::excludeIf($this->integer('status') !== VideoStatus::SCHEDULED->value),
                 'required',
                 'date',
-                'after:now'
+                'after:now',
             ],
             'category_id' => 'nullable|exists:categories,id',
             'language' => [
@@ -83,12 +81,12 @@ class UpdateVideoRequest extends FormRequest
             'playlists' => 'nullable|array',
             'playlists.*' => [
                 'numeric',
-                Rule::exists('playlists', 'id')->where(function (Builder $query){
+                Rule::exists('playlists', 'id')->where(function (Builder $query) {
                     return $query
                         ->where('user_id', Auth::user()->id)
                         ->where('is_deletable', true);
-                })
-            ]
+                }),
+            ],
         ];
     }
 

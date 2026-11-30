@@ -4,8 +4,8 @@ namespace App\Console\Commands\Premium;
 
 use App\Models\Subscription;
 use App\Notifications\Premium\TrialEnd;
-use Stripe\Subscription as StripeSubscription;
 use Illuminate\Console\Command;
+use Stripe\Subscription as StripeSubscription;
 
 class SendTrialsEnd extends Command
 {
@@ -25,10 +25,8 @@ class SendTrialsEnd extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $subscriptions = Subscription::query()
             ->whereNull('ends_at')
@@ -37,8 +35,8 @@ class SendTrialsEnd extends Command
             ->get();
 
         foreach ($subscriptions as $subscription) {
-            $subscription->user->notify(new TrialEnd());
-            $this->info(now()->format('Y-m-d H:i:s').' - Notify ' .$subscription->user->username. '('.$subscription->user->id.') trials end.');
+            $subscription->user->notify(new TrialEnd);
+            $this->info(now()->format('Y-m-d H:i:s').' - Notify '.$subscription->user->username.'('.$subscription->user->id.') trials end.');
         }
 
         return self::SUCCESS;

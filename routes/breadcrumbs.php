@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Video;
-use App\Models\Playlist;
 use App\Models\Category;
+use App\Models\Playlist;
 use App\Models\Subtitle;
+use App\Models\Video;
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 

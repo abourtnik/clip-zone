@@ -17,9 +17,10 @@ class VideoTest extends TestCase
     use RefreshDatabase;
 
     private Video $video;
+
     private User $user;
 
-    public function setUp() : void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -46,23 +47,21 @@ class VideoTest extends TestCase
 
         $this->thumbnail = Thumbnail::factory()->generated()->create([
             'video_id' => $this->video->id,
-            'is_active' => true
+            'is_active' => true,
         ]);
     }
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
-    public function test_created_public_video() :void
+    public function test_created_public_video(): void
     {
         $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::PUBLIC->value,
                 'thumbnail' => $this->thumbnail->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -74,14 +73,14 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_created_private_video() :void
+    public function test_created_private_video(): void
     {
         $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::PRIVATE->value,
                 'thumbnail' => $this->thumbnail->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -93,14 +92,14 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_created_protected_video() :void
+    public function test_created_protected_video(): void
     {
         $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::UNLISTED->value,
                 'thumbnail' => $this->thumbnail->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -112,7 +111,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_created_scheduled_video() :void
+    public function test_created_scheduled_video(): void
     {
         $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
             ...$this->video->toArray(),
@@ -120,7 +119,7 @@ class VideoTest extends TestCase
                 'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => Carbon::now()->addMinutes(30),
                 'thumbnail' => $this->thumbnail->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -132,12 +131,12 @@ class VideoTest extends TestCase
         $this->assertNotNull($updated->scheduled_at);
     }
 
-    public function test_updated_public_video_to_public_video() :void
+    public function test_updated_public_video_to_public_video(): void
     {
         $date = now()->subMinute();
 
         $video = Video::factory()->public($date)->create([
-            'user_id' => $this->user->id
+            'user_id' => $this->user->id,
         ]);
 
         $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
@@ -145,7 +144,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PUBLIC->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -157,7 +156,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_public_video_to_private_video() :void
+    public function test_updated_public_video_to_private_video(): void
     {
         $date = Carbon::now()->subMinute(1);
 
@@ -170,7 +169,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PRIVATE->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -182,7 +181,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_public_video_to_unlisted_video() :void
+    public function test_updated_public_video_to_unlisted_video(): void
     {
         $date = Carbon::now()->subMinute(1);
 
@@ -195,7 +194,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::UNLISTED->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -207,7 +206,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_public_video_to_scheduled_video() :void
+    public function test_updated_public_video_to_scheduled_video(): void
     {
         $date = Carbon::now()->subMinute(1);
         $scheduled_at = Carbon::now()->addMinutes(30);
@@ -222,7 +221,7 @@ class VideoTest extends TestCase
                 'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => $scheduled_at,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -234,7 +233,7 @@ class VideoTest extends TestCase
         $this->assertTrue($scheduled_at->is($updated->scheduled_at));
     }
 
-    public function test_updated_private_video_to_public_video() :void
+    public function test_updated_private_video_to_public_video(): void
     {
         $video = Video::factory()->private()->create([
             'user_id' => $this->user->id,
@@ -245,7 +244,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PUBLIC->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -257,7 +256,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_private_video_to_private_video() :void
+    public function test_updated_private_video_to_private_video(): void
     {
         $video = Video::factory()->private()->create([
             'user_id' => $this->user->id,
@@ -268,7 +267,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PRIVATE->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -280,7 +279,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_private_video_to_unlisted_video() :void
+    public function test_updated_private_video_to_unlisted_video(): void
     {
         $video = Video::factory()->private()->create([
             'user_id' => $this->user->id,
@@ -291,7 +290,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::UNLISTED->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -303,7 +302,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_private_video_to_scheduled_video() :void
+    public function test_updated_private_video_to_scheduled_video(): void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -317,7 +316,7 @@ class VideoTest extends TestCase
                 'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => $scheduled_at,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -329,7 +328,7 @@ class VideoTest extends TestCase
         $this->assertTrue($updated->scheduled_at->is($scheduled_at));
     }
 
-    public function test_updated_scheduled_video_to_public_video() :void
+    public function test_updated_scheduled_video_to_public_video(): void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -342,7 +341,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PUBLIC->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -354,7 +353,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_scheduled_video_to_private_video() :void
+    public function test_updated_scheduled_video_to_private_video(): void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -367,7 +366,7 @@ class VideoTest extends TestCase
             ...[
                 'status' => VideoStatus::PRIVATE->value,
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -379,7 +378,7 @@ class VideoTest extends TestCase
         $this->assertNull($updated->scheduled_at);
     }
 
-    public function test_updated_scheduled_video_to_scheduled_video() :void
+    public function test_updated_scheduled_video_to_scheduled_video(): void
     {
         $scheduled_at = Carbon::now()->addMinutes(30);
 
@@ -393,7 +392,7 @@ class VideoTest extends TestCase
                 'status' => VideoStatus::SCHEDULED->value,
                 'scheduled_at' => Carbon::now()->addMinutes(40),
                 'thumbnail' => Thumbnail::factory()->active()->create(['video_id' => $video->id])->id,
-            ]
+            ],
         ]);
 
         $response->assertRedirect(route('user.videos.index'));
@@ -405,7 +404,7 @@ class VideoTest extends TestCase
         $this->assertTrue($updated->scheduled_at->is(Carbon::now()->addMinutes(40)));
     }
 
-    public function test_soft_delete_video() :void
+    public function test_soft_delete_video(): void
     {
         $video = Video::factory()->create([
             'user_id' => $this->user->id,
@@ -418,7 +417,7 @@ class VideoTest extends TestCase
         $this->assertSoftDeleted($video);
     }
 
-    public function test_hard_delete_video() :void
+    public function test_hard_delete_video(): void
     {
         $admin = User::factory()->admin()->create();
 

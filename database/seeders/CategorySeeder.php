@@ -9,10 +9,8 @@ class CategorySeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run() : void
+    public function run(): void
     {
         $categories = [
             ['title' => 'Autos & Vehicles', 'icon' => 'car'],
@@ -30,7 +28,7 @@ class CategorySeeder extends Seeder
             ['title' => 'Science & Technology', 'icon' => 'flask', 'in_menu' => true, 'position' => 13],
             ['title' => 'Sports', 'icon' => 'futbol', 'in_menu' => true, 'position' => 4],
             ['title' => 'Travel & Events', 'icon' => 'suitcase', 'in_menu' => true, 'position' => 15],
-            ['title' => 'Fashion & Beauty', 'icon' => 'bag-shopping', 'in_menu' => true, 'position' => 16]
+            ['title' => 'Fashion & Beauty', 'icon' => 'bag-shopping', 'in_menu' => true, 'position' => 16],
         ];
 
         foreach ($categories as $category) {

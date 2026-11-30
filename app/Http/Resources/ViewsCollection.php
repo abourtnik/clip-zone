@@ -19,13 +19,13 @@ class ViewsCollection extends ResourceCollection
         return [
             'data' => $this->collection->map(function (array $item) {
                 return [
-                    'date'  => $item['date'],
+                    'date' => $item['date'],
                     'views' => $item['views']->map(function (View $view) {
                         return [
                             'id' => $view->id,
                             'video' => new VideoListResource($view->video),
                         ];
-                    })
+                    }),
                 ];
             })->toArray(),
         ];

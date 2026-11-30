@@ -3,10 +3,10 @@
 return [
     'en' => [
         'label' => 'English',
-        'emoji' => '🇬🇧'
+        'emoji' => '🇬🇧',
     ],
     'fr' => [
         'label' => 'Français',
-        'emoji' => '🇫🇷'
-    ]
+        'emoji' => '🇫🇷',
+    ],
 ];

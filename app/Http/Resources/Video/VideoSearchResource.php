@@ -16,14 +16,13 @@ class VideoSearchResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
         return [
             'value' => $this->id,
-            'label' => $this->title
+            'label' => $this->title,
         ];
     }
 }

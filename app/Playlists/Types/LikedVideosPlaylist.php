@@ -19,7 +19,7 @@ class LikedVideosPlaylist extends CustomPlaylist
     {
         return Auth::user()
             ->interactions()
-            ->whereHasMorph('likeable', [Video::class], fn($query) => $query->active())
+            ->whereHasMorph('likeable', [Video::class], fn ($query) => $query->active())
             ->where('status', true)
             ->where('likeable_type', Video::class)
             ->with(['likeable' => function (MorphTo $morphTo) {

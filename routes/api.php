@@ -4,25 +4,24 @@ use App\Http\Controllers\Api\Admin\SearchController as SearchAdminController;
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\LoginController;
 use App\Http\Controllers\Api\Private\DeviceController;
+use App\Http\Controllers\Api\Private\HistoryController;
 use App\Http\Controllers\Api\Private\InteractionController;
 use App\Http\Controllers\Api\Private\NotificationController;
 use App\Http\Controllers\Api\Private\PlaylistController;
 use App\Http\Controllers\Api\Private\ReportController;
 use App\Http\Controllers\Api\Private\SearchController;
+use App\Http\Controllers\Api\Private\SubscribeController;
 use App\Http\Controllers\Api\Private\SubtitlesController;
 use App\Http\Controllers\Api\Private\ThumbnailController;
 use App\Http\Controllers\Api\Private\UserController;
 use App\Http\Controllers\Api\Private\VideoController;
-use App\Http\Controllers\Api\Private\SubscribeController;
 use App\Http\Controllers\Api\Public\CategoryController;
-use App\Http\Controllers\Api\Private\HistoryController;
 use App\Http\Controllers\Api\Public\PlaylistController as PublicPlaylistController;
 use App\Http\Controllers\Api\Public\SearchController as SearchPublicController;
 use App\Http\Controllers\Api\Public\UserController as PublicUserController;
 use App\Http\Controllers\Api\Public\VideoController as PublicVideoController;
 use App\Models\Video;
 use Illuminate\Support\Facades\Route;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -35,19 +34,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 /**
  * -------------------- PRIVATE USER --------------------
  */
-
 Route::middleware('auth:sanctum')->group(function () {
 
     // SUBSCRIBE
-    Route::post("subscribe/{user}", [SubscribeController::class, 'subscribe'])
+    Route::post('subscribe/{user}', [SubscribeController::class, 'subscribe'])
         ->name('subscribe')
         ->can('subscribe', 'user')
         ->middleware(['throttle:subscribe', 'verified'])
-        ->missing(fn() => abort(404, 'User not found'));
+        ->missing(fn () => abort(404, 'User not found'));
 
     // VIDEOS
     Route::controller(VideoController::class)
@@ -62,7 +59,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/{video:uuid}', 'delete')
                 ->name('delete')
                 ->can('delete', 'video');
-    });
+        });
 
     Route::middleware('throttle:api')->group(function () {
 
@@ -77,7 +74,7 @@ Route::middleware('auth:sanctum')->group(function () {
                     ->can('interactions', 'video');
                 Route::post('/like', 'like')->name('like');
                 Route::post('/dislike', 'dislike')->name('dislike');
-        });
+            });
 
         // REPORT
         Route::post('/report', [ReportController::class, 'report'])->name('report')->middleware('verified');
@@ -95,14 +92,14 @@ Route::middleware('auth:sanctum')->group(function () {
                 ->name('index');
             Route::post('/{notification}/read', 'read')
                 ->name('read')
-                ->missing(fn() => abort(404, 'Notification not found'))
+                ->missing(fn () => abort(404, 'Notification not found'))
                 ->can('read', 'notification');
             Route::post('/{notification}/unread', 'unread')->name('unread')
-                ->missing(fn() => abort(404, 'Notification not found'))
+                ->missing(fn () => abort(404, 'Notification not found'))
                 ->can('unread', 'notification');
             Route::delete('/{notification}/delete', 'delete')
                 ->name('remove')
-                ->missing(fn() => abort(404, 'Notification not found'))
+                ->missing(fn () => abort(404, 'Notification not found'))
                 ->can('delete', 'notification');
             Route::post('/read-all', 'readAll')->name('read-all');
         });
@@ -131,8 +128,7 @@ Route::middleware('auth:sanctum')->group(function () {
                     Route::post('/history/clear-day', 'clearDay')->name('clear-day');
                     Route::post('/history/clear-all', 'clearAll')->name('clear-all');
                 });
-        });
-
+            });
 
         // DEVICES
         Route::prefix('devices')
@@ -141,7 +137,7 @@ Route::middleware('auth:sanctum')->group(function () {
             ->group(function () {
                 Route::post('/{device}/update', 'update')->name('update');
                 Route::delete('/{device}', 'destroy')->name('destroy');
-        });
+            });
 
         // THUMBNAILS
         Route::name('thumbnails.')
@@ -150,7 +146,7 @@ Route::middleware('auth:sanctum')->group(function () {
                 Route::get('/videos/{video:id}/thumbnails', 'index')
                     ->name('list')
                     ->can('thumbnails', 'video');
-        });
+            });
 
         // SUBTITLES
         Route::prefix('videos/{video:uuid}/subtitles')
@@ -167,11 +163,9 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
-
 /**
  * -------------------- PUBLIC --------------------
-*/
-
+ */
 Route::middleware('throttle:api')->group(function () {
 
     // AUTH
@@ -180,7 +174,7 @@ Route::middleware('throttle:api')->group(function () {
     });
 
     // SEARCH
-    Route::get("search", [SearchPublicController::class, 'search'])->name('search');
+    Route::get('search', [SearchPublicController::class, 'search'])->name('search');
 
     // VIDEOS
     Route::prefix('videos')->name('videos.')->controller(PublicVideoController::class)->group(function () {
@@ -200,7 +194,7 @@ Route::middleware('throttle:api')->group(function () {
             Route::get('/{user:id}', 'show')->name('show');
             Route::get('/{user:id}/videos', 'videos')->name('videos');
             Route::get('/{user:id}/playlists', 'playlists')->name('playlists');
-    });
+        });
 
     // PLAYLISTS
     Route::prefix('playlists')
@@ -210,14 +204,13 @@ Route::middleware('throttle:api')->group(function () {
         ->group(function () {
             Route::get('/{playlist:uuid}', 'show')->name('show');
             Route::get('/{playlist:uuid}/videos', 'videos')->name('videos');
-    });
+        });
 
     // CATEGORIES
     Route::prefix('categories')->name('categories.')->controller(CategoryController::class)->group(function () {
         Route::get('/{category}/videos', 'videos')->name('videos');
     });
 });
-
 
 // COMMENTS
 Route::prefix('videos/{video:uuid}/comments')
@@ -235,12 +228,11 @@ Route::prefix('videos/{video:uuid}/comments')
             Route::post('/{comment}/pin', 'pin')->name('pin')->middleware('can:pin,comment');
             Route::post('/{comment}/unpin', 'unpin')->name('unpin')->middleware('can:unpin,comment');
         });
-});
+    });
 
 /**
  * -------------------- ADMIN --------------------
  */
-
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth:sanctum', 'admin'])
@@ -253,4 +245,4 @@ Route::prefix('admin')
                 Route::get('/users', 'users')->name('users');
                 Route::get('/videos', 'videos')->name('videos');
             });
-});
+    });

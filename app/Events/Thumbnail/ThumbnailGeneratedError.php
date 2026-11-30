@@ -9,7 +9,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class ThumbnailGeneratedError  implements ShouldBroadcast
+class ThumbnailGeneratedError implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -27,12 +27,10 @@ class ThumbnailGeneratedError  implements ShouldBroadcast
 
     /**
      * Get the channels the event should broadcast on.
-     *
-     * @return PrivateChannel
      */
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.' .$this->thumbnail->video->user_id);
+        return new PrivateChannel('App.Models.User.'.$this->thumbnail->video->user_id);
     }
 
     public function broadcastAs(): string
@@ -40,7 +38,8 @@ class ThumbnailGeneratedError  implements ShouldBroadcast
         return 'thumbnail.error';
     }
 
-    public function broadcastWith(): array {
+    public function broadcastWith(): array
+    {
 
         return [
             'id' => $this->thumbnail->id,

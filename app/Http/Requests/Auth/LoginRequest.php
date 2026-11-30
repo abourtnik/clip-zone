@@ -9,10 +9,8 @@ class LoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -22,12 +20,12 @@ class LoginRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'username' => ['required'],
             'password' => ['required'],
-            'device_name' => Rule::requiredIf(request()->wantsJson())
+            'device_name' => Rule::requiredIf(request()->wantsJson()),
         ];
     }
 }

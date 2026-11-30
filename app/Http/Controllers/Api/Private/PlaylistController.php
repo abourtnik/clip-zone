@@ -14,11 +14,12 @@ use Illuminate\Support\Str;
 
 class PlaylistController
 {
-    public function store(StorePlaylistRequest $request): PlaylistListResource {
+    public function store(StorePlaylistRequest $request): PlaylistListResource
+    {
 
         $validated = $request->safe()->merge([
             'uuid' => Str::uuid()->toString(),
-            'user_id' => Auth::user()->id
+            'user_id' => Auth::user()->id,
         ])->toArray();
 
         $playlist = Playlist::create($validated);
@@ -26,7 +27,8 @@ class PlaylistController
         return new PlaylistListResource($playlist);
     }
 
-    public function save (SaveRequest $request): JsonResponse {
+    public function save(SaveRequest $request): JsonResponse
+    {
 
         $video = Video::query()
             ->findOrFail($request->integer('video_id'));
@@ -36,7 +38,7 @@ class PlaylistController
             ->findOrFail($request->integer('playlist_id'));
 
         $playlist->videos()->toggle([
-            $video->id => ['position' => is_null($playlist->last_position) ? 0 : $playlist->last_position + 1]
+            $video->id => ['position' => is_null($playlist->last_position) ? 0 : $playlist->last_position + 1],
         ]);
 
         $playlist->touch();
@@ -50,5 +52,4 @@ class PlaylistController
 
         return response()->noContent();
     }
-
 }

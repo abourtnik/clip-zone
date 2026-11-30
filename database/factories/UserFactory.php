@@ -3,10 +3,10 @@
 namespace Database\Factories;
 
 use App\Enums\PlaylistStatus;
+use App\Models\User;
 use App\Playlists\PlaylistManager;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use App\Models\User;
 
 /**
  * @extends Factory<User>
@@ -40,14 +40,12 @@ class UserFactory extends Factory
             'show_subscribers' => fake()->boolean(90),
             'language' => config('app.fallback_locale'),
             'created_at' => $date,
-            'updated_at' => $date
+            'updated_at' => $date,
         ];
     }
 
     /**
      * Indicate that the model's email address should be unverified.
-     *
-     * @return Factory
      */
     public function unverified(): Factory
     {
@@ -58,8 +56,6 @@ class UserFactory extends Factory
 
     /**
      * Indicate that the comment is banned.
-     *
-     * @return Factory
      */
     public function banned(): Factory
     {
@@ -72,8 +68,6 @@ class UserFactory extends Factory
 
     /**
      * Indicate that the user is admin.
-     *
-     * @return Factory
      */
     public function admin(): Factory
     {
@@ -86,8 +80,6 @@ class UserFactory extends Factory
 
     /**
      * Indicate that the user is admin.
-     *
-     * @return Factory
      */
     public function stripeUser(): Factory
     {
@@ -107,7 +99,7 @@ class UserFactory extends Factory
                     'uuid' => Str::uuid()->toString(),
                     'title' => $playlistClass::getName(),
                     'status' => PlaylistStatus::PRIVATE,
-                    'is_deletable' => false
+                    'is_deletable' => false,
                 ]);
             }
         });

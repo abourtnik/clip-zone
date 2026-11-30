@@ -18,5 +18,5 @@ return [
     'results' => '[0,1] résultat|[2,*] résultats',
     'showing' => 'Affichage',
     'to' => 'à',
-    'of' => 'de'
+    'of' => 'de',
 ];

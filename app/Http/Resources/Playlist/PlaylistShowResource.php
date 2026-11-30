@@ -19,10 +19,9 @@ class PlaylistShowResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
         $playlistVideos = $this->videos()->with('user')->get();
 
@@ -37,7 +36,7 @@ class PlaylistShowResource extends JsonResource
             'route' => $this->route,
             'videos_count' => $playlistVideos->count(),
             'user' => UserListResource::make($this->user),
-            'videos' => VideoListResource::collection($playlistVideos)
+            'videos' => VideoListResource::collection($playlistVideos),
         ];
     }
 }

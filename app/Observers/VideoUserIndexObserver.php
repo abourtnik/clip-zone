@@ -12,14 +12,14 @@ class VideoUserIndexObserver
         $this->sync($video);
     }
 
-    public function updated(Video $video) : void
+    public function updated(Video $video): void
     {
         if ($video->wasChanged('status')) {
             $this->sync($video);
         }
     }
 
-    public function deleted(Video $video) : void
+    public function deleted(Video $video): void
     {
         $this->sync($video);
     }

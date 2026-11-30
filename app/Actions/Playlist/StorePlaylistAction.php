@@ -13,7 +13,7 @@ class StorePlaylistAction
     {
         $validated = $request->safe()->merge([
             'uuid' => Str::uuid()->toString(),
-            'user_id' => Auth::user()->id
+            'user_id' => Auth::user()->id,
         ])->toArray();
 
         $playlist = Playlist::create($validated);
@@ -21,11 +21,11 @@ class StorePlaylistAction
         $this->syncVideos($playlist, $request->array('videos'));
     }
 
-    private function syncVideos (Playlist $playlist, array $videosIds): void
+    private function syncVideos(Playlist $playlist, array $videosIds): void
     {
         foreach ($videosIds as $index => $id) {
             $playlist->videos()->attach([
-                $id => ['position' => $index]
+                $id => ['position' => $index],
             ]);
         }
     }

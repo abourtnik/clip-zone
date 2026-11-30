@@ -10,16 +10,18 @@ use Illuminate\Support\Facades\Storage;
 
 class InvoiceController
 {
-    public function index(): View {
+    public function index(): View
+    {
 
         return view('users.invoices.index', [
-            'invoices' => Transaction::where('user_id' , Auth::user()->id)
+            'invoices' => Transaction::where('user_id', Auth::user()->id)
                 ->latest('date')
-                ->paginate()
+                ->paginate(),
         ]);
     }
 
-    public function show(Transaction $transaction) : Response {
+    public function show(Transaction $transaction): Response
+    {
 
         $file = Storage::get($transaction->invoice_path);
 

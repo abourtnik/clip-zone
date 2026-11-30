@@ -5,10 +5,10 @@ namespace App\Events\Subtitles;
 use App\Http\Resources\Subtitle\SubtitleListResource;
 use App\Models\Subtitle;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
-use Illuminate\Broadcasting\PrivateChannel;
 
 class SubtitleGenerated implements ShouldBroadcast
 {
@@ -28,12 +28,10 @@ class SubtitleGenerated implements ShouldBroadcast
 
     /**
      * Get the channels the event should broadcast on.
-     *
-     * @return PrivateChannel
      */
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.' .$this->subtitle->video->user_id);
+        return new PrivateChannel('App.Models.User.'.$this->subtitle->video->user_id);
     }
 
     /**
@@ -44,7 +42,8 @@ class SubtitleGenerated implements ShouldBroadcast
         return 'subtitle.generated';
     }
 
-    public function broadcastWith(): array {
+    public function broadcastWith(): array
+    {
 
         return (new SubtitleListResource($this->subtitle))->resolve();
     }

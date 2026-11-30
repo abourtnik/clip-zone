@@ -16,13 +16,13 @@ class SubscriptionFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         $date = fake()->dateTimeBetween('-1 year');
 
         return [
             'subscribe_at' => $date,
-            'read_at' => null
+            'read_at' => null,
         ];
     }
 

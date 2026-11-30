@@ -15,13 +15,13 @@ class PlanFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
             'name' => fake()->word(),
             'price' => fake()->randomElement([500, 5000]),
             'duration' => fake()->randomElement([1, 12]),
-            'stripe_id' => fake()->bothify('price_#?#??#???????????#??##??')
+            'stripe_id' => fake()->bothify('price_#?#??#???????????#??##??'),
         ];
     }
 }

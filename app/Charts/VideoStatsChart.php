@@ -1,10 +1,11 @@
 <?php
 
 namespace App\Charts;
+
 use App\Models\Video;
 use Carbon\CarbonPeriod;
-use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use IcehouseVentures\LaravelChartjs\Builder;
+use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use Illuminate\Support\Facades\DB;
 
 class VideoStatsChart
@@ -12,6 +13,7 @@ class VideoStatsChart
     private Video $video;
 
     public string $name = 'video_stats_chart';
+
     public string $type = 'line';
 
     public function __construct(Video $video)
@@ -30,7 +32,7 @@ class VideoStatsChart
             ->optionsRaw($this->options());
     }
 
-    private function data() : array
+    private function data(): array
     {
         $views = DB::query()
             ->selectRaw('COALESCE(SUM(v.daily_count) OVER (ORDER BY date_series.date), 0) AS cumulative_views_count')
@@ -67,12 +69,12 @@ class VideoStatsChart
 
         return [
             [
-                'backgroundColor' => "rgba(53, 162, 235, 0.5)",
-                'borderColor' => "rgb(53, 162, 235)",
+                'backgroundColor' => 'rgba(53, 162, 235, 0.5)',
+                'borderColor' => 'rgb(53, 162, 235)',
                 'pointRadius' => 1,
                 'fill' => true,
-                "data" => $views
-            ]
+                'data' => $views,
+            ],
         ];
     }
 
@@ -81,14 +83,14 @@ class VideoStatsChart
         return collect(CarbonPeriod::since($this->video->created_at)->until(now()->subDay()))->map(fn ($date) => $date->translatedFormat('d M Y'))->toArray();
     }
 
-    private function options() : array
+    private function options(): array
     {
         return [
             'responsive' => true,
             'maintainAspectRatio' => false,
             'plugins' => [
                 'legend' => [
-                    'display' => false
+                    'display' => false,
                 ],
                 'tooltip' => [
                     'displayColors' => false,
@@ -97,9 +99,9 @@ class VideoStatsChart
                         'weight' => 'bold',
                         'size' => 17,
                     ],
-                    'borderWidth' => 2
-                ]
-            ]
+                    'borderWidth' => 2,
+                ],
+            ],
         ];
     }
 }

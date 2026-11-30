@@ -26,10 +26,8 @@ class DeleteExpiredChunks extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
         $users = Storage::disk('local')->directories(Video::CHUNK_FOLDER);
 
@@ -49,15 +47,13 @@ class DeleteExpiredChunks extends Command
 
                 if ($date->addHour()->lt($now)) {
                     Storage::disk('local')->deleteDirectory($chunk);
-                    $count ++;
+                    $count++;
                 }
             }
         }
 
-        $this->info(now()->format('Y-m-d H:i:s',).' - Delete ' .$count. ' chunks path');
+        $this->info(now()->format('Y-m-d H:i:s').' - Delete '.$count.' chunks path');
 
         return self::SUCCESS;
     }
 }
-
-

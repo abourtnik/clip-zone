@@ -29,19 +29,18 @@ class HistoryController
                 }
             )
             ->where('views.user_id', $request->user()->id)
-            ->whereHas('video', fn($q) => $q->public(true))
-            ->with(['video' => fn($q) => $q->with('user')])
+            ->whereHas('video', fn ($q) => $q->public(true))
+            ->with(['video' => fn ($q) => $q->with('user')])
             ->orderBy('views.view_at', 'DESC')
             ->get();
 
         $grouped = $views
             ->groupBy(fn (View $view) => Carbon::parse($view->view_at)->format('Y-m-d'))
             ->map(fn (Collection $views, string $date) => [
-                'date'   => $date,
-                'views' => $views
+                'date' => $date,
+                'views' => $views,
             ])
             ->values();
-
 
         return new ViewsCollection($grouped);
     }
@@ -60,7 +59,7 @@ class HistoryController
     public function clearDay(Request $request): Response
     {
         $request->validate([
-            'date' => 'required|date:Y-m-d'
+            'date' => 'required|date:Y-m-d',
         ]);
 
         View::query()

@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use App\Parsers\LinkParser;
-use App\Parsers\TimeCodeParser;
-use App\Parsers\Parser;
 use App\Models\Interfaces\Likeable;
 use App\Models\Interfaces\Reportable;
 use App\Models\Traits\Filterable;
 use App\Models\Traits\HasActivity;
 use App\Models\Traits\HasLike;
 use App\Models\Traits\HasReport;
+use App\Parsers\LinkParser;
+use App\Parsers\Parser;
+use App\Parsers\TimeCodeParser;
 use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
@@ -28,16 +28,16 @@ use Illuminate\Support\Str;
 /**
  * @mixin IdeHelperComment
  */
-
 class Comment extends Model implements Likeable, Reportable
 {
+    use Filterable;
+
+    use HasActivity;
     /** @use HasFactory<CommentFactory> */
     use HasFactory;
-    use SoftDeletes;
-    use Filterable;
-    use HasActivity;
     use HasLike;
     use HasReport;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -50,24 +50,28 @@ class Comment extends Model implements Likeable, Reportable
     /**
      * -------------------- RELATIONS --------------------
      */
-
-    public function video () : BelongsTo {
+    public function video(): BelongsTo
+    {
         return $this->belongsTo(Video::class);
     }
 
-    public function user () : BelongsTo {
+    public function user(): BelongsTo
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function replies () : HasMany  {
+    public function replies(): HasMany
+    {
         return $this->hasMany(Comment::class, 'parent_id', 'id');
     }
 
-    public function parent () : HasOne  {
+    public function parent(): HasOne
+    {
         return $this->hasOne(Comment::class, 'id', 'parent_id');
     }
 
-    public function replies_interactions () : HasManyThrough  {
+    public function replies_interactions(): HasManyThrough
+    {
         return $this->hasManyThrough(Interaction::class, Comment::class, 'parent_id', 'likeable_id')
             ->where('likeable_type', Comment::class);
 
@@ -76,7 +80,6 @@ class Comment extends Model implements Likeable, Reportable
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function isLong(): Attribute
     {
         return Attribute::make(
@@ -87,7 +90,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isReply(): Attribute
     {
         return Attribute::make(
-            get: fn () => !is_null($this->parent_id)
+            get: fn () => ! is_null($this->parent_id)
         );
     }
 
@@ -101,7 +104,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isBanned(): Attribute
     {
         return Attribute::make(
-            get: fn () => !is_null($this->banned_at)
+            get: fn () => ! is_null($this->banned_at)
         );
     }
 
@@ -129,7 +132,7 @@ class Comment extends Model implements Likeable, Reportable
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => !$this->is_banned
+            get: fn () => ! $this->is_banned
         );
     }
 
@@ -139,9 +142,6 @@ class Comment extends Model implements Likeable, Reportable
 
     /**
      * Scope a query to only include replies.
-     *
-     * @param  Builder $query
-     * @return void
      */
     public function scopeReplies(Builder $query): void
     {
@@ -150,9 +150,6 @@ class Comment extends Model implements Likeable, Reportable
 
     /**
      * Scope a query to only include active videos.
-     *
-     * @param QueryBuilder|EloquentBuilder $query
-     * @return QueryBuilder|EloquentBuilder
      */
     public function scopePublic(QueryBuilder|EloquentBuilder $query): QueryBuilder|EloquentBuilder
     {

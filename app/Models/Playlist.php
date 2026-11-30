@@ -21,9 +21,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Playlist extends Model
 {
+    use Filterable;
+
     /** @use HasFactory<PlaylistFactory> */
     use HasFactory;
-    use Filterable;
     use SoftDeletes;
 
     protected $guarded = ['id'];
@@ -31,23 +32,24 @@ class Playlist extends Model
     protected $casts = [
         'status' => PlaylistStatus::class,
         'is_deletable' => 'boolean',
-        'sort' => PlaylistSort::class
+        'sort' => PlaylistSort::class,
     ];
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function videos() : BelongsToMany
+    public function videos(): BelongsToMany
     {
         return $this->belongsToMany(Video::class, 'playlist_has_videos')
             ->using(PlaylistVideo::class)
             ->withPivot(['position', 'added_at'])
-            ->when($this->sort, fn($q) => $q->orderBy($this->sort->getSortedColumn(), $this->sort->getSortedDirection()));
+            ->when($this->sort, fn ($q) => $q->orderBy($this->sort->getSortedColumn(), $this->sort->getSortedDirection()));
     }
 
-    public function users () : BelongsToMany {
+    public function users(): BelongsToMany
+    {
         return $this->belongsToMany(User::class, 'favorites_playlist', 'user_id', 'playlist_id')
             ->using(FavoritePlaylist::class)
             ->withPivot(['added_at']);
@@ -56,7 +58,6 @@ class Playlist extends Model
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function route(): Attribute
     {
         return Attribute::make(
@@ -108,9 +109,6 @@ class Playlist extends Model
 
     /**
      * Scope a query to only include active videos.
-     *
-     * @param  Builder $query
-     * @return void
      */
     public function scopeActive(Builder $query): void
     {

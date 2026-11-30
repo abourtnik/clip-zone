@@ -14,10 +14,8 @@ class UpdateUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -26,7 +24,7 @@ class UpdateUserRequest extends FormRequest
     {
         if ($this->string('phone')->isNotEmpty()) {
             $this->merge([
-                'phone' => $this->string('prefix') . $this->string('phone')
+                'phone' => $this->string('prefix').$this->string('phone'),
             ]);
         }
     }
@@ -36,7 +34,7 @@ class UpdateUserRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'username' => [
@@ -44,7 +42,7 @@ class UpdateUserRequest extends FormRequest
                 'required',
                 'min:'.config('validation.user.username.min'),
                 'max:'.config('validation.user.username.max'),
-                Rule::unique('users', 'username')->ignore(Auth::user())
+                Rule::unique('users', 'username')->ignore(Auth::user()),
             ],
             'slug' => [
                 'sometimes',
@@ -52,14 +50,14 @@ class UpdateUserRequest extends FormRequest
                 'regex:/^[a-zA-Z0-9._-]+$/',
                 'min:'.config('validation.user.slug.min'),
                 'max:'.config('validation.user.slug.max'),
-                Rule::unique('users', 'slug')->ignore(Auth::user())
+                Rule::unique('users', 'slug')->ignore(Auth::user()),
             ],
             'email' => [
                 'sometimes',
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore(Auth::user())
+                Rule::unique('users')->ignore(Auth::user()),
             ],
             'avatar' => [
                 'sometimes',
@@ -67,26 +65,26 @@ class UpdateUserRequest extends FormRequest
                 'file',
                 new MimetypeEnum(ImageType::class),
                 'max:2048', // 2mo
-                Rule::dimensions()->minWidth(98)->minHeight(98)
+                Rule::dimensions()->minWidth(98)->minHeight(98),
             ],
             'phone' => [
                 'sometimes',
-                Rule::requiredIf(!is_null($this->user()->getPhone())),
+                Rule::requiredIf(! is_null($this->user()->getPhone())),
                 'nullable',
                 'string',
-                (new Phone)->countryField('code')->type('mobile')
+                (new Phone)->countryField('code')->type('mobile'),
             ],
             'code' => [
                 'sometimes',
                 'nullable',
                 'string',
-                Rule::in(array_column(config('phone.countries'), 'code'))
+                Rule::in(array_column(config('phone.countries'), 'code')),
             ],
             'prefix' => [
                 'sometimes',
                 'nullable',
                 'string',
-                Rule::in(array_column(config('phone.countries'), 'prefix'))
+                Rule::in(array_column(config('phone.countries'), 'prefix')),
             ],
             'banner' => [
                 'sometimes',
@@ -104,7 +102,7 @@ class UpdateUserRequest extends FormRequest
             'country' => [
                 'sometimes',
                 'nullable',
-                Rule::in(Countries::getCountryCodes())
+                Rule::in(Countries::getCountryCodes()),
             ],
             'website' => [
                 'sometimes',
@@ -112,23 +110,21 @@ class UpdateUserRequest extends FormRequest
                 'regex:/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w@ \.-]*)*\/?$/',
                 'max:'.config('validation.user.website.max'),
             ],
-            'show_subscribers' => 'sometimes|nullable|boolean'
+            'show_subscribers' => 'sometimes|nullable|boolean',
         ];
     }
 
     /**
      * Get the error messages for the defined validation rules.
-     *
-     * @return array
      */
-    public function messages() : array
+    public function messages(): array
     {
         return [
             'avatar.max' => 'The avatar file is too large. Its size should not exceed 2 MB.',
             'avatar.dimensions' => 'The avatar image must be at least :min_width x :min_height pixels',
             'banner.max' => 'The banner file is too large. Its size should not exceed 2 MB.',
             'banner.dimensions' => 'The banner image must be at least :min_width x :min_height pixels',
-            'slug.regex' => ':attribute can only contain letters, numbers, periods (.), dashes (-), and underscores (_)'
+            'slug.regex' => ':attribute can only contain letters, numbers, periods (.), dashes (-), and underscores (_)',
         ];
     }
 

@@ -16,6 +16,6 @@ class SubscriptionFilters extends MySQLFilter
     {
         $match = '%'.$search.'%';
 
-        return $this->builder->whereRelation('subscriber' ,'username', 'LIKE', $match);
+        return $this->builder->whereRelation('subscriber', 'username', 'LIKE', $match);
     }
 }

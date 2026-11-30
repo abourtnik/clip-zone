@@ -5,9 +5,8 @@ namespace Tests\Feature\Api;
 use App\Models\User;
 use App\Notifications\Activity\NewSubscriber;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 use Illuminate\Support\Facades\Notification;
-
+use Tests\TestCase;
 
 class SubscribeTest extends TestCase
 {
@@ -15,8 +14,6 @@ class SubscribeTest extends TestCase
 
     /**
      * A basic feature test example.
-     *
-     * @return void
      */
     public function test_subscribe_ok(): void
     {
@@ -32,7 +29,7 @@ class SubscribeTest extends TestCase
 
         $this->assertDatabaseHas('subscriptions', [
             'subscriber_id' => $user1->id,
-            'user_id' => $user2->id
+            'user_id' => $user2->id,
         ]);
 
         Notification::assertSentTo(

@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController
 {
-    public function index () : View {
+    public function index(): View
+    {
         return view('admin.users.index', [
             'users' => User::filter()
                 ->with('premium_subscription')
@@ -23,31 +24,32 @@ class UserController
                     'subscribers',
                     'videos',
                     'comments',
-                    'interactions'
+                    'interactions',
                 ])
                 ->latest('created_at')
                 ->withTrashed()
                 ->paginate(15)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 
-    public function ban (User $user, Request $request) : RedirectResponse {
+    public function ban(User $user, Request $request): RedirectResponse
+    {
 
         $user->update([
-            'banned_at' => now()
+            'banned_at' => now(),
         ]);
 
-        if ($request->has('ban_videos')){
+        if ($request->has('ban_videos')) {
             $user->videos()->update([
                 'banned_at' => now(),
-                'status' => VideoStatus::BANNED
+                'status' => VideoStatus::BANNED,
             ]);
 
             $user->videos()->unsearchable();
         }
 
-        if ($request->has('ban_comments')){
+        if ($request->has('ban_comments')) {
             $user->comments()->update([
                 'banned_at' => now(),
             ]);
@@ -58,7 +60,8 @@ class UserController
         return redirect(url()->previous());
     }
 
-    public function confirm (User $user) : RedirectResponse {
+    public function confirm(User $user): RedirectResponse
+    {
 
         $user->markEmailAsVerified();
 
@@ -72,16 +75,18 @@ class UserController
         return redirect()->route('user.index');
     }
 
-    public function delete (User $user) : RedirectResponse {
+    public function delete(User $user): RedirectResponse
+    {
 
-        $user->notify(new DeleteAccount());
+        $user->notify(new DeleteAccount);
 
         $user->delete();
 
         return redirect(url()->previous());
     }
 
-    public function export (Request $request, ExportService $exportService): RedirectResponse {
+    public function export(Request $request, ExportService $exportService): RedirectResponse
+    {
 
         $exportService->generate(UsersExport::class, $request->query());
 

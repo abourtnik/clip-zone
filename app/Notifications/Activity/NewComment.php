@@ -21,31 +21,24 @@ class NewComment extends Notification
         $this->comment = $comment;
     }
 
-
     /**
      * Get the notification's delivery channels.
-     *
-     * @param User $notifiable
-     * @return array
      */
-    public function via(User $notifiable) : array
+    public function via(User $notifiable): array
     {
         return ['database', 'broadcast'];
     }
 
     /**
      * Get the array representation of the notification.
-     *
-     * @param  User $notifiable
-     * @return array
      */
-    public function toArray(User $notifiable) : array
+    public function toArray(User $notifiable): array
     {
         return [
             'message' => Lang::get('You have new comment on your video !'),
-            'url' =>  $this->comment->video->route,
+            'url' => $this->comment->video->route,
             'created_at' => now(),
-            'is_read' => false
+            'is_read' => false,
         ];
     }
 }

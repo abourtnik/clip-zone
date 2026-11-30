@@ -1,17 +1,17 @@
 <?php
 
+use App\Http\Controllers\Auth\EmailVerification;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\PasswordController;
-use App\Http\Controllers\Auth\RegistrationController;
-use App\Http\Controllers\Auth\EmailVerification;
 use App\Http\Controllers\Auth\PhoneVerification;
+use App\Http\Controllers\Auth\RegistrationController;
 
 // LOGIN
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'show')->name('login')->middleware('guest');
     Route::post('/login', 'login')->name('login.perform')->middleware(['guest', 'throttle:login']);
-    Route::get('/logout','logout')->name('logout');
+    Route::get('/logout', 'logout')->name('logout');
 });
 
 // OAUTH
@@ -27,7 +27,7 @@ Route::controller(OAuthController::class)
         Route::delete('/unlink/{service}', 'unlink')
             ->name('unlink')
             ->middleware('auth');
-});
+    });
 
 // REGISTER
 Route::controller(RegistrationController::class)->middleware('guest')->group(function () {

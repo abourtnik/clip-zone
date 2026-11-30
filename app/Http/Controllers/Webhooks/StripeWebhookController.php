@@ -23,12 +23,11 @@ class StripeWebhookController extends Controller
     public function __construct(
         private readonly InvoiceService $invoiceService,
         private readonly StripeService $stripeService
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): Response
     {
-        Log::channel('stripe')->info($request->string('type'). ' ('.$request->string('id').')');
+        Log::channel('stripe')->info($request->string('type').' ('.$request->string('id').')');
 
         $request->headers->set('Accept', 'application/json');
 
@@ -43,7 +42,8 @@ class StripeWebhookController extends Controller
         };
     }
 
-    public function onInvoicePaid (array $data) : Response  {
+    public function onInvoicePaid(array $data): Response
+    {
 
         if ($data['amount_paid'] === 0) {
             return response()->noContent();
@@ -64,7 +64,7 @@ class StripeWebhookController extends Controller
             'user_id' => $user->id,
             'subscription_id' => $subscription->id,
             'name' => $data['customer_name'],
-            'address' => $data['customer_address']['line1'] . ' ' .$data['customer_address']['line2'],
+            'address' => $data['customer_address']['line1'].' '.$data['customer_address']['line2'],
             'city' => $data['customer_address']['city'],
             'postal_code' => $data['customer_address']['postal_code'],
             'country' => $data['customer_address']['country'],
@@ -78,7 +78,8 @@ class StripeWebhookController extends Controller
         return response()->noContent();
     }
 
-    public function onInvoiceUnPaid (array $data) : Response  {
+    public function onInvoiceUnPaid(array $data): Response
+    {
 
         $user = $this->getUserFromStripeId($data['customer']);
 
@@ -89,7 +90,8 @@ class StripeWebhookController extends Controller
         return response()->noContent();
     }
 
-    public function onSubscriptionCreated (array $data) : Response  {
+    public function onSubscriptionCreated(array $data): Response
+    {
 
         $user = User::where('stripe_id', $data['customer'])->firstOrFail();
 
@@ -106,11 +108,9 @@ class StripeWebhookController extends Controller
                 'stripe_id' => $data['id'],
                 'ends_at' => null,
                 'card_last4' => $card->last4,
-                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth, 1)->endOfMonth()
+                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth, 1)->endOfMonth(),
             ]);
-        }
-
-        else {
+        } else {
             Subscription::create([
                 'next_payment' => Carbon::createFromTimestamp($data['current_period_end'], config('app.timezone')),
                 'stripe_status' => $data['status'],
@@ -119,23 +119,24 @@ class StripeWebhookController extends Controller
                 'stripe_id' => $data['id'],
                 'trial_ends_at' => Carbon::createFromTimestamp($data['trial_end'], config('app.timezone')),
                 'card_last4' => $card->last4,
-                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth,1)->endOfMonth()
+                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth, 1)->endOfMonth(),
             ]);
         }
 
         $user->load('premium_subscription');
 
-        $user->notify(new Welcome());
+        $user->notify(new Welcome);
 
         return response()->noContent();
     }
 
-    public function onSubscriptionUpdated (array $data) : Response  {
+    public function onSubscriptionUpdated(array $data): Response
+    {
 
         $subscription = Subscription::where('stripe_id', $data['id'])->firstOrFail();
 
         $subscription->update([
-            'stripe_status' => $data['status']
+            'stripe_status' => $data['status'],
         ]);
 
         // For API-version 2025-10-29.clover
@@ -146,7 +147,7 @@ class StripeWebhookController extends Controller
             $subscription->update([
                 'ends_at' => $subscription->on_trial
                     ? $subscription->trial_ends_at
-                    : Carbon::createFromTimestamp($data['current_period_end'], config('app.timezone'))
+                    : Carbon::createFromTimestamp($data['current_period_end'], config('app.timezone')),
             ]);
 
             return response()->noContent();
@@ -154,13 +155,14 @@ class StripeWebhookController extends Controller
 
         $subscription->update([
             'next_payment' => Carbon::createFromTimestamp($data['current_period_end'], config('app.timezone')),
-            'ends_at' => null
+            'ends_at' => null,
         ]);
 
         return response()->noContent();
     }
 
-    public function onCustomerUpdated (array $data) : Response  {
+    public function onCustomerUpdated(array $data): Response
+    {
 
         $user = $this->getUserFromStripeId($data['id']);
 
@@ -172,27 +174,29 @@ class StripeWebhookController extends Controller
 
             $subscription->update([
                 'card_last4' => $card->last4,
-                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth)->endOfMonth()
+                'card_expired_at' => Carbon::createFromDate($card->expYear, $card->expMonth)->endOfMonth(),
             ]);
         }
 
         return response()->noContent();
     }
 
-    public function onSubscriptionDeleted (array $data) : Response  {
+    public function onSubscriptionDeleted(array $data): Response
+    {
 
         $subscription = Subscription::where('stripe_id', $data['id'])->firstOrFail();
 
         $subscription->update([
-            'stripe_status' => $data['status']
+            'stripe_status' => $data['status'],
         ]);
 
-        $subscription->user->notify(new Cancel());
+        $subscription->user->notify(new Cancel);
 
         return response()->noContent();
     }
 
-    private function getUserFromStripeId (string $id) : User {
+    private function getUserFromStripeId(string $id): User
+    {
         return User::where('stripe_id', $id)->firstOrFail();
     }
 }

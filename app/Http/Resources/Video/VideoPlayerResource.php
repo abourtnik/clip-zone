@@ -19,10 +19,9 @@ class VideoPlayerResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request  $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
         return [
             'thumbnail' => $this->thumbnail_url,
@@ -37,8 +36,8 @@ class VideoPlayerResource extends JsonResource
         $user = Auth::user();
 
         return $this->show_ad
-            && !$user?->is_premium
-            && !$user?->is_admin
+            && ! $user?->is_premium
+            && ! $user?->is_admin
             && $this->status === VideoStatus::PUBLIC;
     }
 }

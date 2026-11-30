@@ -50,7 +50,7 @@ class ProcessTranscript implements ShouldQueue
             'status' => SubtitleStatus::GENERATED,
             'language' => $language,
             'file' => $subtitleFilename,
-            'is_enabled' => !$isEmpty,
+            'is_enabled' => ! $isEmpty,
             'is_empty' => $isEmpty,
         ]);
 
@@ -59,11 +59,8 @@ class ProcessTranscript implements ShouldQueue
 
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
+    public function failed(Throwable $exception): void
     {
         $subtitle = Subtitle::findOrFail($this->subtitleId);
 

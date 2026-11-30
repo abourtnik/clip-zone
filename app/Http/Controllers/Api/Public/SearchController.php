@@ -8,31 +8,32 @@ use App\Http\Requests\SearchRequest;
 use App\Models\User;
 use App\Models\Video;
 use Illuminate\Http\JsonResponse;
-use Meilisearch\Contracts\MultiSearchFederation;
-use Meilisearch\Contracts\FederationOptions;
-use Meilisearch\Client;
-use Meilisearch\Contracts\SearchQuery;
 use Illuminate\Support\Arr;
+use Meilisearch\Client;
+use Meilisearch\Contracts\FederationOptions;
+use Meilisearch\Contracts\MultiSearchFederation;
+use Meilisearch\Contracts\SearchQuery;
 
 class SearchController extends Controller
 {
-    public function search (SearchRequest $request): JsonResponse {
+    public function search(SearchRequest $request): JsonResponse
+    {
 
         $q = $request->validated('q');
 
         $client = new Client(config('scout.meilisearch.host'), config('scout.meilisearch.key'));
 
-        $federation = (new MultiSearchFederation())->setLimit(10);
+        $federation = (new MultiSearchFederation)->setLimit(10);
 
         $queries = [
-            (new SearchQuery())
-                ->setIndexUid((new Video())->searchableAs())
+            (new SearchQuery)
+                ->setIndexUid((new Video)->searchableAs())
                 ->setAttributesToRetrieve(['title', 'url', 'thumbnail', 'user', 'uuid', 'views', 'published_at', 'formated_duration'])
                 ->setAttributesToHighlight(['title', 'user'])
                 ->setAttributesToCrop(['title:15'])
                 ->setSort(['views:desc', 'published_at:desc'])
                 ->setQuery($q),
-            (new SearchQuery())
+            (new SearchQuery)
                 ->setIndexUid((new User)->searchableAs())
                 ->setAttributesToRetrieve(['username', 'avatar', 'url', 'subscribers'])
                 ->setAttributesToHighlight(['username'])
@@ -40,8 +41,8 @@ class SearchController extends Controller
                 ->setSort(['videos:desc', 'created_at:desc'])
                 ->setQuery($q)
                 ->setFederationOptions(
-                    (new FederationOptions())->setWeight(1.2)
-                )
+                    (new FederationOptions)->setWeight(1.2)
+                ),
         ];
 
         $results = $client->multiSearch($queries, $federation);
@@ -51,7 +52,7 @@ class SearchController extends Controller
         return response()->json([
             'total' => $results['estimatedTotalHits'],
             'items' => $this->format($results),
-            'route' => route('search.index'). '?q=' .$q,
+            'route' => route('search.index').'?q='.$q,
         ]);
 
     }
@@ -63,8 +64,8 @@ class SearchController extends Controller
             $cleanHit = Arr::except($hit, '_federation');
 
             return match ($indexUid) {
-                (new Video())->searchableAs() => ['type' => 'video', ...$cleanHit],
-                (new User())->searchableAs()  => ['type' => 'user', ...$cleanHit],
+                (new Video)->searchableAs() => ['type' => 'video', ...$cleanHit],
+                (new User)->searchableAs() => ['type' => 'user', ...$cleanHit],
                 default => null,
             };
         })->filter()->toArray();

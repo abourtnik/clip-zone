@@ -16,7 +16,7 @@ class RepliesCollection extends ResourceCollection
     {
         return [
             'data' => CommentResource::collection($this->collection),
-            'next_page' => $this->when($this->resource->hasMorePages(),$this->resource->currentPage() + 1 , null),
+            'next_page' => $this->when($this->resource->hasMorePages(), $this->resource->currentPage() + 1, null),
         ];
     }
 

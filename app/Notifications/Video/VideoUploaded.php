@@ -20,25 +20,18 @@ class VideoUploaded extends Notification
         $this->video = $video;
     }
 
-
     /**
      * Get the notification's delivery channels.
-     *
-     * @param User $notifiable
-     * @return array
      */
-    public function via(User $notifiable) : array
+    public function via(User $notifiable): array
     {
         return ['database', 'broadcast'];
     }
 
     /**
      * Get the array representation of the notification.
-     *
-     * @param  User $notifiable
-     * @return array
      */
-    public function toArray(User $notifiable) : array
+    public function toArray(User $notifiable): array
     {
         return [
             'message' => __('Your video :title was successfully processed.', [
@@ -46,7 +39,7 @@ class VideoUploaded extends Notification
             ]),
             'url' => $this->video->is_draft ? route('user.videos.create', $this->video) : route('user.videos.edit', $this->video),
             'created_at' => now(),
-            'is_read' => false
+            'is_read' => false,
         ];
     }
 }

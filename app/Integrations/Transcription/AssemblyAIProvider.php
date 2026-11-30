@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Http;
 class AssemblyAIProvider implements TranscriptionContract
 {
     const string API_ENDPOINT = 'https://api.assemblyai.com';
+
     private string $apiKey;
 
     public function __construct(string $apiKey)
@@ -16,7 +17,7 @@ class AssemblyAIProvider implements TranscriptionContract
         $this->apiKey = $apiKey;
     }
 
-    public function uploadFile(string $localPath) : string
+    public function uploadFile(string $localPath): string
     {
         $response = Http::baseUrl(self::API_ENDPOINT)
             ->withHeaders(['Authorization' => $this->apiKey])
@@ -28,7 +29,7 @@ class AssemblyAIProvider implements TranscriptionContract
         return $response->json('upload_url');
     }
 
-    public function createTranscript(string $audioUrl, array $options = []) : string
+    public function createTranscript(string $audioUrl, array $options = []): string
     {
         $response = Http::baseUrl(self::API_ENDPOINT)
             ->withHeaders(['Authorization' => $this->apiKey])
@@ -38,7 +39,7 @@ class AssemblyAIProvider implements TranscriptionContract
                 'language_detection' => true,
                 'webhook_url' => WebhookUrl::for('webhook.transcript'),
                 'webhook_auth_header_name' => config('transcription.webhook_auth_header_name'),
-                'webhook_auth_header_value' => config('transcription.providers.assemblyai.webhook_secret')
+                'webhook_auth_header_value' => config('transcription.providers.assemblyai.webhook_secret'),
             ]))
             ->throw();
 
@@ -56,7 +57,7 @@ class AssemblyAIProvider implements TranscriptionContract
             ->json();
     }
 
-    public function getSubtitles(string $transcriptId, string $format = 'vtt') : string
+    public function getSubtitles(string $transcriptId, string $format = 'vtt'): string
     {
         $response = Http::baseUrl(self::API_ENDPOINT)
             ->withHeaders(['Authorization' => $this->apiKey])
@@ -70,6 +71,6 @@ class AssemblyAIProvider implements TranscriptionContract
 
     public function shouldCreateDefaultSubtitle(User $user): bool
     {
-        return !$user->is_admin;
+        return ! $user->is_admin;
     }
 }

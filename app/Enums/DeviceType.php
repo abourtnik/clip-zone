@@ -4,8 +4,8 @@ namespace App\Enums;
 
 use App\Enums\Traits\Stringable;
 
-enum DeviceType : string {
-
+enum DeviceType: string
+{
     use Stringable;
 
     case UNKNOWN = 'UNKNOWN';
@@ -16,8 +16,7 @@ enum DeviceType : string {
 
     public function icon(): string
     {
-        return match($this)
-        {
+        return match ($this) {
             self::UNKNOWN => 'question',
             self::PHONE => 'mobile',
             self::TABLET => 'tablet',

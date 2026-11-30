@@ -8,7 +8,8 @@ use Illuminate\Http\RedirectResponse;
 
 class NotificationController extends Controller
 {
-    public function click (Notification $notification) : RedirectResponse {
+    public function click(Notification $notification): RedirectResponse
+    {
 
         $notification->markAsRead();
 

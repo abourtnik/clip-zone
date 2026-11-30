@@ -2,12 +2,13 @@
 
 namespace App\Helpers;
 
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class File
 {
-    public static function storeAndDelete(UploadedFile|null $file, string $path, string|null $initialFile = null): string|null {
+    public static function storeAndDelete(?UploadedFile $file, string $path, ?string $initialFile = null): ?string
+    {
 
         if ($file && $initialFile) {
             Storage::delete($path.'/'.$initialFile);
@@ -18,7 +19,8 @@ class File
         return $file?->hashName() ?? $initialFile;
     }
 
-    public static function deleteIfExist(string|null $file, string $path): void {
+    public static function deleteIfExist(?string $file, string $path): void
+    {
 
         if ($file) {
             Storage::delete($path.'/'.$file);

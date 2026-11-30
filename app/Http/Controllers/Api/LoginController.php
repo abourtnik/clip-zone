@@ -11,7 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LoginController
 {
-    public function login (LoginRequest $request) : AccountResource|JsonResponse {
+    public function login(LoginRequest $request): AccountResource|JsonResponse
+    {
 
         $credentials = $request->validated();
 
@@ -25,7 +26,7 @@ class LoginController
         }
 
         return response()->json([
-            'message' => __('auth.failed_api')
+            'message' => __('auth.failed_api'),
         ], Response::HTTP_UNAUTHORIZED);
     }
 }

@@ -5,18 +5,20 @@ namespace App\Charts;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
-use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use IcehouseVentures\LaravelChartjs\Builder;
+use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use Illuminate\Support\Facades\DB;
 
 class PremiumEarningsChart
 {
     public string $name = 'premium_earnings_chart';
+
     public string $type = 'line';
 
     private ?Carbon $firstTransactionDate;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->firstTransactionDate = Transaction::query()->oldest('date')->value('date');
     }
 
@@ -31,9 +33,9 @@ class PremiumEarningsChart
             ->optionsRaw($this->options());
     }
 
-    private function data() : array
+    private function data(): array
     {
-        if (!$this->firstTransactionDate) {
+        if (! $this->firstTransactionDate) {
             return [];
         }
 
@@ -42,7 +44,7 @@ class PremiumEarningsChart
             ->selectRaw('COALESCE(SUM(t.amount), 0) / 100 AS total_amount')
             ->from('months', 'm')
             ->leftJoin('transactions as t', DB::raw("DATE_FORMAT(t.date, '%Y-%m')"), '=', DB::raw("DATE_FORMAT(m.month_start, '%Y-%m')"))
-            ->groupBy("m.month_start")
+            ->groupBy('m.month_start')
             ->orderBy('m.month_start')
             ->withRecursiveExpression(
                 'months',
@@ -61,32 +63,32 @@ class PremiumEarningsChart
 
         return [
             [
-                'backgroundColor' => "rgba(53, 162, 235, 0.5)",
-                'borderColor' => "rgb(53, 162, 235)",
+                'backgroundColor' => 'rgba(53, 162, 235, 0.5)',
+                'borderColor' => 'rgb(53, 162, 235)',
                 'pointRadius' => 1,
                 'fill' => true,
-                "data" => $data
-            ]
+                'data' => $data,
+            ],
         ];
     }
 
     private function labels(): array
     {
-        if (!$this->firstTransactionDate) {
+        if (! $this->firstTransactionDate) {
             return [];
         }
 
         return collect(CarbonPeriod::since($this->firstTransactionDate)->month()->until(now()->endOfMonth()))->map(fn ($date) => $date->format('M Y'))->toArray();
     }
 
-    private function options() : array
+    private function options(): array
     {
         return [
             'responsive' => true,
             'maintainAspectRatio' => false,
             'plugins' => [
                 'legend' => [
-                    'display' => false
+                    'display' => false,
                 ],
                 'tooltip' => [
                     'displayColors' => false,
@@ -95,9 +97,9 @@ class PremiumEarningsChart
                         'weight' => 'bold',
                         'size' => 17,
                     ],
-                    'borderWidth' => 2
-                ]
-            ]
+                    'borderWidth' => 2,
+                ],
+            ],
         ];
     }
 }

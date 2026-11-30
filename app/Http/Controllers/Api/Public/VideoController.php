@@ -43,25 +43,25 @@ class VideoController
                         return $q
                             ->withCount('subscribers')
                             ->withExists([
-                                'subscribers as subscribed_by_auth_user' => fn($q) => $q->where('subscriber_id', Auth::id()),
+                                'subscribers as subscribed_by_auth_user' => fn ($q) => $q->where('subscriber_id', Auth::id()),
                             ]);
                     },
-                    'reportByAuthUser'
+                    'reportByAuthUser',
                 ])
                 ->loadCount(['comments', 'likes', 'dislikes'])
                 ->loadExists([
-                    'likes as liked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                    'dislikes as disliked_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
-                    'reports as reported_by_auth_user' => fn($q) => $q->where('user_id', Auth::id()),
+                    'likes as liked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                    'dislikes as disliked_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
+                    'reports as reported_by_auth_user' => fn ($q) => $q->where('user_id', Auth::id()),
                 ])
         );
     }
 
-    public function player (Video $video): VideoPlayerResource
+    public function player(Video $video): VideoPlayerResource
     {
         return new VideoPlayerResource(
             $video->load([
-                'subtitles' => fn(HasMany $q) => $q->public(),
+                'subtitles' => fn (HasMany $q) => $q->public(),
             ])
         );
     }

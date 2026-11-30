@@ -3,8 +3,8 @@
 namespace App\Playlists;
 
 use App\Enums\CustomPlaylistType;
-use App\Playlists\Types\WatchLaterPlaylist;
 use App\Playlists\Types\LikedVideosPlaylist;
+use App\Playlists\Types\WatchLaterPlaylist;
 
 class PlaylistManager
 {
@@ -16,17 +16,17 @@ class PlaylistManager
         CustomPlaylistType::LIKED_VIDEOS->value => LikedVideosPlaylist::class,
     ];
 
-
     /**
      * Get a custom playlist instance
      */
     public static function get(CustomPlaylistType $type): CustomPlaylist
     {
-        if (!isset(static::$types[$type->value])) {
+        if (! isset(static::$types[$type->value])) {
             throw new \InvalidArgumentException("Unknown playlist type: {$type->value}");
         }
 
         $class = static::$types[$type->value];
+
         return new $class($type->value);
     }
 }

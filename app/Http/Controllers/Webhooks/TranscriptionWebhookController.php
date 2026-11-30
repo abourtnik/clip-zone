@@ -17,20 +17,21 @@ class TranscriptionWebhookController extends Controller
     {
         $data = $request->validate([
             'transcript_id' => ['required', 'string'],
-            'status'        => ['required', 'string', 'in:completed,error'],
+            'status' => ['required', 'string', 'in:completed,error'],
         ]);
 
         $subtitle = Subtitle::query()
             ->where('provider_id', $data['transcript_id'])
             ->first();
 
-        if (!$subtitle || in_array($subtitle->status, [SubtitleStatus::GENERATED, SubtitleStatus::ERROR])) {
+        if (! $subtitle || in_array($subtitle->status, [SubtitleStatus::GENERATED, SubtitleStatus::ERROR])) {
             return response()->noContent();
         }
 
         if ($data['status'] === $transcriptionService::STATUS_ERROR) {
             $subtitle->update(['status' => SubtitleStatus::ERROR]);
             SubtitleError::dispatch($subtitle);
+
             return response()->noContent();
         }
 

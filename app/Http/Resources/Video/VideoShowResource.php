@@ -18,10 +18,9 @@ class VideoShowResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request  $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->id,
@@ -38,8 +37,8 @@ class VideoShowResource extends JsonResource
                 'disliked_by_auth_user' => $this->resource->disliked_by_auth_user,
                 'reported_by_auth_user' => $this->resource->reported_by_auth_user,
                 $this->mergeWhen($this->resource->reported_by_auth_user, [
-                    'report_at' => $this->resource->reportByAuthUser?->created_at
-                ])
+                    'report_at' => $this->resource->reportByAuthUser?->created_at,
+                ]),
             ]),
             'default_comments_sort' => $this->default_comments_sort,
             'title' => $this->title,
@@ -56,13 +55,13 @@ class VideoShowResource extends JsonResource
             'comments' => $this->comments_count,
             'published_at' => $this->published_at ?? $this->created_at,
             'status' => $this->status,
-            'first_comment' => $this->when($this->comments_count , function () {
+            'first_comment' => $this->when($this->comments_count, function () {
                 return [
                     'content' => $this->comments->first()->content,
                     'user_avatar' => $this->comments->first()->user->avatar_url,
                 ];
             }, null),
-            'suggested' => VideoListResource::collection((new VideoService())->getSuggestedVideos($this->resource)),
+            'suggested' => VideoListResource::collection((new VideoService)->getSuggestedVideos($this->resource)),
         ];
     }
 }

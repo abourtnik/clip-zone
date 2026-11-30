@@ -11,8 +11,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class UserSearchResource extends JsonResource
 {
-
     public static $wrap = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -22,7 +22,7 @@ class UserSearchResource extends JsonResource
     {
         return [
             'value' => $this->id,
-            'label' => $this->username
+            'label' => $this->username,
         ];
     }
 }

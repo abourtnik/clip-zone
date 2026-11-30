@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 
 class CustomPlaylistController extends Controller
 {
-
     public function show(CustomPlaylistType $type): View
     {
         $playlistManager = PlaylistManager::get($type);

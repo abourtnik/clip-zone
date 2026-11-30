@@ -10,20 +10,20 @@ class Turnstile implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (!config('services.turnstile.enabled')) {
+        if (! config('services.turnstile.enabled')) {
             return;
         }
 
         $response = Http::asForm()->post(
             'https://challenges.cloudflare.com/turnstile/v0/siteverify',
             [
-                'secret'   => config('services.turnstile.secret_key'),
+                'secret' => config('services.turnstile.secret_key'),
                 'response' => $value,
                 'remoteip' => request()->ip(),
             ]
         );
 
-        if (!$response->successful() || !$response->json('success')) {
+        if (! $response->successful() || ! $response->json('success')) {
             $fail(__('Anti-bot verification failed; please try again'));
         }
     }

@@ -4,8 +4,8 @@ namespace App\Http\Resources\Video;
 
 use App\Http\Resources\User\UserListResource;
 use App\Models\Video;
-use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -18,16 +18,15 @@ class VideoListResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request  $request
      * @return array<string, mixed>
      */
-    public function toArray(Request $request) : array
+    public function toArray(Request $request): array
     {
-        $isPrivate = $this->user->isNot(Auth::user()) && !$this->is_public;
+        $isPrivate = $this->user->isNot(Auth::user()) && ! $this->is_public;
 
         return [
             'id' => $this->id,
-            $this->mergeWhen(!$isPrivate, [
+            $this->mergeWhen(! $isPrivate, [
                 'uuid' => $this->uuid,
                 'title' => $this->title,
                 'short_title' => $this->short_title,

@@ -11,32 +11,28 @@ class ExamplePatch extends Patch
 
     /**
      * Run the patch.
-     *
-     * @return void
      */
     public function up(): void
     {
         info('Hello!');
 
         // Useful methods
-//        $this->log('Hello');
-//        $this->call('my-command', ['my-option' => 'my-value']);
-//        $this->seed('PatchV1_0_0Seeder');
-//        $this->truncate('my-table');
+        //        $this->log('Hello');
+        //        $this->call('my-command', ['my-option' => 'my-value']);
+        //        $this->seed('PatchV1_0_0Seeder');
+        //        $this->truncate('my-table');
     }
 
     /**
      * Reverse the patch.
-     *
-     * @return void
      */
     public function down(): void
     {
         info('Goodbye :(');
 
         // Useful methods
-//        $this->call('my-command', ['my-option' => 'my-value']);
-//        $this->seed('PatchV1_0_0Seeder');
-//        $this->truncate('my-table');
+        //        $this->call('my-command', ['my-option' => 'my-value']);
+        //        $this->seed('PatchV1_0_0Seeder');
+        //        $this->truncate('my-table');
     }
 }

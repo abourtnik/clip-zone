@@ -17,9 +17,10 @@ use Illuminate\Support\Facades\Auth;
 
 class InteractionController extends Controller
 {
-    private function perform (InteractionRequest $request, bool $status) : Response {
+    private function perform(InteractionRequest $request, bool $status): Response
+    {
 
-        list('model' => $model, 'id' => $id) = $request->only('model', 'id');
+        ['model' => $model, 'id' => $id] = $request->only('model', 'id');
 
         $likeable = $model::findOrFail($id);
 
@@ -32,6 +33,7 @@ class InteractionController extends Controller
         if ($interaction && $interaction->status === $status) {
             $interaction->delete();
             $this->dispatchEvent($likeable, Auth::user(), $interaction->status, null);
+
             return response()->noContent();
         }
 
@@ -56,7 +58,8 @@ class InteractionController extends Controller
         return $this->perform($request, false);
     }
 
-    public function list (Video $video, Request $request) : ResourceCollection {
+    public function list(Video $video, Request $request): ResourceCollection
+    {
 
         $filter = $request->enum('filter', InteractionFilter::class, InteractionFilter::ALL);
 
@@ -69,15 +72,15 @@ class InteractionController extends Controller
                     'user' => function ($query) {
                         $query
                             ->withExists([
-                                'subscribers as subscribed_by_auth_user' => fn($q) => $q->where('subscriber_id', Auth::id())
+                                'subscribers as subscribed_by_auth_user' => fn ($q) => $q->where('subscriber_id', Auth::id()),
                             ])
                             ->withTrashed();
                     },
-                    'likeable'
+                    'likeable',
                 ])
-                ->when($filter === InteractionFilter::UP, fn($query) => $query->where('status', true))
-                ->when($filter === InteractionFilter::DOWN, fn($query) => $query->where('status', false))
-                ->when($search->isNotEmpty(), fn($query) => $query->whereRelation('user', 'username', 'LIKE',  '%'.$search.'%'))
+                ->when($filter === InteractionFilter::UP, fn ($query) => $query->where('status', true))
+                ->when($filter === InteractionFilter::DOWN, fn ($query) => $query->where('status', false))
+                ->when($search->isNotEmpty(), fn ($query) => $query->whereRelation('user', 'username', 'LIKE', '%'.$search.'%'))
                 ->latest('perform_at')
                 ->paginate(40)
                 ->withQueryString()

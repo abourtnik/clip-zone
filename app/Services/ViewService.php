@@ -10,7 +10,8 @@ class ViewService
 {
     public const int COOLDOWN_MINUTES = 5;
 
-    private function hasRecentView(Video $video): bool {
+    private function hasRecentView(Video $video): bool
+    {
 
         return View::query()
             ->where('video_id', $video->id)
@@ -24,7 +25,7 @@ class ViewService
             ->exists();
     }
 
-    private function skipIncrementView(Video $video) : bool
+    private function skipIncrementView(Video $video): bool
     {
         $manager = app('impersonate');
 
@@ -42,7 +43,7 @@ class ViewService
         $video->viewsHistory()->create([
             'ip' => request()->getClientIp(),
             'user_id' => Auth::id(),
-            'user_agent' => request()->userAgent()
+            'user_agent' => request()->userAgent(),
         ]);
     }
 }

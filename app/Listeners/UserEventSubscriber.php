@@ -22,6 +22,6 @@ class UserEventSubscriber
      */
     public function handleUserBanned(UserBanned $event): void
     {
-        $event->user->notify(new BanAccount());
+        $event->user->notify(new BanAccount);
     }
 }

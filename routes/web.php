@@ -1,20 +1,17 @@
 <?php
 
-use App\Http\Controllers\VideoController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\User\CustomPlaylistController;
-use App\Http\Controllers\PlaylistController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\SearchController;
-use App\Http\Controllers\SubscriptionController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\PremiumController;
-
-use App\Http\Controllers\LangController;
-use App\Http\Controllers\SitemapController;
-
 use App\Enums\CustomPlaylistType;
-
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\LangController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PlaylistController;
+use App\Http\Controllers\PremiumController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\User\CustomPlaylistController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\VideoController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -44,7 +41,7 @@ Route::name('premium.')
     ->controller(PremiumController::class)->group(function () {
         Route::get('/subscribe/{plan}', 'subscribe')
             ->name('subscribe');
-});
+    });
 
 // LANG
 Route::post('update-locale', [LangController::class, 'update'])->name('lang.update');
@@ -90,7 +87,6 @@ Route::controller(\App\Http\Controllers\ShortController::class)->name('short.')-
         ->can('show', 'video');
 });
 */
-
 
 // PLAYLISTS
 Route::controller(PlaylistController::class)->name('playlist.')->group(function () {
@@ -143,7 +139,7 @@ Route::controller(SitemapController::class)
         Route::get('/categories.xml', 'categories')->name('categories');
         Route::get('/videos.xml', 'videos')->name('videos');
         Route::get('/users.xml', 'users')->name('users');
-});
+    });
 
 require __DIR__.'/auth.php';
 require __DIR__.'/user.php';

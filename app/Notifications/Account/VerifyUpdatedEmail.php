@@ -3,22 +3,20 @@
 namespace App\Notifications\Account;
 
 use App\Models\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Bus\Queueable;
 
 class VerifyUpdatedEmail extends Notification implements ShouldQueue
 {
     use Queueable;
+
     /**
      * Get the notification's channels.
-     *
-     * @param User $notifiable
-     * @return array|string
      */
     public function via(User $notifiable): array|string
     {
@@ -27,9 +25,6 @@ class VerifyUpdatedEmail extends Notification implements ShouldQueue
 
     /**
      * Build the mail representation of the notification.
-     *
-     * @param User $notifiable
-     * @return MailMessage
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -40,10 +35,6 @@ class VerifyUpdatedEmail extends Notification implements ShouldQueue
 
     /**
      * Get the verify email notification mail message for the given URL.
-     *
-     * @param string $url
-     * @param User $notifiable
-     * @return MailMessage
      */
     protected function buildMailMessage(string $url, User $notifiable): MailMessage
     {
@@ -54,11 +45,8 @@ class VerifyUpdatedEmail extends Notification implements ShouldQueue
 
     /**
      * Get the verification URL for the given notifiable.
-     *
-     * @param User $notifiable
-     * @return string
      */
-    protected function verificationUrl(User $notifiable) : string
+    protected function verificationUrl(User $notifiable): string
     {
         return URL::temporarySignedRoute(
             'verification.verify.update',

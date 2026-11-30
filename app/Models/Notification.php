@@ -15,32 +15,31 @@ class Notification extends DatabaseNotification
 
     /**
      * Get the notifiable entity that the notification belongs to.
-     *
-     * @return MorphTo
      */
-    public function user() : MorphTo
+    public function user(): MorphTo
     {
         return $this->notifiable();
     }
 
-
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
-    public function isRead() : Attribute {
+    public function isRead(): Attribute
+    {
         return Attribute::make(
             get: fn () => $this->read()
         );
     }
 
-    public function message() : Attribute {
+    public function message(): Attribute
+    {
         return Attribute::make(
             get: fn () => $this->data['message']
         );
     }
 
-    public function url() : Attribute {
+    public function url(): Attribute
+    {
         return Attribute::make(
             get: fn () => $this->data['url']
         );

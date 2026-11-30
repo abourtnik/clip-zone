@@ -11,6 +11,7 @@ use App\Models\Subtitle;
 use App\Models\Thumbnail;
 use App\Models\Video;
 use App\Services\FileMerger;
+use Illuminate\Bus\Batch;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -18,7 +19,6 @@ use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Bus\Batch;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
@@ -30,7 +30,9 @@ class ProcessVideo implements ShouldQueue
     public int $timeout = 300; // 5 minutes
 
     public string $folder;
+
     public Video $video;
+
     public string $extension;
 
     /**
@@ -52,15 +54,15 @@ class ProcessVideo implements ShouldQueue
      *
      * @return void
      */
-    public function handle() : void
+    public function handle(): void
     {
         $files = Storage::disk('local')->files(Video::CHUNK_FOLDER.'/'.$this->folder);
 
         // Sort the chunk order
         natcasesort($files);
 
-        $fileName = uniqid() . '.' .$this->extension;
-        $path = Video::VIDEO_FOLDER . '/' . $fileName;
+        $fileName = uniqid().'.'.$this->extension;
+        $path = Video::VIDEO_FOLDER.'/'.$fileName;
 
         $fileMerger = new FileMerger(Storage::disk('local')->path($path));
 
@@ -79,7 +81,7 @@ class ProcessVideo implements ShouldQueue
         $path = VideoMetadata::convert($path);
 
         if (config('filesystems.default') === 's3') {
-            Storage::disk('local')->copyToDisk('s3', $path, $path,);
+            Storage::disk('local')->copyToDisk('s3', $path, $path);
         }
 
         $this->video->update(['uploaded_at' => now()]);
@@ -107,14 +109,14 @@ class ProcessVideo implements ShouldQueue
 
         Bus::batch([
             ...$thumbnailJobs,
-            [new GenerateSubtitle($this->video, $generatedSubtitle)]
+            [new GenerateSubtitle($this->video, $generatedSubtitle)],
         ])
-        ->name("ProcessVideo : {$this->video->id}")
-        ->allowFailures()
-        ->then(function (Batch $batch) use ($videoPath) {
-            Storage::disk('local')->delete($videoPath);
-        })
-        ->dispatch();
+            ->name("ProcessVideo : {$this->video->id}")
+            ->allowFailures()
+            ->then(function (Batch $batch) use ($videoPath) {
+                Storage::disk('local')->delete($videoPath);
+            })
+            ->dispatch();
 
         VideoUploaded::dispatch($this->video);
 
@@ -123,10 +125,10 @@ class ProcessVideo implements ShouldQueue
     /**
      * Update Video from uploaded file.
      *
-     * @param string $path
      * @return int $duration
      */
-    private function updateVideo (string $path): int {
+    private function updateVideo(string $path): int
+    {
 
         $filePath = Storage::disk('local')->path($path);
 
@@ -137,7 +139,7 @@ class ProcessVideo implements ShouldQueue
             'duration' => round($duration),
             'original_mimetype' => Storage::disk('local')->mimeType($path),
             'size' => Storage::disk('local')->size($path),
-            'is_short' => $this->isShort($duration, $filePath)
+            'is_short' => $this->isShort($duration, $filePath),
         ]);
 
         return $duration;
@@ -145,11 +147,8 @@ class ProcessVideo implements ShouldQueue
 
     /**
      * Handle a job failure.
-     *
-     * @param Throwable  $exception
-     * @return void
      */
-    public function failed(Throwable $exception) : void
+    public function failed(Throwable $exception): void
     {
         $this->video->update(['status' => VideoStatus::FAILED]);
         VideoError::dispatch($this->video);

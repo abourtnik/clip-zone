@@ -20,25 +20,18 @@ class NewVideo extends Notification
         $this->video = $video;
     }
 
-
     /**
      * Get the notification's delivery channels.
-     *
-     * @param User $notifiable
-     * @return array
      */
-    public function via(User $notifiable) : array
+    public function via(User $notifiable): array
     {
         return ['database', 'broadcast'];
     }
 
     /**
      * Get the array representation of the notification.
-     *
-     * @param  User $notifiable
-     * @return array
      */
-    public function toArray(User $notifiable) : array
+    public function toArray(User $notifiable): array
     {
         return [
             'message' => __(':name has published a new video!', [
@@ -46,7 +39,7 @@ class NewVideo extends Notification
             ]),
             'url' => $this->video->route,
             'created_at' => now(),
-            'is_read' => false
+            'is_read' => false,
         ];
     }
 }

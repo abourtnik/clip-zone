@@ -29,22 +29,20 @@ class Subtitle extends Model
 
     public const string FILE_FOLDER = 'subtitles';
 
-
     /**
      * -------------------- RELATIONS --------------------
      */
-
-    public function video () : BelongsTo {
+    public function video(): BelongsTo
+    {
         return $this->belongsTo(Video::class);
     }
 
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function fileUrl(): Attribute
     {
-        return Attribute::get(fn () => !is_null($this->file)
+        return Attribute::get(fn () => ! is_null($this->file)
             ? route('video.subtitles', ['video' => $this->video, 'subtitle' => $this])
             : null
         );
@@ -52,7 +50,7 @@ class Subtitle extends Model
 
     protected function downloadUrl(): Attribute
     {
-        return Attribute::get(fn () => !is_null($this->file)
+        return Attribute::get(fn () => ! is_null($this->file)
             ? route('video.subtitles', ['video' => $this->video, 'subtitle' => $this, 'download' => true])
             : null
         );
@@ -61,7 +59,7 @@ class Subtitle extends Model
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: function($value) {
+            get: function ($value) {
 
                 if ($this->is_uploaded) {
                     return $value;
@@ -81,7 +79,7 @@ class Subtitle extends Model
 
     protected function fileName(): Attribute
     {
-        return Attribute::get(fn () => !is_null($this->file)
+        return Attribute::get(fn () => ! is_null($this->file)
             ? $this->name.'.vtt'
             : null
         );
@@ -110,9 +108,6 @@ class Subtitle extends Model
 
     /**
      * Scope a query to only include valid videos.
-     *
-     * @param Builder $query
-     * @return Builder
      */
     public function scopePublic(Builder $query): Builder
     {

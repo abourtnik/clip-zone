@@ -1,5 +1,9 @@
 <?php
 
+use App\Models\Videos\PlaylistVideo;
+use App\Models\Videos\SuggestedVideo;
+use Spatie\Macroable\Macroable;
+
 return [
 
     /*
@@ -122,8 +126,8 @@ return [
     'include_helpers' => false,
 
     'helper_files' => [
-        base_path() . '/vendor/laravel/framework/src/Illuminate/Support/helpers.php',
-        base_path() . '/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php',
+        base_path().'/vendor/laravel/framework/src/Illuminate/Support/helpers.php',
+        base_path().'/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php',
     ],
 
     /*
@@ -153,8 +157,8 @@ return [
     */
 
     'ignored_models' => [
-        \App\Models\Videos\PlaylistVideo::class,
-        \App\Models\Videos\SuggestedVideo::class,
+        PlaylistVideo::class,
+        SuggestedVideo::class,
     ],
 
     /*
@@ -347,7 +351,7 @@ return [
     */
     'macroable_traits' => [
         Filament\Support\Concerns\Macroable::class,
-        Spatie\Macroable\Macroable::class,
+        Macroable::class,
     ],
 
 ];

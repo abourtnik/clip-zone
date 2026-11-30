@@ -13,12 +13,8 @@ class ViewPolicy
 
     /**
      * Determine whether the user can view any models.
-     *
-     * @param User $user
-     * @param View $view
-     * @return Response|bool
      */
-    public function clear(User $user, View $view) : Response|bool
+    public function clear(User $user, View $view): Response|bool
     {
         return $view->user()->is($user)
             ? Response::allow()

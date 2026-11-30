@@ -16,10 +16,10 @@ class PlaylistVideoFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition() : array
+    public function definition(): array
     {
         return [
-            //'video_id' => Video::inRandomOrder()->first()->id,
+            // 'video_id' => Video::inRandomOrder()->first()->id,
         ];
     }
 
@@ -33,7 +33,7 @@ class PlaylistVideoFactory extends Factory
         return $this->sequence(
             fn ($sequence) => [
                 'position' => $sequence->index,
-                'video_id' => fake()->unique($sequence->index === 0)->randomElement(Video::pluck('id'))
+                'video_id' => fake()->unique($sequence->index === 0)->randomElement(Video::pluck('id')),
             ]
         );
     }

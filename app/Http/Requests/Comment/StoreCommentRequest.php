@@ -9,10 +9,8 @@ class StoreCommentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize() : bool
+    public function authorize(): bool
     {
         return true;
     }
@@ -22,7 +20,7 @@ class StoreCommentRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             'parent_id' => [
@@ -34,8 +32,8 @@ class StoreCommentRequest extends FormRequest
             'content' => [
                 'required',
                 'string',
-                'max:'.config('validation.comment.content.max')
-            ]
+                'max:'.config('validation.comment.content.max'),
+            ],
         ];
     }
 }

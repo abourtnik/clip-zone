@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 class AdminController
 {
-    public function index(): View {
-
+    public function index(): View
+    {
         $reports = Report::select(
             'reportable_type',
             'reportable_id',
@@ -27,9 +27,9 @@ class AdminController
                     $morphTo->morphWith([
                         User::class,
                         Video::class => ['user'],
-                        Comment::class => ['user']
+                        Comment::class => ['user'],
                     ]);
-                }
+                },
             ])
             ->where('status', ReportStatus::PENDING)
             ->groupBy('reportable_type', 'reportable_id')
@@ -44,7 +44,7 @@ class AdminController
             'comments_count' => Comment::count(),
             'reports_count' => Report::count(),
             'reports' => $reports,
-            'chart' => (new PremiumEarningsChart())->build()
+            'chart' => (new PremiumEarningsChart)->build(),
         ]);
     }
 }
