@@ -26,18 +26,16 @@ class DeleteAccount extends Notification implements ShouldQueue
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
             ->subject(Lang::get('Your account was deleted'))
-            ->markdown('mails.account.delete', [
-                'notifiable' => $notifiable,
-            ]);
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('We are sorry to see you leave, but we want to confirm that your :app account has been successfully deleted.', [
+                    'app' => config('app.name'),
+                ]),
+                __('If you have any questions or need further assistance, please feel free to reach out.'),
+                __('Thank you for your time with us.'),
+            ])
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

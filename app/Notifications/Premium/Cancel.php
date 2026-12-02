@@ -21,20 +21,18 @@ class Cancel extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
             ->subject(__('Your :app Premium subscription has been canceled.', [
                 'app' => config('app.name'),
             ]))
-            ->markdown('mails.premium.cancel', [
-                'notifiable' => $notifiable,
-            ]);
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('Your **:app Premium** subscription has been canceled. We regret that you no longer wish to use this service. Please note that you will no longer benefit from the advantages of your :app Premium subscription.', [
+                    'app' => config('app.name'),
+                ]),
+                __('If you change your mind, you can easily renew your subscription.'),
+            ])
+            ->action(__('Renew my subscription'), route('user.edit'))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

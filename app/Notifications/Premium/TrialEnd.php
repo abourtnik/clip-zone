@@ -21,20 +21,24 @@ class TrialEnd extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
             ->subject(__('Your :app Premium free trial ends soon.', [
                 'app' => config('app.name'),
             ]))
-            ->markdown('mails.premium.trial_end', [
-                'notifiable' => $notifiable,
-            ]);
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('Your free trial with :app started on :date, ending in **:days days**.', [
+                    'app' => config('app.name'),
+                    'date' => $notifiable->premium_subscription->created_at->isoFormat('LL'),
+                    'days' => (int) ceil(now()->diffInDays($notifiable->premium_subscription->trial_ends_at)),
+                ]),
+                __('Your default payment method will be charged **:price every :period**, unless you cancel.', [
+                    'price' => $notifiable->premium_subscription->plan->price,
+                    'period' => $notifiable->premium_subscription->plan->period,
+                ]),
+                __('If you would like to cancel your subscription, please click on the followed link.'),
+            ])
+            ->action(__('Manage your subscription'), route('user.edit'))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

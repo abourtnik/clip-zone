@@ -662,5 +662,21 @@
     ":language (auto-generated)": ":language (généré automatiquement)",
     "Auto-generated": "Généré automatiquement",
     "Unknown": "Inconnu",
-    "This language is already used for another active subtitle": "Cette langue est déjà utilisée pour un autre sous-titre actif."
+    "This language is already used for another active subtitle": "Cette langue est déjà utilisée pour un autre sous-titre actif.",
+    "Your free trial with :app started on :date, ending in **:days days**.": "Votre essai gratuit avec :app a commencé le :date et se termine dans **:days jours**.",
+    "Your default payment method will be charged **:price every :period**, unless you cancel.": "Votre moyen de paiement par défaut sera débité de **:price tous les :period**, sauf si vous annulez.",
+    "We are sorry to see you leave, but we want to confirm that your :app account has been successfully deleted.": "Nous sommes désolés de vous voir partir, mais nous tenons à vous confirmer que votre compte :app a bien été supprimé.",
+    "Your **:app Premium** subscription has been canceled. We regret that you no longer wish to use this service. Please note that you will no longer benefit from the advantages of your :app Premium subscription.": "Votre abonnement **:app Premium** a été annulé. Nous regrettons que vous ne souhaitiez plus utiliser ce service. Veuillez noter que vous ne bénéficierez plus des avantages de votre abonnement :app Premium.",
+    "This is a friendly reminder that your card ending in :last4 expires in **:days days**.": "Nous vous rappelons que votre carte se terminant par :last4 expire dans **:days jours**.",
+    "Update my card": "Mettre à jour ma carte",
+    "To keep your Premium access and avoid any interruption of your services, please update your payment method.": "Pour conserver votre accès Premium et éviter toute interruption de vos services, veuillez mettre à jour votre moyen de paiement.",
+    "Your last payment of **:amount** for :app Premium was unsuccessful.": "Votre dernier paiement de **:amount** pour :app Premium a échoué.",
+    "Please update your payment method to continue enjoying Premium features.": "Veuillez mettre à jour votre moyen de paiement pour continuer à profiter des fonctionnalités Premium.",
+    "If you have any questions or need further assistance, please feel free to reach out.": "Si vous avez des questions ou besoin d'aide, n'hésitez pas à nous contacter.",
+    "Thank you for your time with us.": "Merci d'avoir passé du temps avec nous.",
+    "Best regards,": "Cordialement,",
+    "If you want to contest this decision, please contact our support.": "Si vous souhaitez contester cette décision, veuillez contacter notre support.",
+    "If you change your mind, you can easily renew your subscription.": "Si vous changez d'avis, vous pouvez facilement renouveler votre abonnement.",
+    "If you would like to cancel your subscription, please click on the followed link.": "Si vous souhaitez annuler votre abonnement, veuillez cliquer sur le lien ci-dessous.",
+    "Regards :app,": "Cordialement :app,"
 }
