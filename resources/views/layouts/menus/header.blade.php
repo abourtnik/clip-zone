@@ -2,7 +2,7 @@
     @class(['navbar bg-white border border-start-0 px-2 sticky-top tw:h-14', 'navbar-expand-md' => $show_sidebar])
     x-data="{ search: false }"
 >
-    <div class="container-fluid" x-show.important="! search" x-cloak>
+    <div class="d-flex align-items-center justify-content-between gap-3 w-100" x-show.important="! search" x-cloak>
         <div @class(['gap-3 d-flex align-items-center justify-content-start', 'gap-md-0 justify-content-md-center' => $show_sidebar])>
             <button
                 class="navbar-toggler"
@@ -22,7 +22,7 @@
                 @endif
             </a>
         </div>
-        <search-bar class="col-xl-5 col-xxl-4 d-none d-lg-block col-6" responsive></search-bar>
+        <search-bar class="col-6 col-lg-5 d-none d-lg-block" responsive></search-bar>
         <ul
             @class(['navbar-nav flex-row d-flex align-items-center', 'gap-1' => Auth::guest(), 'gap-4' => Auth::check()])
             href="{{ route('pages.home') }}"
@@ -33,14 +33,14 @@
                 </button>
             </li>
             @auth
-                <li class="nav-item align-items-center d-none d-lg-flex">
+                <li class="nav-item align-items-center d-flex">
                     <button
                         class="btn btn-success btn-sm d-flex align-items-center gap-2"
                         data-bs-toggle="modal"
                         data-bs-target="#video_create"
                     >
                         <i class="fa-solid fa-upload"></i>
-                        <span class="d-none d-xl-inline">{{ __('Upload') }}</span>
+                        <span class="d-inline">{{ __('Upload') }}</span>
                     </button>
                 </li>
                 <li class="nav-item align-items-center">

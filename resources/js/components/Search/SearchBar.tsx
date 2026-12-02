@@ -85,7 +85,7 @@ function Main ({responsive = true} : Props) {
         </form>
         {
             (showResults && results && results.total > 0) &&
-                <div className={clsx('position-absolute bg-white border border-1 pt-3', responsive && 'w-100 start-0', !responsive && 'shadow-lg rounded-top rounded-bottom col-6 col-xl-5 col-xxl-4 rounded-4')} style={{top:'53px'}}>
+                <div className={clsx('position-absolute bg-white border border-1 pt-3', responsive && 'w-100 start-0', !responsive && 'shadow-lg rounded-top rounded-bottom col-6 col-lg-5 rounded-4 tw:top-13.25')}>
                     <ul className={'list-unstyled mb-0'}>
                         {
                             results.items.map((result, key) => <ResultItem result={result} key={key} isSelected={index === key}/>)
