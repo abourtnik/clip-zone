@@ -171,7 +171,12 @@ class Video extends Model implements Likeable, Reportable
     protected function thumbnailUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->thumbnail ? route('video.thumbnail', $this) : null
+            get: fn () => $this->thumbnail
+                ? route('video.thumbnail', [
+                    'video' => $this,
+                    'v' => md5($this->thumbnail),
+                ])
+                : null
         );
     }
 
