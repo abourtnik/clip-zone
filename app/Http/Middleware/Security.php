@@ -8,8 +8,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class Security
 {
-    protected array $exceptIframe = [
-        'embed/*',
+    private const array EXCEPT_IFRAME_ROUTES = [
+        'video.embed',
     ];
 
     /**
@@ -19,16 +19,15 @@ class Security
     {
         $response = $next($request);
 
-        $response->headers->set('X-XSS-Protection', '1; mode=block');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'no-referrer-when-downgrade');
         $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
-        foreach ($this->exceptIframe as $except) {
-            if (!$request->is($except)) {
-                $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
-            }
+        if ($request->routeIs(self::EXCEPT_IFRAME_ROUTES)) {
+            return $response;
         }
+
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
 
         return $response;
     }
