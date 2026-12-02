@@ -232,7 +232,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         return Attribute::make(
             get: fn () => route('user.avatar', [
                 'user' => $this,
-                'v' => $this->avatar ? md5($this->avatar) : 'default'
+                'v' => $this->avatar ? md5($this->avatar) : 'default',
             ])
         );
     }
@@ -242,7 +242,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         return Attribute::make(
             get: fn () => route('user.banner', [
                 'user' => $this,
-                'v' => $this->banner ? md5($this->banner) : 'default'
+                'v' => $this->banner ? md5($this->banner) : 'default',
             ])
         );
     }
