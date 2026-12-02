@@ -117,8 +117,11 @@ export function VideoUpload ({endpoint, maxsize} : Props) {
                         onDrop={() => setDrag(false)}
 
                     />
-                    <div className={clsx('text-center align-items-center d-flex flex-column w-100 mx-auto py-3', isDrag && 'bg-light border border-2 tw:border-dashed!')}>
-                        <img src="/images/upload.png" className={'mb-4'} alt="Upload Video"/>
+                    <div
+                        className={clsx('text-center align-items-center d-flex flex-column w-100 mx-auto py-3', isDrag && 'bg-light border border-2 tw:border-dashed!')}>
+                        <div class="col-6 mx-auto">
+                            <img src="/images/upload.png" className={'mb-4 w-100 object-fit-cover'} alt="Upload Video"/>
+                        </div>
                         <strong className="mb-1">{t('Drag and drop video file to upload')}</strong>
                         <div className="text-muted">{t('Your video will be private until you publish them')}</div>
                         <button className="btn btn-primary mt-4 text-uppercase">
