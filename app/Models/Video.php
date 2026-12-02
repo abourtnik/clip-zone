@@ -185,7 +185,7 @@ class Video extends Model implements Likeable, Reportable
     protected function isActive(): Attribute
     {
         return Attribute::make(
-            get: fn () => !$this->is_uploading
+            get: fn () => $this->is_uploaded
                 && !$this->trashed()
                 && $this->status === VideoStatus::PUBLIC,
         );
@@ -194,7 +194,7 @@ class Video extends Model implements Likeable, Reportable
     protected function isPublic(): Attribute
     {
         return Attribute::make(
-            get: fn () => !$this->is_uploading
+            get: fn () => $this->is_uploaded
                 && !$this->trashed()
                 && in_array($this->status, [VideoStatus::PUBLIC, VideoStatus::UNLISTED], true),
         );

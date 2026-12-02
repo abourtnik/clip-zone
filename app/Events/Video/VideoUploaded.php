@@ -27,7 +27,7 @@ class VideoUploaded implements ShouldBroadcast
 
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.'.$this->video->user_id);
+        return new PrivateChannel('videos.'.$this->video->uuid);
     }
 
     public function broadcastAs(): string

@@ -156,28 +156,7 @@
                 </div>
                 <div class="col-xl-5 col-xxl-4 order-xl-last mb-xl-0 order-first mb-4">
                     <div class="card shadow-soft">
-                        <div class="ratio ratio-16x9 card-img-top border-bottom">
-                            @if ($video->is_uploading)
-                                <div class="bg-light-dark d-flex justify-content-center align-items-center px-1">
-                                    <div class="text-center">
-                                        <div class="mb-2">{{ __('Your video is processing ...') }}</div>
-                                        <div class="text-muted text-sm">
-                                            {{ __('You will receive a notification once the processing is complete') }}
-                                        </div>
-                                    </div>
-                                </div>
-                            @else
-                                <video
-                                    controls
-                                    class="tw:rounded-t-md w-100"
-                                    controlsList="nodownload"
-                                    poster="{{ $video->thumbnail_url }}"
-                                    onloadstart="this.volume = 0.5"
-                                >
-                                    <source src="{{ $video->file_url }}" type="{{ Video::MIMETYPE }}" />
-                                </video>
-                            @endif
-                        </div>
+                        <x-video-status-player :video="$video" />
                         <div class="card-body">
                             <div class="bg-light d-flex flex-column mt-2 gap-3 border px-3 py-2">
                                 <div>
@@ -271,7 +250,7 @@
                             <div class="text-muted mb-3 text-sm">
                                 {{ __('Select or upload a picture that shows what\'s in your video. A good thumbnail stands out and draws viewers attention') }}
                             </div>
-                            <thumbnails-select video="{{ $video->id }}"></thumbnails-select>
+                            <thumbnails-select video="{{ $video->uuid }}"></thumbnails-select>
                             <h6 class="text-primary mt-4">{{ __('Comments and ratings') }}</h6>
                             <hr class="mt-2" />
                             <div class="d-flex flex-column gap-1">

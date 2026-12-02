@@ -4,10 +4,12 @@ namespace App\Events\Video;
 
 use App\Models\Video;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class VideoError
+class VideoError implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -21,5 +23,20 @@ class VideoError
     public function __construct(Video $video)
     {
         $this->video = $video;
+    }
+
+    public function broadcastOn(): PrivateChannel
+    {
+        return new PrivateChannel('videos.'.$this->video->uuid);
+    }
+
+    public function broadcastAs(): string
+    {
+        return 'video.error';
+    }
+
+    public function broadcastWith(): array
+    {
+        return [];
     }
 }

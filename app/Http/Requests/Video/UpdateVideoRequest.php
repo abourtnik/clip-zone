@@ -49,7 +49,7 @@ class UpdateVideoRequest extends FormRequest
                 'max:2048', // 2mo
             ],
             'thumbnail' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
                 Rule::when($this->integer('thumbnail'), Rule::exists('thumbnails', 'id')->where(function (Builder $query) use ($video) {

@@ -35,7 +35,7 @@ readonly class StoreVideoAction
         $this->saveThumbnailAction->execute(
             $video,
             $request->file('thumbnail_file'),
-            $request->input('thumbnail')
+            $request->string('thumbnail')->value()
         );
     }
 

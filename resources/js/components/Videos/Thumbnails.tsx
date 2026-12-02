@@ -15,7 +15,7 @@ import {combine} from "zustand/middleware";
 import {useTranslation} from "react-i18next";
 
 type Props = {
-    video: number
+    video: string
 }
 
 const useSelectedStore = create(
@@ -42,7 +42,7 @@ function Main ({video} : Props) {
     const {selected, setSelected} = useSelectedStore();
 
     useEffect(() => {
-        window.PRIVATE_CHANNEL
+        window.Echo.private(`videos.${video}`)
             .listen('.thumbnail.generated', (data: ThumbnailType) => {
                 queryClient.setQueriesData({queryKey: ['videos', video, 'thumbnails']}, (oldData: {data: ThumbnailType[]} | undefined) => {
                     if (!oldData) return undefined;
@@ -67,7 +67,7 @@ function Main ({video} : Props) {
             })
 
         return () => {
-            window.PRIVATE_CHANNEL
+            window.Echo.private(`videos.${video}`)
                 .stopListening('.thumbnail.generated')
                 .stopListening('.thumbnail.error')
         }
@@ -220,14 +220,14 @@ function Upload ({thumbnail} : {thumbnail: ThumbnailType | undefined}) {
                                     </Popover>
                                 }
                             >
-                                <button className="position-absolute p-0 bg-transparent" type="button" style={{top: '10px', right: '10px'}}>
+                                <button className="position-absolute p-0 bg-transparent tw:top-1 tw:right-1.5" type="button">
                                     <i className="fa-solid fa-circle-info"></i>
                                 </button>
                             </OverlayTrigger>
                             <label htmlFor="thumbnail_file" className={'rounded h-100 p-0 w-100 d-flex align-items-center justify-content-center border border-1 border-secondary'}>
                                 <div className="text-body">
                                     <i className="fas fa-image"></i>
-                                    <div className="mt-2 fw-bold">{t('Upload Thumbnail')}</div>
+                                    <div className="mt-2 fw-bold tw:text-sm tw:sm:text-base">{t('Upload Thumbnail')}</div>
                                 </div>
                             </label>
                         </div>

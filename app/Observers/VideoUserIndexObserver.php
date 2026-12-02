@@ -7,11 +7,6 @@ use App\Models\Video;
 
 class VideoUserIndexObserver
 {
-    public function created(Video $video): void
-    {
-        $this->sync($video);
-    }
-
     public function updated(Video $video): void
     {
         if ($video->wasChanged('status')) {

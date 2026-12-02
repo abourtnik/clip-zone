@@ -45,7 +45,7 @@ class VideoController extends Controller
 
     public function create(Video $video): View|RedirectResponse
     {
-        // Refresh video data to get real uploaded_at
+        // Refresh video data to get real uploaded data
         $video->refresh();
 
         if (!$video->is_draft) {

@@ -40,6 +40,7 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            'remember' => 43200, // 30 days
         ],
         'api' => [
             'driver' => 'session',

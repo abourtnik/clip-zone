@@ -30,13 +30,14 @@
                 <button
                     type="submit"
                     class="btn btn-success"
-                    x-data="{disabled: @js(! $video->is_uploaded)}"
+                    x-data="{disabled: @js($video->is_failed)}"
                     :disabled="disabled"
-                    @terminate.window="disabled = false"
+                    @failed.window="disabled = true"
                 >
                     <span x-show="@js(VideoStatus::publishable()).includes(status)">{{ __('Publish Video') }}</span>
                     <span x-show="status === @js(VideoStatus::PRIVATE->value)">{{ __('Save Video') }}</span>
                     <span x-show="status === @js(VideoStatus::SCHEDULED->value)">{{ __('Schedule Video') }}</span>
+                    <span x-show="status === @js(VideoStatus::FAILED->value)">{{ __('Save Video') }}</span>
                 </button>
             </div>
             @csrf
@@ -166,48 +167,7 @@
                 </div>
                 <div class="col-xl-5 col-xxl-4 order-xl-last mb-xl-0 order-first mb-4">
                     <div class="card shadow-soft h-100">
-                        <div
-                            class="ratio ratio-16x9 card-img-top border-bottom"
-                            x-data="{loading: false, video: @js($video->is_uploading ? false : ['url' => $video->file_url])}"
-                            @uploaded.window="loading = true"
-                            @terminate.window="
-                                loading = false;
-                                video = $event.detail;
-                            "
-                        >
-                            <template x-if="! video">
-                                <div class="bg-light-dark d-flex justify-content-center align-items-center">
-                                    <div class="px-2 text-center">
-                                        <div class="mb-2">{{ __('Your video is processing ...') }}</div>
-                                        <div class="text-muted text-sm">
-                                            {{ __('You will receive a notification once the processing is complete') }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                            <template x-if="loading">
-                                <div class="bg-light-dark d-flex justify-content-center align-items-center">
-                                    <div class="text-center">
-                                        <div class="fw-bold text-danger mb-4">
-                                            {{ __('Your video is almost ready ...') }}
-                                        </div>
-                                        <div class="spinner-border text-danger" role="status">
-                                            <span class="visually-hidden">{{ __('Loading...') }}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                            <template x-if="video">
-                                <video
-                                    controls
-                                    class="tw:rounded-t-md w-100"
-                                    controlsList="nodownload"
-                                    onloadstart="this.volume = 0.5"
-                                >
-                                    <source x-bind:src="video.url" type="{{ Video::MIMETYPE }}" />
-                                </video>
-                            </template>
-                        </div>
+                        <x-video-status-player :video="$video" />
                         <div class="card-body">
                             <div class="bg-light d-flex flex-column mt-2 gap-3 border px-3 py-2">
                                 <div>
@@ -301,7 +261,7 @@
                             <div class="text-muted mb-3 text-sm">
                                 {{ __('Select or upload a picture that shows what\'s in your video. A good thumbnail stands out and draws viewers attention') }}
                             </div>
-                            <thumbnails-select video="{{ $video->id }}"></thumbnails-select>
+                            <thumbnails-select video="{{ $video->uuid }}"></thumbnails-select>
                             <h6 class="text-primary mt-4">{{ __('Comments and ratings') }}</h6>
                             <hr class="mt-2" />
                             <div class="d-flex flex-column gap-1">
@@ -375,29 +335,17 @@
                     type="submit"
                     class="btn btn-success"
                     form="form-video"
-                    x-data="{disabled: @js(! $video->is_uploaded)}"
+                    x-data="{disabled: @js($video->is_failed)}"
                     :disabled="disabled"
-                    @terminate.window="disabled = false"
+                    @failed.window="disabled = true"
                 >
                     <span x-show="@js(VideoStatus::publishable()).includes(status)">{{ __('Publish Video') }}</span>
                     <span x-show="status === @js(VideoStatus::PRIVATE->value)">{{ __('Save Video') }}</span>
                     <span x-show="status === @js(VideoStatus::SCHEDULED->value)">{{ __('Schedule Video') }}</span>
+                    <span x-show="status === @js(VideoStatus::FAILED->value)">{{ __('Save Video') }}</span>
                 </button>
             </div>
         </div>
     </div>
     @include('users.partials.crop')
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function (event) {
-            window.PRIVATE_CHANNEL.listen('.video.uploaded', (data) => {
-                window.dispatchEvent(new CustomEvent('uploaded'));
-                setTimeout(() => {
-                    window.dispatchEvent(new CustomEvent('terminate', { detail: data }));
-                }, 4000);
-            });
-        });
-    </script>
-@endpush

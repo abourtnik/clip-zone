@@ -11,7 +11,7 @@ class SaveThumbnailAction
 {
     public const string UPLOADED = '0';
 
-    public function execute(Video $video, ?UploadedFile $file, string $selected): void
+    public function execute(Video $video, ?UploadedFile $file, ?string $selected): void
     {
         if ($file) {
             $path = File::storeAndDelete($file, Video::THUMBNAIL_FOLDER, $video->uploadedThumbnail?->file);
@@ -20,6 +20,10 @@ class SaveThumbnailAction
                 ['status' => ThumbnailStatus::UPLOADED],
                 ['file' => $path]
             );
+        }
+
+        if ($selected === null || $selected === '') {
+            return;
         }
 
         $selectedThumbnail = $selected === self::UPLOADED

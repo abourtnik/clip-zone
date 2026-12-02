@@ -31,7 +31,7 @@ class SubtitleGenerated implements ShouldBroadcast
      */
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.'.$this->subtitle->video->user_id);
+        return new PrivateChannel('videos.'.$this->subtitle->video->uuid);
     }
 
     /**

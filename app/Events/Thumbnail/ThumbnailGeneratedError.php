@@ -30,7 +30,7 @@ class ThumbnailGeneratedError implements ShouldBroadcast
      */
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.'.$this->thumbnail->video->user_id);
+        return new PrivateChannel('videos.'.$this->thumbnail->video->uuid);
     }
 
     public function broadcastAs(): string

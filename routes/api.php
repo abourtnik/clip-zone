@@ -141,7 +141,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::name('thumbnails.')
             ->controller(ThumbnailController::class)
             ->group(function () {
-                Route::get('/videos/{video:id}/thumbnails', 'index')
+                Route::get('/videos/{video:uuid}/thumbnails', 'index')
                     ->name('list')
                     ->can('thumbnails', 'video');
             });

@@ -10,8 +10,8 @@ export async function viewVideo(video_uuid: string): Promise<void> {
     return jsonFetch(API_URL + `/videos/${video_uuid}/view`, 'POST');
 }
 
-export async function getThumbnails(video_id: number): Promise<{data: ThumbnailType[]}> {
-    return jsonFetch(API_URL + `/videos/${video_id}/thumbnails`);
+export async function getThumbnails(video_uuid: string): Promise<{data: ThumbnailType[]}> {
+    return jsonFetch(API_URL + `/videos/${video_uuid}/thumbnails`);
 }
 
 export async function searchVideos(query: string): Promise<{data: VideoType[]}> {

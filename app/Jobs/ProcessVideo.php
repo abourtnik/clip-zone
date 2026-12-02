@@ -84,8 +84,6 @@ class ProcessVideo implements ShouldQueue
             Storage::disk('local')->copyToDisk('s3', $path, $path);
         }
 
-        $this->video->update(['uploaded_at' => now()]);
-
         // Generate thumbnails
         $duration = $this->updateVideo($path);
         $timecodes = [1, intval(round($duration / 2)), intval($duration - 1)];
@@ -138,6 +136,7 @@ class ProcessVideo implements ShouldQueue
             'original_mimetype' => Storage::disk('local')->mimeType($path),
             'size' => Storage::disk('local')->size($path),
             'is_short' => $this->isShort($duration, $filePath),
+            'uploaded_at' => now(),
         ]);
 
         return $duration;

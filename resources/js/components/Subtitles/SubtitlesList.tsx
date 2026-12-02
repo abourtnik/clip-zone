@@ -29,6 +29,7 @@ function Main ({video} : Props) {
     const queryClient = useQueryClient();
 
     const [drafts, setDrafts] = useState<SubtitleDraft[]>([]);
+    const [disableAdd, setDisableAdd] = useState<boolean>(false);
 
     useEffect(() => {
 
@@ -44,14 +45,16 @@ function Main ({video} : Props) {
             );
         };
 
-        window.PRIVATE_CHANNEL
+        window.Echo.private(`videos.${video}`)
             .listen('.subtitle.generated', replaceSubtitle)
             .listen('.subtitle.error', replaceSubtitle)
+            .listen('.video.error', () => setDisableAdd(true))
 
         return () => {
-            window.PRIVATE_CHANNEL
+            window.Echo.private(`videos.${video}`)
                 .stopListening('.subtitle.generated')
                 .stopListening('.subtitle.error')
+                .stopListening('.video.error')
         }
     }, []);
 
@@ -67,7 +70,7 @@ function Main ({video} : Props) {
    return (
        <div className="w-100">
            <div className="d-flex justify-content-start align-items-center mb-3">
-               <button type={'button'} class={'btn btn-sm btn-success'} onClick={addDraft}>
+               <button type={'button'} class={'btn btn-sm btn-success'} onClick={addDraft} disabled={disableAdd}>
                    <i className="fa-solid fa-plus"></i>
                    <span className="ms-2">{t('Add subtitle')}</span>
                </button>
