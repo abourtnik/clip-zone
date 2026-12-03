@@ -3,6 +3,7 @@
 namespace App\Notifications\Account;
 
 use App\Models\User;
+use Carbon\CarbonInterval;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -30,23 +31,29 @@ class VerifyUpdatedEmail extends Notification implements ShouldQueue
     {
         $verificationUrl = $this->verificationUrl($notifiable);
 
-        return $this->buildMailMessage($verificationUrl, $notifiable);
-    }
-
-    /**
-     * Get the verify email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(string $url, User $notifiable): MailMessage
-    {
         return (new MailMessage)
             ->subject(__('Updating your email address'))
-            ->markdown('mails.account.email-update', compact('url', 'notifiable'));
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('An email update address has been requested for your :app account.', [
+                    'app' => config('app.name'),
+                ]),
+                __('Please confirm your change request by clicking the following link.'),
+            ])
+            ->action(__('Confirm this email address'), $verificationUrl)
+            ->lines([
+                __('This link is available for :count hours.', [
+                    'count' => CarbonInterval::minutes(config('auth.verification.expire'))->totalHours,
+                ]),
+                __('If you did not initiate this request, you can ignore this email.'),
+            ])
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 
     /**
      * Get the verification URL for the given notifiable.
      */
-    protected function verificationUrl(User $notifiable): string
+    private function verificationUrl(User $notifiable): string
     {
         return URL::temporarySignedRoute(
             'verification.verify.update',

@@ -5,7 +5,7 @@ namespace App\Notifications\Premium;
 use App\Models\User;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\HtmlString;
 
 class CardExpired extends Notification
 {
@@ -22,18 +22,24 @@ class CardExpired extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(Lang::get('Your credit card is about to expire'))
-            ->markdown('mails.premium.card_expire', [
-                'notifiable' => $notifiable,
-            ]);
+            ->subject(__('Your credit card is about to expire'))
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('This is a friendly reminder that your card ending in :last4 expires in **:days days**.', [
+                    'last4' => $notifiable->premium_subscription->card_last4,
+                    'days' => (int) ceil(now()->diffInDays($notifiable->premium_subscription->card_expired_at)),
+                ]),
+                __('To keep your Premium access and avoid any interruption of your services, please enter your new card details by clicking the button above.'),
+            ])
+            ->action(__('Update my card'), $notifiable->billingPortalUrl(route('user.edit')))
+            ->line(
+                new HtmlString(
+                    __('Need help ? Contact our <a href=":support_url" class="text-decoration-none">Support</a>.', [
+                        'support_url' => route('contact.show'),
+                    ])
+                ),
+            )
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

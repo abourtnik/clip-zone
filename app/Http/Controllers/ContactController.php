@@ -21,7 +21,7 @@ class ContactController extends Controller
 
         Notification::route('mail', [
             config('mail.support_mail') => 'Anton Bourtnik',
-        ])->notify(new Contact($name, $email, $message));
+        ])->notify((new Contact($name, $email, $message))->locale('fr'));
 
         return redirect()->route('contact.show')
             ->with('success', __("Thank you for contacting us! We've received your message and will get back to you shortly."));

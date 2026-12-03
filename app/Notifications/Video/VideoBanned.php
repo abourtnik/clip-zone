@@ -6,7 +6,7 @@ use App\Models\User;
 use App\Models\Video;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\HtmlString;
 
 class VideoBanned extends Notification
 {
@@ -30,20 +30,22 @@ class VideoBanned extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(Lang::get('Your video was suspended'))
-            ->markdown('mails.video.ban', [
-                'notifiable' => $notifiable,
-                'video' => $this->video,
-            ]);
+            ->subject(__('Your video was banned'))
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                new HtmlString(
+                    __('You are receiving this email because one of your videos was banned for violating our <a href=":terms_url" class="text-decoration-none">Terms of Service</a>.', [
+                        'terms_url' => route('pages.terms'),
+                    ])
+                ),
+            ])
+            ->lines([
+                __('Video : **:title**', ['title' => $this->video->title]),
+            ])
+            ->line(__('If you want contest this decision, please contact our support.'))
+            ->action(__('Contact Support'), route('contact.show'))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 
     /**

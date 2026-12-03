@@ -35,4 +35,11 @@ class Plan extends Model
             get: fn ($value) => __($value)
         );
     }
+
+    public function billingFrequency(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->duration === 1 ? __('monthly') : __('yearly')
+        );
+    }
 }

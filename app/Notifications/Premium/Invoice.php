@@ -38,22 +38,22 @@ class Invoice extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(__('Your :app invoice', [
+            ->subject(__('Your :app invoice is available', [
                 'app' => config('app.name'),
             ]))
-            ->markdown('mails.premium.invoice', [
-                'notifiable' => $notifiable,
-                'transaction' => $this->transaction,
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('Please see attached invoice for your Premium subscription on :app account for **:from to :to**.', [
+                    'app' => config('app.name'),
+                    'from' => $this->transaction->date->translatedFormat('d F Y'),
+                    'to' => $this->transaction->subscription->next_payment->translatedFormat('d F Y'),
+                ]),
+                __('Your next debit will be on :date', [
+                    'date' => $this->transaction->subscription->next_payment->translatedFormat('d F Y'),
+                ]),
             ])
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]))
             ->attach(Attachment::fromStorage($this->transaction->invoice_url), [
                 'as' => $this->transaction->invoice_name,
                 'mime' => 'application/pdf',
@@ -66,7 +66,7 @@ class Invoice extends Notification
     public function toArray(User $notifiable): array
     {
         return [
-            'message' => __('Your :app invoice is available.', [
+            'message' => __('Your :app invoice is available', [
                 'app' => config('app.name'),
             ]),
             'url' => route('user.invoices.show', $this->transaction),

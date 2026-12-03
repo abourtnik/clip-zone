@@ -7,7 +7,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\HtmlString;
 
 class BanAccount extends Notification implements ShouldQueue
 {
@@ -26,18 +26,18 @@ class BanAccount extends Notification implements ShouldQueue
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(Lang::get('Your account was suspended'))
-            ->markdown('mails.account.ban', [
-                'notifiable' => $notifiable,
-            ]);
+            ->subject(__('Your account was suspended'))
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                new HtmlString(
+                    __('You are receiving this email because your account has been suspended for violating our <a href=":terms_url" class="text-decoration-none">Terms of Service</a>.', [
+                        'terms_url' => route('pages.terms'),
+                    ])
+                ),
+                __('If you want contest this decision, please contact our support.'),
+            ])
+            ->action(__('Contact Support'), route('contact.show'))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

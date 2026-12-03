@@ -7,7 +7,6 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Lang;
 
 class PasswordUpdate extends Notification implements ShouldQueue
 {
@@ -26,16 +25,14 @@ class PasswordUpdate extends Notification implements ShouldQueue
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(Lang::get('Your password has been updated'))
-            ->markdown('mails.account.password', compact('notifiable'));
+            ->subject(__('Your password has been updated'))
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('You are receiving this email because your password has been updated.'),
+                __('If you did not request a password update, please **immediately** contact our support.'),
+            ])
+            ->action(__('Contact Support'), route('contact.show'))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

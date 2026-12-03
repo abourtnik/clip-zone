@@ -36,23 +36,19 @@ class Unpaid extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the reset email notification mail message for the given URL.
-     */
-    protected function buildMailMessage(User $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject(__('Your last payment of :amount to :app was unsuccessful.', [
-                'amount' => $this->amount,
+            ->subject(__('Your last payment to :app was unsuccessful.', [
                 'app' => config('app.name'),
             ]))
-            ->markdown('mails.premium.unpaid', [
-                'notifiable' => $notifiable,
-                'url' => $notifiable->billingPortalUrl(route('user.edit')),
-                'amount' => $this->amount,
-            ]);
+            ->greeting(__('Hello :name', ['name' => $notifiable->username]))
+            ->lines([
+                __('Your last payment of **:amount euros** for :app Premium was unsuccessful.', [
+                    'amount' => $this->amount,
+                    'app' => config('app.name'),
+                ]),
+                __('Please update your payment method to continue enjoying Premium features.'),
+            ])
+            ->action(__('Update payment information'), $notifiable->billingPortalUrl(route('user.edit')))
+            ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

@@ -7,7 +7,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Config;
 
 class Contact extends Notification implements ShouldQueue
 {
@@ -44,16 +43,8 @@ class Contact extends Notification implements ShouldQueue
      */
     public function toMail(AnonymousNotifiable $notifiable): MailMessage
     {
-        return $this->buildMailMessage($notifiable);
-    }
-
-    /**
-     * Get the contact email notification mail message.
-     */
-    protected function buildMailMessage(AnonymousNotifiable $notifiable): MailMessage
-    {
         return (new MailMessage)
-            ->subject('New message contact on '.Config::get('app.name').' !')
+            ->subject(__('New message contact on :app', ['app' => config('app.name')]))
             ->from($this->email, $this->name)
             ->replyTo($this->email, $this->name)
             ->markdown('mails.contact', [

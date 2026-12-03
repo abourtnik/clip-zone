@@ -234,5 +234,7 @@ return [
     'watch' => [
         'app/Jobs',
         'app/Exports',
+        'app/Notifications',
+        'lang/fr.json',
     ],
 ];
