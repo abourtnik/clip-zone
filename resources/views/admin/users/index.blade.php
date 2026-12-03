@@ -46,16 +46,19 @@
                                     </a>
                                     <div>
                                         <div class="d-flex flex-column gap-1">
-                                            <a
-                                                href="{{ $user->route }}"
-                                                class="text-decoration-none"
-                                            >{{ $user->username }}</a>
-                                            <span class="text-muted text-sm">{{ '@'.$user->slug }}</span>
-                                            @if ($user->is_premium)
-                                                <i class="fa-solid fa-star text-warning"></i>
-                                            @endif
+                                            <div class="d-flex gap-1 align-items-center">
+                                                <a href="{{ $user->route }}" class="text-decoration-none">{{ $user->username }}</a>
+                                                @if ($user->is_premium)
+                                                    <span class="text-muted text-sm">•</span>
+                                                    <span class="badge bg-warning"> {{__('Premium')}} </span>
+                                                @endif
+                                            </div>
+                                            <div class="d-flex gap-1 align-items-center">
+                                                <span class="text-muted text-sm">#{{ $user->id }}</span>
+                                                <span class="text-muted text-sm">•</span>
+                                                <span class="text-muted text-sm">{{ '@'.$user->slug }}</span>
+                                            </div>
                                         </div>
-                                        <x-expand-item max="100"> {{ $user->description }} </x-expand-item>
                                     </div>
                                 </div>
                             </td>

@@ -29,18 +29,24 @@
                     @forelse ($videos as $video)
                         <tr class="bg-light">
                             <td class="align-middle">
-                                <a
-                                    href="{{ $video->user->route }}"
-                                    class="d-flex align-items-start text-decoration-none gap-3"
+                                <div
+
+                                    class="d-flex align-items-start gap-3"
                                 >
-                                    <img
-                                        class="rounded"
-                                        src="{{ $video->user->avatar_url }}"
-                                        alt="{{ $video->user->username }} avatar"
-                                        style="width: 50px"
-                                    />
+                                    <a href="{{ $video->user->route }}" class="text-decoration-none">
+                                        <img
+                                            class="rounded"
+                                            src="{{ $video->user->avatar_url }}"
+                                            alt="{{ $video->user->username }} avatar"
+                                            style="width: 50px"
+                                        />
+                                    </a>
                                     <div class="d-flex flex-column">
-                                        <span>{{ $video->user->username }}</span>
+                                        <div class="d-flex align-items-center gap-1">
+                                            <a href="{{ $video->user->route }}" class="text-decoration-none" >{{ $video->user->username }}</a>
+                                            <span class="text-muted text-sm">•</span>
+                                            <span class="text-sm text-muted">#{{ $video->user->id }}</span>
+                                        </div>
                                         <div class="d-flex text-muted gap-1 text-sm">
                                             <span>{{ trans_choice('subscribers', $video->user->subscribers_count) }}</span>
                                             <span>•</span>
@@ -52,7 +58,7 @@
                                             </span>
                                         @endif
                                     </div>
-                                </a>
+                                </div>
                             </td>
                             <td class="align-middle">
                                 <div class="d-flex align-items-center my-3 gap-2">
@@ -64,8 +70,7 @@
                                         @endif
                                     @endif
                                     <div class="badge tw:bg-black">
-                                        {{ $video->duration }} -
-                                        @size($video->size)
+                                        {{ $video->duration }} - @size($video->size)
                                     </div>
                                 </div>
                                 <div class="d-flex gap-3">
@@ -85,7 +90,12 @@
                                             />
                                         @endif
                                     </a>
-                                    <div class="text-sm">{{ Str::limit($video->title, 100), '...' }}</div>
+                                    <div class="d-flex flex-column gap-2">
+                                        <div class="text-sm">{{ Str::limit($video->title, 100), '...' }}</div>
+                                        <span class="tw:text-xs text-muted">
+                                            #{{ $video->id }} • {{ $video->uuid }}
+                                        </span>
+                                    </div>
                                 </div>
                             </td>
                             <td class="align-middle">
