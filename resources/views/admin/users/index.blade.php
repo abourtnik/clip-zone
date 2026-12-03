@@ -46,7 +46,7 @@
                                     </a>
                                     <div>
                                         <div class="d-flex flex-column gap-1">
-                                            <div class="d-flex gap-1 align-items-center">
+                                            <div class="d-flex gap-1 align-items-center flex-wrap">
                                                 <a href="{{ $user->route }}" class="text-decoration-none">{{ $user->username }}</a>
                                                 @if ($user->is_premium)
                                                     <span class="text-muted text-sm">•</span>
