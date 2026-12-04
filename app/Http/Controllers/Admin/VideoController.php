@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\Video\DispatchVideoPublished;
 use App\Enums\VideoStatus;
 use App\Events\Video\VideoBanned;
 use App\Models\Video;
@@ -35,11 +36,18 @@ class VideoController
 
         VideoBanned::dispatch($video);
 
-        return redirect()->route('admin.videos.index');
+        return redirect()->back();
     }
 
-    public function export(): RedirectResponse
+    public function publish(Video $video, DispatchVideoPublished $dispatchVideoPublished): RedirectResponse
     {
-        return redirect()->route('admin.users.index')->withSuccess('Votre export a bien été pris en compte. Vous recevrez une <strong>notification</strong> quand celui-ci sera disponible.');
+        $video->update([
+            'status' => VideoStatus::PUBLIC,
+            'published_at' => $video->uploaded_at->addMinute(),
+        ]);
+
+        $dispatchVideoPublished->execute($video);
+
+        return redirect()->back();
     }
 }

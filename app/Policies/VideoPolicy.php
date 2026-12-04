@@ -235,4 +235,14 @@ class VideoPolicy
             ? Response::allow()
             : Response::denyWithStatus(403, 'You are not authorized to see his video interactions');
     }
+
+    /**
+     * Determine whether the admin can publish video manually.
+     */
+    public function publish(User $user, Video $video): Response|bool
+    {
+        return $video->is_draft && $video->is_uploaded && !$video->trashed() && !$video->is_banned
+            ? Response::allow()
+            : Response::denyWithStatus(403, 'You are not authorized to publish this video');
+    }
 }

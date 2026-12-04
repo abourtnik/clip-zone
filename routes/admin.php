@@ -37,6 +37,9 @@ Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function ()
         Route::post('/{video}/ban', 'ban')
             ->name('ban')
             ->can('ban', 'video');
+        Route::post('/{video}/publish', 'publish')
+            ->name('publish')
+            ->can('publish', 'video');
     });
 
     // Comments

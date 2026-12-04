@@ -11,6 +11,7 @@ use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\Timeout;
 use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -18,27 +19,16 @@ use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 #[Tries(1)]
+#[Timeout(300)] // 5 mn
 class GenerateSubtitle implements ShouldQueue
 {
     use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $timeout = 300; // 5 minutes
-
-    public Video $video;
-
-    public ?Subtitle $subtitle;
-
-    /**
-     * Create a new job instance.
-     *
-     * @return void
-     */
-    public function __construct(Video $video, ?Subtitle $subtitle)
-    {
+    public function __construct(
+        public Video $video,
+        public ?Subtitle $subtitle,
+    ) {
         $this->onQueue('heavy');
-
-        $this->video = $video;
-        $this->subtitle = $subtitle;
     }
 
     /*

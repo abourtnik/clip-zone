@@ -189,6 +189,14 @@
                                             <i class="fa-solid fa-download"></i>
                                         </a>
                                     @endcan
+                                    @can('publish', $video)
+                                        <form method="POST" action="{{ route('admin.videos.publish', $video) }}">
+                                            @csrf
+                                            <button type="submit" title="{{ __('Make public') }}" class="btn btn-primary btn-sm ajax-button">
+                                                <i class="fa-solid fa-earth-europe"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

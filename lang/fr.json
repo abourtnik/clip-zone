@@ -696,5 +696,6 @@
     "You can manage and cancel your subscription at any time by going to your <a href=\":account_url\" class=\"text-decoration-none\">:app Account</a>.": "Vous pouvez gérer et annuler votre abonnement à tout moment depuis votre <a href=\":account_url\" class=\"text-decoration-none\">Compte :app</a>.",
     "Access to :app Premium": "Accéder à :app Premium",
     "You have received a new message from **:name**": "Vous avez reçu un nouveau message de la part de **:name**",
-    "New message contact on :app": "Nouveau message de contact sur :app"
+    "New message contact on :app": "Nouveau message de contact sur :app",
+    "Make public": "Rendre public"
 }
