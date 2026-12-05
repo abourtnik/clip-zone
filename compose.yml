@@ -84,11 +84,11 @@ services:
     stripe:
         image: stripe/stripe-cli:latest
         container_name: stripe_container
-        command: "listen --api-key ${STRIPE_SECRET} --forward-to nginx/stripe-webhook"
+        command: "listen --api-key ${STRIPE_SECRET} --forward-to nginx/stripe-webhook --all-thin"
         networks:
             - application
     minio:
-        image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+        image: pgsty/silo:latest
         container_name: minio_container
         ports:
             - "9000:9000"
