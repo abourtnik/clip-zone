@@ -25,8 +25,7 @@
                             <button
                                 type="button"
                                 class="btn-link btn text-decoration-none fw-bold"
-                                data-bs-dismiss="modal"
-                                aria-label="Close"
+                                onclick="window.location.href = '{{ route('pages.home') }}'"
                             >
                                 {{ __('Done') }}
                             </button>

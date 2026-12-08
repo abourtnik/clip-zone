@@ -84,7 +84,10 @@ services:
     stripe:
         image: stripe/stripe-cli:latest
         container_name: stripe_container
-        command: "listen --api-key ${STRIPE_SECRET} --forward-to nginx/stripe-webhook --all-thin"
+        environment:
+            - STRIPE_API_KEY=${STRIPE_SECRET}
+            - STRIPE_DEVICE_NAME=${STRIPE_DEVICE_NAME}
+        command: "listen --forward-to nginx/webhook/stripe --all-snapshot"
         networks:
             - application
     minio:
