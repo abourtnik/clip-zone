@@ -16,8 +16,8 @@ export function VideoAutoplaySwitcher() {
         <div className="d-flex gap-2 align-items-center justify-content-evenly">
             <span className="text-sm text-black text-center w-60">{t('Videos auto-play')}</span>
             <div className="input-switch d-inline-block position-relative cursor-pointer">
-                <input checked={checked} type="checkbox" id="autoplay-video" aria-label="Activer la lecture automatique" class="autoplay-switcher" onChange={() => setChecked(v => !v)} />
-                <label for="autoplay-video">
+                <input checked={checked} type="checkbox" id="autoplayVideo" aria-label="Activer la lecture automatique" class="autoplay-switcher" onChange={() => setChecked(v => !v)} />
+                <label for="autoplayVideo">
                     <span className="switch"></span>
                     <svg
                         className="icon icon-on"

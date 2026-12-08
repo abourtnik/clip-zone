@@ -166,4 +166,5 @@ export default {
     "Detecting ...": 'Détection en cours...',
     "Unknown": "Inconnu",
     "Empty Subtitles": "Sous-titres vides",
+    "Update theme": "Changer de thème"
 }
