@@ -518,10 +518,10 @@ namespace App\Models{
  * @property bool $is_empty
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read mixed $can_be_enabled
  * @property-read mixed $download_url
  * @property-read mixed $file_name
  * @property-read mixed $file_url
- * @property-read mixed $is_available
  * @property-read mixed $is_public
  * @property-read mixed $is_uploaded
  * @property-read \App\Models\Video|null $video
@@ -801,6 +801,7 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property-read mixed $absolute_local_path
  * @property-read mixed $audio_path
  * @property-read \App\Models\Category|null $category
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Interaction> $comment_interactions
