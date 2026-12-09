@@ -10,11 +10,12 @@ export type SubtitleType = {
     language : string | null,
     file_url : string | null,
     file_name : string | null,
-    status : number,
+    status : typeof SubtitleStatus[keyof typeof SubtitleStatus],
     is_generated : boolean,
     is_uploaded : boolean,
     is_enabled : boolean,
     is_empty : boolean,
+    can_be_enabled : boolean,
     created_at : Date,
 }
 
@@ -34,6 +35,7 @@ export const SubtitleStatus = {
     GENERATED: 1,
     ERROR: 2,
     UPLOADED: 3,
+    NO_AUDIO: 4,
 } as const
 
 export const SubtitleLanguages = ['ar', 'en', 'fr', 'zh', 'nl', 'de', 'hi', 'it', 'ko', 'es', 'pt', 'ru'];

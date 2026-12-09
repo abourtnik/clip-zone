@@ -41,8 +41,8 @@
                                             style="width: 50px"
                                         />
                                     </a>
-                                    <div class="d-flex flex-column">
-                                        <div class="d-flex align-items-center gap-1">
+                                    <div class="d-flex flex-column gap-1">
+                                        <div class="d-flex align-items-center gap-1 flex-wrap">
                                             <a href="{{ $video->user->route }}" class="text-decoration-none" >{{ $video->user->username }}</a>
                                             <span class="text-muted text-sm">•</span>
                                             <span class="text-sm text-muted">#{{ $video->user->id }}</span>

@@ -19,7 +19,7 @@ start: ## Start dev server
 	@echo "\nDevelopment servers launched !\n"
 	@echo "🌏 Web: http://$(DOMAIN):8080"
 	@echo "✉️  Mails: http://$(DOMAIN):1080"
-	@echo "🗄️  Minio: http://$(DOMAIN):8900"
+	@echo "🗄️  S3: http://$(DOMAIN):8900"
 
 stop: ## Stop dev server
 	docker compose -p clipzone down

@@ -12,4 +12,5 @@ enum SubtitleStatus: int
     case GENERATED = 1;
     case ERROR = 2;
     case UPLOADED = 3;
+    case NO_AUDIO = 4;
 }

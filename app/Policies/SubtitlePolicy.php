@@ -65,7 +65,7 @@ class SubtitlePolicy
      */
     public function toggle(User $user, Subtitle $subtitle): Response|bool
     {
-        return $subtitle->video->user->is($user) && !$subtitle->video->is_banned && $subtitle->is_available
+        return $subtitle->video->user->is($user) && !$subtitle->video->is_banned && $subtitle->can_be_enabled
             ? Response::allow()
             : Response::denyWithStatus(403);
     }

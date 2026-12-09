@@ -32,6 +32,7 @@ class SubtitleListResource extends JsonResource
             'is_uploaded' => $this->is_uploaded,
             'is_enabled' => $this->is_enabled,
             'is_empty' => $this->is_empty,
+            'can_be_enabled' => $this->can_be_enabled,
             'created_at' => $this->created_at,
         ];
     }

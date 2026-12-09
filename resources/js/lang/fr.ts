@@ -166,5 +166,7 @@ export default {
     "Detecting ...": 'Détection en cours...',
     "Unknown": "Inconnu",
     "Empty Subtitles": "Sous-titres vides",
+    "No audio": "Aucun audio",
+    "No audio track was detected in this video, subtitles cannot be generated automatically.": "Aucune piste audio n'a été détectée dans cette vidéo, les sous-titres ne peuvent pas être générés automatiquement.",
     "Update theme": "Changer de thème"
 }

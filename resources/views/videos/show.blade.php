@@ -208,7 +208,7 @@
                     @endauth
                 </div>
                 <hr />
-                <div class="d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
                     <div class="d-flex gap-3">
                         <a href="{{ $video->user->route }}">
                             <img

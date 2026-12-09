@@ -47,8 +47,7 @@ class ToggleSubtitleRequest extends FormRequest
                         ->where('video_id', $video->id)
                         ->where('is_enabled', true)
                     )
-                    ->ignore($subtitle)
-                    ->withoutTrashed(),
+                    ->ignore($subtitle),
             ],
         ];
     }

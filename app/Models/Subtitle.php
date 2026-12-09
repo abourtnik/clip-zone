@@ -87,14 +87,17 @@ class Subtitle extends Model
     protected function isPublic(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->is_enabled && in_array($this->status, [SubtitleStatus::GENERATED, SubtitleStatus::UPLOADED])
+            get: fn () => $this->is_enabled
+                && in_array($this->status, [SubtitleStatus::GENERATED, SubtitleStatus::UPLOADED])
+                && !$this->is_empty
         );
     }
 
-    protected function isAvailable(): Attribute
+    protected function canBeEnabled(): Attribute
     {
         return Attribute::make(
             get: fn () => in_array($this->status, [SubtitleStatus::GENERATED, SubtitleStatus::UPLOADED])
+                && !$this->is_empty
         );
     }
 
@@ -112,6 +115,7 @@ class Subtitle extends Model
     {
         return $query
             ->where('is_enabled', true)
-            ->whereIn('status', [SubtitleStatus::GENERATED, SubtitleStatus::UPLOADED]);
+            ->whereIn('status', [SubtitleStatus::GENERATED, SubtitleStatus::UPLOADED])
+            ->where('is_empty', false);
     }
 }

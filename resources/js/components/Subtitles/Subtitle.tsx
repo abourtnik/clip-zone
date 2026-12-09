@@ -8,6 +8,7 @@ import {SubtitleFormRow} from "@/components/Subtitles/SubtitleFormRow";
 import {useErrorMutation} from "@/hooks";
 import {useQueryClient} from "@tanstack/react-query";
 import {toggleSubtitle} from "@/api/clipzone";
+import {OverlayTrigger, Tooltip} from "react-bootstrap";
 
 export const Subtitle = memo(({subtitle} : {subtitle: SubtitleType}) => {
 
@@ -39,7 +40,7 @@ export const Subtitle = memo(({subtitle} : {subtitle: SubtitleType}) => {
                         name="is_enabled"
                         checked={subtitle.is_enabled}
                         onChange={() => toggle(subtitle)}
-                        disabled={isPendingToggle || subtitle.status == SubtitleStatus.PENDING || subtitle.status == SubtitleStatus.ERROR}
+                        disabled={isPendingToggle || !subtitle.can_be_enabled}
                     />
                 </div>
             </td>
@@ -117,6 +118,14 @@ export const Subtitle = memo(({subtitle} : {subtitle: SubtitleType}) => {
                     <span class={'badge bg-danger text-white'}>
                          {t('Error')}
                     </span>
+                }
+                {
+                    subtitle.status == SubtitleStatus.NO_AUDIO &&
+                    <OverlayTrigger overlay={<Tooltip>{t('No audio track was detected in this video, subtitles cannot be generated automatically.')}</Tooltip>}>
+                        <span class="badge bg-secondary text-white">
+                            <i class="fa-solid fa-volume-xmark me-2"></i>{t('No audio')}
+                        </span>
+                    </OverlayTrigger>
                 }
             </td>
             <td>

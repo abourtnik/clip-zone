@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Scout\Searchable;
 use Symfony\Component\Intl\Languages;
@@ -165,6 +166,13 @@ class Video extends Model implements Likeable, Reportable
     {
         return Attribute::make(
             get: fn () => self::VIDEO_FOLDER.DIRECTORY_SEPARATOR.$this->file
+        );
+    }
+
+    protected function absoluteLocalPath(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Storage::disk('local')->path($this->path)
         );
     }
 
