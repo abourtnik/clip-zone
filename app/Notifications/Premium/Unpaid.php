@@ -5,6 +5,7 @@ namespace App\Notifications\Premium;
 use App\Models\User;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Number;
 
 class Unpaid extends Notification
 {
@@ -43,12 +44,18 @@ class Unpaid extends Notification
             ->greeting(__('Hello :name', ['name' => $notifiable->username]))
             ->lines([
                 __('Your last payment of **:amount euros** for :app Premium was unsuccessful.', [
-                    'amount' => $this->amount,
+                    'amount' => Number::currency($this->getAmount(), 'EUR', $notifiable->preferredLocale()),
                     'app' => config('app.name'),
                 ]),
+                __('Premium access is suspended until the invoice is paid.'),
                 __('Please update your payment method to continue enjoying Premium features.'),
             ])
             ->action(__('Update payment information'), $notifiable->billingPortalUrl(route('user.edit')))
             ->salutation(__('Regards :app,', ['app' => config('app.name')]));
+    }
+
+    private function getAmount(): int
+    {
+        return $this->amount / 100;
     }
 }

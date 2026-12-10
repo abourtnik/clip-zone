@@ -697,5 +697,6 @@
     "Access to :app Premium": "Accéder à :app Premium",
     "You have received a new message from **:name**": "Vous avez reçu un nouveau message de la part de **:name**",
     "New message contact on :app": "Nouveau message de contact sur :app",
-    "Make public": "Rendre public"
+    "Make public": "Rendre public",
+    "Premium access is suspended until the invoice is paid.": "L’accès Premium est suspendu jusqu’au règlement de la facture."
 }
