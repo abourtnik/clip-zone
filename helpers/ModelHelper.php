@@ -794,7 +794,7 @@ namespace App\Models{
  * @property string|null $youtube_id Youtube ID
  * @property bool $is_live
  * @property bool $is_short
- * @property bool $is_ia
+ * @property bool $is_ai
  * @property int $views
  * @property bool $show_ad
  * @property string|null $audio
@@ -875,7 +875,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereDuration($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereFile($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereIsIa($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereIsAi($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereIsLive($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereIsShort($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Video whereLanguage($value)

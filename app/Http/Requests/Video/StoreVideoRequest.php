@@ -76,6 +76,7 @@ class StoreVideoRequest extends FormRequest
                 'required',
                 Rule::in(['top', 'newest']),
             ],
+            'is_ai' => 'required|boolean',
             'show_likes' => 'required|boolean',
             'show_ad' => 'required|boolean',
             'playlists' => 'nullable|array',

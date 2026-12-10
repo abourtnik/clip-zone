@@ -282,9 +282,9 @@
                         </div>
                     </div>
                 @endif
-                @if ($video->is_ia || $video->category || $video->language)
+                @if ($video->is_ai || $video->category || $video->language)
                     <div class="d-flex align-items-center gap-2">
-                        @if ($video->is_ia)
+                        @if ($video->is_ai)
                             <div class="d-flex alert alert-warning align-items-center mb-0 gap-2 px-2 py-1">
                                 <strong>{{ __('AI-generated video') }}</strong>
                             </div>

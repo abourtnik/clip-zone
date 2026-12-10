@@ -137,6 +137,22 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-12 my-4 my-xxl-3">
+                                    <div class="form-check form-switch ">
+                                        <input type="hidden" value="0" name="is_ai" />
+                                        <input
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            id="is_ai"
+                                            value="1"
+                                            name="is_ai"
+                                            @checked(old('is_ai'))
+                                        />
+                                        <label class="form-check-label" for="is_ai">
+                                            {{ __('AI-generated video') }}
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                             <h5 class="text-primary mt-3">{{ __('Playlists') }}</h5>
                             <hr />

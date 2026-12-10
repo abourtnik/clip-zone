@@ -56,7 +56,7 @@ class Video extends Model implements Likeable, Reportable
         'show_likes' => 'boolean',
         'is_live' => 'boolean',
         'is_short' => 'boolean',
-        'is_ia' => 'boolean',
+        'is_ai' => 'boolean',
         'show_ad' => 'boolean',
         'status' => VideoStatus::class,
         'published_at' => 'datetime',
