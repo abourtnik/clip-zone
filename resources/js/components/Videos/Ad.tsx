@@ -29,17 +29,17 @@ export function Ad ({setAds} : Props) {
     return (
         <div className={'w-100 h-100 d-flex justify-content-center align-items-center position-relative bg-dark text-white'}>
             <div className={'text-white text-center'}>
-                <h3 className={'pb-2'}>{t('Your Ad Could Be Here')}</h3>
-                <p>{t('Do you want to display your ad before each video ?')}</p>
+                <h4 className={'pb-2'}>{t('Your Ad Could Be Here')}</h4>
+                <p class="d-none d-sm-block">{t('Do you want to display your ad before each video ?')}</p>
                 <a className={'btn btn-primary btn-sm'} href={'/contact'}>{t('Contact us today')}</a>
             </div>
-            <div className={'position-absolute bottom-5 right-5'}>
+            <div className={'position-absolute bottom-5 right-5 text-sm'}>
                 {
                     counter !== 0 &&
                     <span>{counter}</span>
                 }
             </div>
-            <div className={'position-absolute bottom-5 left-5'}>{t('Ad')}</div>
+            <div className={'position-absolute bottom-5 left-5 text-sm'}>{t('Ad')}</div>
         </div>
     )
 }
