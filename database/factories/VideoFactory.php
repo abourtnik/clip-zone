@@ -47,6 +47,7 @@ class VideoFactory extends Factory
             'default_comments_sort' => fake()->randomElement(['top', 'newest']),
             'show_likes' => fake()->boolean(90),
             'show_ad' => fake()->boolean(90),
+            'is_ai' => fake()->boolean(10),
             'created_at' => $date,
             'updated_at' => $date,
             'uploaded_at' => $date,
