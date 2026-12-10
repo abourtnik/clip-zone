@@ -2,11 +2,12 @@
 
 namespace App\Jobs;
 
+use App\Enums\SubtitleStatus;
 use App\Events\Subtitles\SubtitleError;
-use App\Helpers\VideoMetadata;
 use App\Integrations\Transcription\TranscriptionContract;
 use App\Models\Subtitle;
 use App\Models\Video;
+use App\Services\VideoProcessor;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -26,24 +27,19 @@ class GenerateSubtitle implements ShouldQueue
 
     public function __construct(
         public Video $video,
-        public ?Subtitle $subtitle,
+        public Subtitle $subtitle,
     ) {
         $this->onQueue('heavy');
     }
 
-    /*
-     * Execute the job.
-     *
-     * @return void
-     */
-    public function handle(TranscriptionContract $transcriptionService): void
-    {
-        $audioFilePath = $this->extractAudio();
+    public function handle(
+        TranscriptionContract $transcriptionService,
+        VideoProcessor $videoProcessor
+    ): void {
+        $audioFilePath = $this->extractAudio($videoProcessor);
 
-        if ($transcriptionService->shouldCreateDefaultSubtitle($this->video->user)) {
-            $fileUrl = $transcriptionService->uploadFile(Storage::disk('local')->path($audioFilePath));
-            $this->subtitle->update(['provider_id' => $transcriptionService->createTranscript($fileUrl)]);
-        }
+        $fileUrl = $transcriptionService->uploadFile(Storage::disk('local')->path($audioFilePath));
+        $this->subtitle->update(['provider_id' => $transcriptionService->createTranscript($fileUrl)]);
 
         if (config('filesystems.default') === 's3') {
             Storage::disk('local')->moveToDisk('s3', $audioFilePath, $audioFilePath);
@@ -55,14 +51,14 @@ class GenerateSubtitle implements ShouldQueue
      */
     public function failed(Throwable $exception): void
     {
+        $this->subtitle->update(['status' => SubtitleStatus::ERROR]);
+
         SubtitleError::dispatch($this->subtitle);
     }
 
-    private function extractAudio(): string
+    private function extractAudio(VideoProcessor $videoProcessor): string
     {
-        $videoPath = Storage::disk('local')->path($this->video->path);
-
-        $audioFile = VideoMetadata::extractAudio($videoPath);
+        $audioFile = $videoProcessor->extractAudio($this->video->absolute_local_path);
 
         $this->video->update(['audio' => $audioFile]);
 

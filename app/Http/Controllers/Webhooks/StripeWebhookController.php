@@ -81,9 +81,7 @@ class StripeWebhookController extends Controller
     {
         $user = $this->getUserFromStripeId($data['customer']);
 
-        if ($user->is_premium) {
-            $user->notify(new Unpaid($data['amount_due']));
-        }
+        $user->notify(new Unpaid($data['amount_due']));
 
         return response()->noContent();
     }

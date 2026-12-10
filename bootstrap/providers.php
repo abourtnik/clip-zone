@@ -6,6 +6,7 @@ use App\Providers\HorizonServiceProvider;
 use App\Providers\LogServiceProvider;
 use App\Providers\RouteServiceProvider;
 use App\Providers\TranscriptionServiceProvider;
+use App\Providers\VideoServiceProvider;
 use App\Providers\ViewServiceProvider;
 
 return [
@@ -16,4 +17,5 @@ return [
     LogServiceProvider::class,
     RouteServiceProvider::class,
     TranscriptionServiceProvider::class,
+    VideoServiceProvider::class,
 ];

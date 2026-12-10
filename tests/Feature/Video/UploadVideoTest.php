@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api;
+namespace Tests\Feature\Video;
 
 use App\Enums\ThumbnailStatus;
 use App\Enums\VideoStatus;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class VideoUploadTest extends TestCase
+class UploadVideoTest extends TestCase
 {
     use RefreshDatabase;
 

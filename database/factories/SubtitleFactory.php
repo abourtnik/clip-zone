@@ -27,11 +27,25 @@ class SubtitleFactory extends Factory
         ];
     }
 
+    public function pending(): Factory
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'name' => 'Auto-generated',
+                'language' => null,
+                'file' => null,
+                'status' => SubtitleStatus::PENDING,
+                'is_enabled' => false,
+            ];
+        });
+    }
+
     public function uploaded(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
                 'status' => SubtitleStatus::UPLOADED,
+                'is_enabled' => true,
             ];
         });
     }

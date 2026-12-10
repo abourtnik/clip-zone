@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Video;
 
 use App\Enums\VideoStatus;
 use App\Models\Subtitle;
@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class VideoTest extends TestCase
+class UpdateVideoTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -27,108 +27,6 @@ class VideoTest extends TestCase
         Storage::fake('thumbnails');
 
         $this->user = User::factory()->create();
-
-        $this->video = Video::factory()->create([
-            'status' => VideoStatus::DRAFT,
-            'category_id' => null,
-            'language' => null,
-            'user_id' => $this->user->id,
-            'allow_comments' => true,
-            'show_likes' => true,
-        ]);
-
-        $this->created_video = Video::factory()->public()->create([
-            'category_id' => null,
-            'language' => null,
-            'user_id' => $this->user->id,
-            'allow_comments' => true,
-            'show_likes' => true,
-        ]);
-
-        $this->thumbnail = Thumbnail::factory()->generated()->create([
-            'video_id' => $this->video->id,
-            'is_active' => true,
-        ]);
-    }
-
-    /**
-     * A basic feature test example.
-     */
-    public function test_created_public_video(): void
-    {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
-            ...$this->video->toArray(),
-            ...[
-                'status' => VideoStatus::PUBLIC->value,
-                'thumbnail' => $this->thumbnail->id,
-            ],
-        ]);
-
-        $response->assertRedirect(route('user.videos.index'));
-
-        $updated = Video::all()->first();
-
-        $this->assertEquals(VideoStatus::PUBLIC, $updated->status);
-        $this->assertNotNull($updated->published_at);
-        $this->assertNull($updated->scheduled_at);
-    }
-
-    public function test_created_private_video(): void
-    {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
-            ...$this->video->toArray(),
-            ...[
-                'status' => VideoStatus::PRIVATE->value,
-                'thumbnail' => $this->thumbnail->id,
-            ],
-        ]);
-
-        $response->assertRedirect(route('user.videos.index'));
-
-        $updated = Video::all()->first();
-
-        $this->assertEquals(VideoStatus::PRIVATE, $updated->status);
-        $this->assertNull($updated->published_at);
-        $this->assertNull($updated->scheduled_at);
-    }
-
-    public function test_created_protected_video(): void
-    {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
-            ...$this->video->toArray(),
-            ...[
-                'status' => VideoStatus::UNLISTED->value,
-                'thumbnail' => $this->thumbnail->id,
-            ],
-        ]);
-
-        $response->assertRedirect(route('user.videos.index'));
-
-        $updated = Video::all()->first();
-
-        $this->assertEquals(VideoStatus::UNLISTED, $updated->status);
-        $this->assertNotNull($updated->published_at);
-        $this->assertNull($updated->scheduled_at);
-    }
-
-    public function test_created_scheduled_video(): void
-    {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
-            ...$this->video->toArray(),
-            ...[
-                'status' => VideoStatus::SCHEDULED->value,
-                'scheduled_at' => Carbon::now()->addMinutes(30),
-                'thumbnail' => $this->thumbnail->id,
-            ],
-        ]);
-
-        $response->assertRedirect(route('user.videos.index'));
-
-        $updated = Video::all()->first();
-
-        $this->assertEquals(VideoStatus::SCHEDULED, $updated->status);
-        $this->assertNull($updated->published_at);
-        $this->assertNotNull($updated->scheduled_at);
     }
 
     public function test_updated_public_video_to_public_video(): void

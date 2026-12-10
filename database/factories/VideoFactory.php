@@ -5,6 +5,8 @@ namespace Database\Factories;
 use App\Enums\VideoStatus;
 use App\Helpers\Number;
 use App\Models\Category;
+use App\Models\Subtitle;
+use App\Models\Thumbnail;
 use App\Models\User;
 use App\Models\Video;
 use Carbon\CarbonInterface;
@@ -67,6 +69,14 @@ class VideoFactory extends Factory
         ]);
     }
 
+    public function draft(?CarbonInterface $at = null): Factory
+    {
+        return $this->state(fn () => [
+            'status' => VideoStatus::DRAFT,
+            'file' => null,
+        ]);
+    }
+
     public function private(): Factory
     {
         return $this->state(fn () => [
@@ -108,5 +118,21 @@ class VideoFactory extends Factory
     public function forUser(?User $user = null): static
     {
         return $this->for($user ?? User::factory(), 'user');
+    }
+
+    public function withDefaultThumbnails(int $count = Video::GENERATED_THUMBNAILS): static
+    {
+        return $this->has(
+            Thumbnail::factory()->generated()->count($count),
+            'thumbnails',
+        );
+    }
+
+    public function withDefaultSubtitle(): static
+    {
+        return $this->has(
+            Subtitle::factory()->pending(),
+            'subtitles',
+        );
     }
 }

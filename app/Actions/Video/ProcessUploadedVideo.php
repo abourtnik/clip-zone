@@ -134,8 +134,6 @@ readonly class ProcessUploadedVideo
         return $video->thumbnails()
             ->orderBy('id')
             ->get()
-            ->take(count($timecodes))
-            ->values()
             ->map(fn (Thumbnail $thumbnail, int $index) => new GenerateThumbnail(
                 thumbnail: $thumbnail,
                 milliseconds: $timecodes[$index],

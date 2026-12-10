@@ -21,6 +21,7 @@ class Thumbnail extends Model
 
     protected $casts = [
         'status' => ThumbnailStatus::class,
+        'is_active' => 'boolean',
     ];
 
     public function video(): BelongsTo

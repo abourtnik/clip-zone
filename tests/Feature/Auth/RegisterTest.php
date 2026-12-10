@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Auth;
 
 use App\Notifications\Account\VerifyEmailQueued;
 use Illuminate\Foundation\Testing\RefreshDatabase;
