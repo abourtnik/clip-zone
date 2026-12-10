@@ -9,6 +9,9 @@ export default defineConfig({
         hmr: {
             host: 'localhost',
         },
+        watch: {
+            ignored: ['**/.env', '**/.env.*', '**/vendor/**', '**/storage/**'],
+        },
     },
     build: {
         outDir: 'public/build',
