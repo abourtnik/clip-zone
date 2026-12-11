@@ -145,17 +145,6 @@ export function Main ({video_uuid, next_video} : Props) {
                                 muted={volume.muted}
                             >
                                 <source src={video.file} type="video/mp4"/>
-                                {
-                                    video.subtitles.map((subtitle: SubtitleShowType) => (
-                                        <track
-                                            key={subtitle.id}
-                                            label={subtitle.name}
-                                            kind="subtitles"
-                                            srcLang={subtitle.language}
-                                            src={subtitle.file_url}
-                                        />
-                                    ))
-                                }
                             </video>
                             {
                                 !isReady &&
