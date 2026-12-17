@@ -9,6 +9,7 @@
         "barryvdh/laravel-dompdf": "^3.0",
         "diglactic/laravel-breadcrumbs": "^10.1.0",
         "fakerphp/faker": "^1.9.1",
+        "getbrevo/brevo-php": "^6.0",
         "hosni/laravel-temporary-urls-minio": "^1.1",
         "icehouse-ventures/laravel-chartjs": "^5.0.0",
         "kris/laravel-form-builder": "^1.52",

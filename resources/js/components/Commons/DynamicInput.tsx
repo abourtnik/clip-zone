@@ -50,7 +50,7 @@ function Main ({value, name, url, ...props} : Props) {
             }
             {
                 edit &&
-                <div className="input-group has-validation" style="width: 250px">
+                <div className="input-group input-group-sm has-validation" style="width: 250px">
                     <input
                         name={name}
                         type="text"
@@ -59,7 +59,7 @@ function Main ({value, name, url, ...props} : Props) {
                         {...props}
                     />
                     <button
-                        className="btn btn-outline-success btn-sm"
+                        className="btn btn-outline-success tw:rounded-none!"
                         title="Save"
                         type="submit"
                         disabled={isPending}
@@ -67,7 +67,7 @@ function Main ({value, name, url, ...props} : Props) {
                         {isPending && <i className="fa-solid fa-spinner fa-spin"></i>}
                         {!isPending && <i className="fa-solid fa-check"></i>}
                     </button>
-                    <button className="btn btn-outline-secondary btn-sm" type="button" title="Cancel" onClick={() => setEdit(false)}>
+                    <button className="btn btn-outline-secondary" type="button" title="Cancel" onClick={() => setEdit(false)}>
                         <i className="fa-solid fa-xmark"></i>
                     </button>
                     {

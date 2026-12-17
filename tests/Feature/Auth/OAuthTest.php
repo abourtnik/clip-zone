@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Enums\ProfileSection;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -71,7 +72,7 @@ class OAuthTest extends TestCase
         $this
             ->actingAs($this->user)
             ->get(route('oauth.callback', ['service' => 'google']))
-            ->assertRedirectToRoute('user.edit');
+            ->assertRedirect(ProfileSection::SOCIALS->editUrl());
 
         $this->assertEquals('google-123', $this->user->google_id);
     }
@@ -86,7 +87,7 @@ class OAuthTest extends TestCase
         $this
             ->actingAs($user)
             ->delete(route('oauth.unlink', ['service' => 'google']))
-            ->assertRedirectToRoute('user.edit');
+            ->assertRedirect(ProfileSection::SOCIALS->editUrl());
 
         $this->assertEquals(null, $this->user->google_id);
     }

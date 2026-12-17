@@ -80,6 +80,8 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         'phone' => E164PhoneNumberCast::class,
         'phone_verified_at' => 'datetime',
         'videos_max_published_at' => 'datetime',
+        'marketing_consented_at' => 'datetime',
+        'is_imported' => 'boolean',
     ];
 
     public const string AVATAR_FOLDER = 'avatars';
@@ -371,6 +373,11 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
                 'is_premium' => $this->is_premium,
             ])->toJson()
         );
+    }
+
+    protected function acceptsMarketing(): Attribute
+    {
+        return Attribute::get(fn () => !is_null($this->marketing_consented_at));
     }
 
     /**

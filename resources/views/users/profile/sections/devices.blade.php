@@ -1,10 +1,10 @@
 <div x-data="{ device: {} }">
-    <div class="row align-items-start my-3">
-        <div class="col-xl-4 col-12">
+    <div class="">
+        <div class="col-12">
             <h2>{{ __('Connected Devices') }}</h2>
             <p class="text-muted">{{ __('See devices using your account') }}</p>
         </div>
-        <div class="col-xl-8 col-12">
+        <div class="col-12">
             <div class="card shadow-soft my-3">
                 <div class="card-body">
                     @if ($user->devices->isEmpty())
@@ -16,7 +16,7 @@
                                     <tr>
                                         <th scope="col" style="min-width: 230px">{{ __('Device') }}</th>
                                         <th scope="col" style="min-width: 150px">{{ __('Last activity') }}</th>
-                                        <th scope="col" style="min-width: 120px">{{ __('Created at') }}</th>
+                                        <th scope="col" style="min-width: 150px">{{ __('Created at') }}</th>
                                         <th scope="col" style="min-width: 200px">{{ __('Expires at') }}</th>
                                         <th scope="col" style="min-width: 6px">{{ __('Actions') }}</th>
                                     </tr>

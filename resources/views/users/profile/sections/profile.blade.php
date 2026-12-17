@@ -1,11 +1,11 @@
-<div class="row align-items-start my-3">
-    <div class="col-xl-4 col-12">
+<div>
+    <div class="col-12">
         <h2>{{ __('Profile Information') }}</h2>
         <p class="text-muted">{{ __('Update you account profile information\'s') }}</p>
     </div>
-    <div class="col-xl-8 col-12">
+    <div class="col-12">
         <div class="card shadow-soft my-3">
-            @if (! $user->hasVerifiedEmail())
+            @if (!$user->hasVerifiedEmail())
                 <div class="alert alert-primary fw-bold d-flex flex-column flex-lg-row align-items-center justify-content-between tw:rounded-b-none! gap-4">
                     <div class="d-flex flex-column tw:flex-1 gap-2 text-left">
                         <div>{{ __('Please verify your email address for access all features') }}</div>
@@ -29,12 +29,12 @@
                     </form>
                 </div>
             @endif
-            <form action="{{ route('user.update') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ $section->editUrl() }}" method="POST" enctype="multipart/form-data">
                 <div class="card-body">
                     @method('PUT')
                     @csrf
-                    <div @class(['d-flex justify-content-between align-items-center', 'flex-column' => $user->premium_subscription, 'flex-column flex-lg-row' => ! $user->premium_subscription])>
-                        <div class="d-flex align-items-center justify-content-start flex-column flex-sm-row gap-sm-5 gap-2">
+                    <div @class(['d-flex justify-content-between align-items-center align-items-sm-start', 'flex-column' => $user->premium_subscription, 'flex-column flex-lg-row' => ! $user->premium_subscription])>
+                        <div class="d-flex align-items-center justify-content-start flex-column flex-sm-row gap-sm-4 gap-2 my-2">
                             <div
                                 class="position-relative rounded-circle border-secondary overflow-hidden border"
                                 x-data="{ hover: false }"
@@ -59,9 +59,9 @@
                                     class="position-absolute top-0 right-0 bottom-0 left-0 z-3 w-100 cursor-pointer opacity-0"
                                 ></image-upload>
                                 <div
-                                    style="transition: all 0.4s ease-in-out 0s"
+                                    x-cloak
+                                    x-show="hover"
                                     class="position-absolute bg-dark bg-opacity-75 top-0 right-0 bottom-0 left-0 w-100"
-                                    :class="hover ? 'opacity-100' : 'opacity-0'"
                                 ></div>
                             </div>
                             <div class="d-flex flex-column gap-2">
@@ -85,70 +85,6 @@
                                 @endif
                             </div>
                         </div>
-                        @if ($user->premium_subscription)
-                            <hr class="w-100" />
-                            <div class="alert alert-info w-100">
-                                <div class="d-flex justify-content-between flex-column flex-sm-row gap-2">
-                                    <div class="fw-bold">
-                                        {{ __('My subscription') }} : {{ $user->premium_subscription->plan->price }} / {{ $user->premium_subscription->plan->period }}
-                                    </div>
-                                    <div>
-                                        <span>{{ __('Status') }} :</span>
-                                        <strong @class(['text-danger' => ! $user->premium_subscription->is_active, 'text-success' => $user->premium_subscription->is_active])>
-                                            {{ $user->premium_subscription->status }}
-                                        </strong>
-                                    </div>
-                                </div>
-                                <hr />
-                                @if ($user->premium_subscription->is_canceled)
-                                    <p>
-                                        {{ __('Your subscription was canceled the') }}
-                                        <strong>{{ $user->premium_subscription->ends_at->translatedFormat('d F Y') }}</strong>
-                                    </p>
-                                    <a class="btn btn-primary" href="{{ route('pages.premium') }}">
-                                        {{ __('Renew my subscription') }}
-                                    </a>
-                                @elseif ($user->premium_subscription->is_trial_canceled)
-                                    <p>{{ __('You have canceled your subscription') }}</p>
-                                    <p>
-                                        {{ __('It will be automatically suspended after the') }} :
-                                        <strong
-                                            >{{ $user->premium_subscription->ends_at->translatedFormat('d F Y') }}</strong
-                                        >.
-                                    </p>
-                                    <a class="btn btn-primary" href="{{ $billing_profile_url }}">
-                                        {{ __('Reactivate my subscription') }}
-                                    </a>
-                                @elseif ($user->premium_subscription->on_trial)
-                                    <p>
-                                        {{ __('You are currently on trial period until') }} {{ $user->premium_subscription->trial_ends_at->translatedFormat('d F Y') }}
-                                    </p>
-                                    <a class="btn btn-primary" href="{{ $billing_profile_url }}">
-                                        {{ __('Cancel my subscription') }}
-                                    </a>
-                                @elseif ($user->premium_subscription->is_unpaid)
-                                    <p class="text-danger fw-bold">
-                                        Your last payment the
-                                        <strong>{{ $user->premium_subscription->next_payment->subDay()->translatedFormat('d F Y') }}</strong>
-                                        was unsuccessful.
-                                    </p>
-                                    <p class="text-danger fw-bold">
-                                        {{ __('Please update your payment method to continue to profit premium features') }}
-                                    </p>
-                                    <a class="btn btn-primary" href="{{ $billing_profile_url }}">
-                                        {{ __('Update payment information') }}
-                                    </a>
-                                @else
-                                    <p>
-                                        {{ __('Your next bank debit will be on') }} :
-                                        <strong>{{ $user->premium_subscription->next_payment->translatedFormat('d F Y') }}</strong>
-                                    </p>
-                                    <a class="btn btn-primary" href="{{ $billing_profile_url }}">
-                                        {{ __('Manage my subscription') }}
-                                    </a>
-                                @endif
-                            </div>
-                        @endif
                     </div>
                     <hr />
                     <div class="row">
@@ -250,8 +186,7 @@
                             </select>
                         </div>
                     </div>
-                    <hr class="w-100" />
-                    <div class="row">
+                    <div class="row mt-3">
                         <div class="col-sm-6 col-12 mb-3" x-data="{selected: {{ $user->jsonPhone() }}}">
                             <label for="phone" class="form-label">{{ __('Phone') }}</label>
                             <div class="input-group mb-3">
@@ -375,4 +310,5 @@
             </form>
         </div>
     </div>
+    @include('users.partials.crop')
 </div>

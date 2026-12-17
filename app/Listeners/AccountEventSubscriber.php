@@ -5,13 +5,25 @@ namespace App\Listeners;
 use App\Events\Account\EmailUpdated;
 use App\Events\Account\PasswordUpdated;
 use App\Notifications\Account\PasswordUpdate;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Str;
 
 class AccountEventSubscriber
 {
-    /**
-     * Handle user password updated events.
-     */
+    public function handleLogin(Login $event): void
+    {
+        $event->user->update([
+            'last_login_at' => now(),
+            'last_login_ip' => request()->getClientIp(),
+        ]);
+    }
+
+    public function handleVerified(Verified $event): void
+    {
+        $event->user->update(['marketing_consented_at' => now()]);
+    }
+
     public function handleUserPasswordUpdated(PasswordUpdated $event): void
     {
         $user = auth()->user();
@@ -25,9 +37,6 @@ class AccountEventSubscriber
         $user->notify(new PasswordUpdate);
     }
 
-    /**
-     * Handle user email update events.
-     */
     public function handleUserEmailUpdated(EmailUpdated $event): void
     {
         $user = auth()->user();

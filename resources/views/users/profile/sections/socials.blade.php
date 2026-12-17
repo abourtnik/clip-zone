@@ -1,9 +1,9 @@
-<div class="row align-items-start my-3">
-    <div class="col-xl-4 col-12">
+<div class="">
+    <div class="col-12">
         <h2>{{ __('Social Connection') }}</h2>
         <p class="text-muted">{{ __('Link your account to a social network to use as a sign-in method') }}</p>
     </div>
-    <div class="col-xl-8 col-12">
+    <div class="col-12">
         <div class="card shadow-soft my-3">
             <div class="card-body d-flex flex-column flex-sm-row gap-2">
                 @if ($user->facebook_id)

@@ -27,7 +27,9 @@ return [
         'api_key' => env('YOUTUBE_API_KEY', ''),
     ],
     'brevo' => [
+        'sync_enabled' => env('BREVO_SYNC_ENABLED', false),
         'api_key' => env('BREVO_API_KEY', ''),
+        'list_id' => (int) env('BREVO_LIST_ID'),
     ],
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY'),

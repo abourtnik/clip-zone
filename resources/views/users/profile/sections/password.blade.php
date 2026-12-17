@@ -1,9 +1,9 @@
-<div class="row align-items-start my-3">
-    <div class="col-xl-4 col-12">
+<div>
+    <div class="col-12">
         <h2>{{ __('Update Password') }}</h2>
         <p class="text-muted">{{ __('Ensure your account using a long, random password to stay secure') }}</p>
     </div>
-    <div class="col-xl-8 col-12">
+    <div class="col-12">
         <div class="card shadow-soft my-3">
             <form action="{{ route('user.update.password') }}" method="POST" enctype="multipart/form-data">
                 <div class="card-body">

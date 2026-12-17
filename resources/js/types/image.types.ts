@@ -59,7 +59,7 @@ export const createImageSchema = (kind: ImageKind) => {
             }
         )
         .superRefine(async (file, ctx) => {
-            if (file.type === "image/svg+xml") return;
+            if (!Object.keys(acceptedFormats).includes(file.type)) return;
 
             const { width, height } = await getImageSize(file);
 

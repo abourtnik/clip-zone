@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Actions\User\StoreUserAction;
+use App\Enums\ProfileSection;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -53,7 +54,7 @@ class OAuthController
         ]);
 
         return redirect()
-            ->route('user.edit')
+            ->route('user.edit', ['section' => ProfileSection::SOCIALS])
             ->with(['status' => __('Your account has been successfully unlinked from :service', ['service' => Str::ucfirst($service)])]);
     }
 
@@ -67,7 +68,7 @@ class OAuthController
 
         if ($user) {
             return redirect()
-                ->route('user.edit')
+                ->route('user.edit', ['section' => ProfileSection::SOCIALS])
                 ->with(['error' => __('This :service account is already linked to another user', ['service' => Str::ucfirst($service)])]);
         }
 
@@ -76,7 +77,7 @@ class OAuthController
         ]);
 
         return redirect()
-            ->route('user.edit')
+            ->route('user.edit', ['section' => ProfileSection::SOCIALS])
             ->with(['status' => __('Your account has been successfully linked to :service', ['service' => Str::ucfirst($service)])]);
     }
 

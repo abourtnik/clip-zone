@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Events\Account\EmailUpdated;
+use App\Actions\User\UpdateProfileAction;
+use App\Enums\ProfileSection;
 use App\Events\Account\PasswordUpdated;
-use App\Helpers\File;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\Profile\SectionRequest;
 use App\Jobs\DeleteUser;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,38 +16,32 @@ use Symfony\Component\Intl\Countries;
 
 class ProfileController
 {
-    public function edit(): View
+    public function edit(ProfileSection $section = ProfileSection::PROFILE): View
     {
         return view('users.profile.edit', [
             'user' => Auth::user()->load('premium_subscription'),
-            'billing_profile_url' => Auth::user()->stripe_id ? Auth::user()->billingPortalUrl(route('user.edit')) : null,
+            'billing_profile_url' => Auth::user()->stripe_id ?
+                Auth::user()->billingPortalUrl(ProfileSection::SUBSCRIPTION->editUrl())
+                : null,
             'countries' => Countries::getNames(Auth::user()->preferredLocale()),
+            'section' => $section,
         ]);
     }
 
-    public function update(UpdateUserRequest $request): RedirectResponse
-    {
-        $user = auth()->user();
+    public function update(
+        UpdateProfileAction $updateProfileAction,
+        ProfileSection $section = ProfileSection::PROFILE,
+    ): RedirectResponse {
+        /** @var SectionRequest $request */
+        $request = app($section->requestClass());
 
-        $validated = collect($request->safe()->except(['email']))->merge([
-            'avatar' => File::storeAndDelete($request->file('avatar'), User::AVATAR_FOLDER, $user->avatar),
-            'banner' => File::storeAndDelete($request->file('banner'), User::BANNER_FOLDER, $user->banner),
-        ])->toArray();
+        $updateProfileAction->execute($request);
 
-        $user->update($validated);
-
-        if ($request->string('email')->isNotEmpty() && !$request->string('email')->is($user->email) && !$user->getTemporaryEmailForVerification()) {
-            EmailUpdated::dispatch($request->string('email'));
-        }
-
-        if ($user->wasChanged('phone')) {
-            $request->user()->sendPhoneVerificationNotification();
-        }
-
-        return redirect()
-            ->route('user.edit')
+        return redirect($section->editUrl())
             ->with([
-                'status' => __('Your profile information has been updated successfully !'),
+                'status' => __('Your :section information has been updated successfully', [
+                    'section' => $section->label(),
+                ]),
             ]);
     }
 
@@ -61,7 +54,7 @@ class ProfileController
         PasswordUpdated::dispatch($request->string('new_password'));
 
         return redirect()
-            ->route('user.edit')
+            ->back()
             ->with([
                 'status' => __('Your password has been updated successfully !'),
             ]);

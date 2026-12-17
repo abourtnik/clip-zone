@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ProfileSection;
 use App\Http\Controllers\User\ActivityController;
 use App\Http\Controllers\User\CommentController;
 use App\Http\Controllers\User\InvoiceController;
@@ -13,14 +14,18 @@ use App\Http\Controllers\User\VideoController;
 Route::prefix('profile')->name('user.')->middleware(['auth'])->group(function () {
     // Pages
     Route::controller(PageController::class)->group(function () {
-        Route::get('/', 'index')->name('index');
+        Route::get('/dashboard', 'index')->name('index');
         Route::get('/subscribers', 'subscribers')->name('subscribers');
     });
 
     // Profile
     Route::controller(ProfileController::class)->group(function () {
-        Route::get('/edit', 'edit')->name('edit');
-        Route::put('/update', 'update')->name('update');
+        Route::get('/{section?}', 'edit')
+            ->whereIn('section', ProfileSection::editValues())
+            ->name('edit');
+        Route::put('/{section?}', 'update')
+            ->whereIn('section', ProfileSection::updateValues())
+            ->name('update');
         Route::post('/update-password', 'updatePassword')->name('update.password')->middleware('password.confirm');
         Route::delete('/delete', 'delete')->name('delete')->middleware('password.confirm');
     });

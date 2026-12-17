@@ -649,9 +649,12 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $phone_verified_at
  * @property string|null $phone_confirmation_code
  * @property string $language
+ * @property \Illuminate\Support\Carbon|null $marketing_consented_at
+ * @property bool $is_imported
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property-read mixed $accepts_marketing
  * @property-read mixed $active_videos_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Activity> $activity
  * @property-read int|null $activity_count
@@ -743,9 +746,11 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereGoogleId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereIsAdmin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereIsImported($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLanguage($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLastLoginAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLastLoginIp($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereMarketingConsentedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePassword($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePhone($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePhoneConfirmationCode($value)

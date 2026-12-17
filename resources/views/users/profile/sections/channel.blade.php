@@ -1,14 +1,14 @@
-<div class="row align-items-start my-3">
-    <div class="col-xl-4 col-12">
+<div>
+    <div class="col-12">
         <h2>{{ __('Channel Informations') }}</h2>
         <p class="text-muted">{{ __('Update you channel informations') }}</p>
     </div>
-    <div class="col-xl-8 col-12">
-        <div class="card shadow-soft my-3">
-            <form action="{{ route('user.update') }}" method="POST" enctype="multipart/form-data">
-                <div class="card-body">
-                    @method('PUT')
-                    @csrf
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <form action="{{ $section->editUrl() }}" method="POST" enctype="multipart/form-data">
+                @method('PUT')
+                @csrf
+                <div class="card-img-top">
                     <div
                         class="position-relative overflow-hidden"
                         x-data="{ hover: false }"
@@ -18,9 +18,9 @@
                     >
                         <img x-ref="image" class="img-fluid w-100" src="{{ $user->banner_url }}" alt="Banner" />
                         <div
-                            class="position-absolute start-50 z-2 w-100 text-center text-white"
-                            :class="hover ? 'opacity-100 top-50' : 'opacity-0 top-75'"
-                            style="transition: all 0.3s ease-in-out 0s; transform: translate(-50%, -50%)"
+                            x-cloak
+                            x-show="hover"
+                            class="position-absolute start-50 top-50 z-2 w-100 text-center text-white tw:-translate-x-1/2 tw:-translate-y-1/2"
                         >
                             <div class="fw-bold">{{ __('Click to update Banner') }}</div>
                         </div>
@@ -31,11 +31,13 @@
                         >
                         </image-upload>
                         <div
-                            style="transition: all 0.4s ease-in-out 0s"
+                            x-cloak
+                            x-show="hover"
                             class="position-absolute bg-dark bg-opacity-75 top-0 right-0 bottom-0 left-0 w-100"
-                            :class="hover ? 'opacity-100' : 'opacity-0'"
                         ></div>
                     </div>
+                </div>
+                <div class="card-body">
                     <div class="row mt-3">
                         <div class="col-sm-6 col-12 mb-3">
                             <label for="website" class="form-label">{{ __('Website') }}</label>
@@ -55,7 +57,7 @@
                             <textarea
                                 class="form-control"
                                 id="description"
-                                rows="6"
+                                rows="8"
                                 name="description"
                                 maxlength="{{ config('validation.user.description.max') }}"
                                 x-ref="message"
@@ -101,4 +103,5 @@
             </form>
         </div>
     </div>
+    @include('users.partials.crop')
 </div>
