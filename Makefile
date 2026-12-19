@@ -1,4 +1,4 @@
-.PHONY: help connect bun reset start stop optimize update install install-production deploy test logs stripe restart-horizon lint, format, helpers update-bucket-policy
+.PHONY: help connect bun reset start stop optimize update install install-production deploy test logs stripe restart-horizon lint, format, helpers update-bucket-policy, build
 
 DOMAIN ?= localhost
 
@@ -115,3 +115,6 @@ helpers: ## Generate Laravel Helpers
 
 update-bucket-policy: ## Update bucket policy (PRODUCTION)
 	/usr/local/bin/s3cmd setpolicy docker/policy.json s3://clipzone
+
+build: ## Build docker image
+	cd docker/php && docker buildx build --platform linux/amd64,linux/arm64 -t abourtnik/laravel:latest --push .
