@@ -37,9 +37,9 @@ class AssemblyAIProvider implements TranscriptionContract
             ->post('v2/transcript', array_merge($options, [
                 'audio_url' => $audioUrl,
                 'language_detection' => true,
-                'webhook_url' => WebhookUrl::for('webhook.transcript'),
-                'webhook_auth_header_name' => config('transcription.webhook_auth_header_name'),
-                'webhook_auth_header_value' => config('transcription.providers.assemblyai.webhook_secret'),
+                'webhook_url' => WebhookUrl::for('webhook.transcription'),
+                'webhook_auth_header_name' => config('webhooks.providers.transcription.header'),
+                'webhook_auth_header_value' => config('webhooks.providers.transcription.secret'),
             ]))
             ->throw();
 

@@ -20,9 +20,9 @@ class SimulateTranscriptionWebhookJob implements ShouldQueue
         Http::acceptJson()
             ->timeout(10)
             ->withHeaders([
-                config('transcription.webhook_auth_header_name') => config('transcription.providers.fake.webhook_secret'),
+                config('webhooks.providers.transcription.header') => config('webhooks.providers.transcription.secret'),
             ])
-            ->post(WebhookUrl::for('webhook.transcript'), [
+            ->post(WebhookUrl::for('webhook.transcription'), [
                 'transcript_id' => $this->transcriptId,
                 'status' => 'completed',
             ])

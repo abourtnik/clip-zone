@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Symfony\Component\Intl\Countries;
 
@@ -40,7 +41,7 @@ class ProfileController
         return redirect($section->editUrl())
             ->with([
                 'status' => __('Your :section information has been updated successfully', [
-                    'section' => $section->label(),
+                    'section' => Str::lower($section->label()),
                 ]),
             ]);
     }

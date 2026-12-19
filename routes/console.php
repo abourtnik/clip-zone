@@ -1,10 +1,12 @@
 <?php
 
+use App\Console\Commands\Brevo\BrevoSync;
 use App\Console\Commands\DeleteExpiredChunks;
 use App\Console\Commands\DeleteUnconfirmedUsers;
 use App\Console\Commands\Premium\SendCardExpiration;
 use App\Console\Commands\Premium\SendTrialsEnd;
 use App\Console\Commands\PublishScheduledVideos;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schedule;
 use Laravel\Nightwatch\Console\Sample;
 use Laravel\Scout\Console\ImportCommand;
@@ -50,4 +52,10 @@ Schedule::command(PublishScheduledVideos::class)
 // Sync views_count for videos index Meilisearch
 Schedule::command(ImportCommand::class, ['App\Models\Video'])
     ->dailyAt('3:00')
+    ->appendOutputTo($LOG_PATH);
+
+// Brevo Sync
+Schedule::command(BrevoSync::class)
+    ->when(Config::boolean('services.brevo.sync_enabled'))
+    ->dailyAt('4:30')
     ->appendOutputTo($LOG_PATH);

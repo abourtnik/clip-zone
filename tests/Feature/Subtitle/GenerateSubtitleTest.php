@@ -6,7 +6,6 @@ namespace Tests\Feature\Subtitle;
 
 use App\Enums\SubtitleStatus;
 use App\Events\Subtitles\SubtitleGenerated;
-use App\Http\Middleware\VerifyTranscriptWebhook;
 use App\Integrations\Transcription\TranscriptionContract;
 use App\Jobs\GenerateSubtitle;
 use App\Jobs\ProcessTranscript;
@@ -79,8 +78,11 @@ class GenerateSubtitleTest extends TestCase
             'provider_id' => 'fake_123',
         ]);
 
-        $this->withoutMiddleware(VerifyTranscriptWebhook::class)
-            ->postJson(route('webhook.transcript'), [
+        $this
+            ->withHeaders([
+                config('webhooks.providers.transcription.header') => config('webhooks.providers.transcription.secret'),
+            ])
+            ->postJson(route('webhook.transcription'), [
                 'transcript_id' => 'fake_123',
                 'status' => 'completed',
             ])
