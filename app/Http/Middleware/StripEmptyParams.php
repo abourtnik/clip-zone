@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Symfony\Component\HttpFoundation\Response;
 
 class StripEmptyParams
@@ -17,22 +18,29 @@ class StripEmptyParams
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $query = $request->query();
-
-        if (!$query || $this->inExceptArray($request)) {
+        if ($this->shouldSkip($request)) {
             return $next($request);
         }
 
+        $query = $request->query();
         $cleanQuery = array_filter($query, fn ($value) => !is_null($value));
 
         if (count($query) === count($cleanQuery)) {
             return $next($request);
         }
 
-        return redirect()->route(
-            $request->route()->getName(),
-            array_merge($request->route()->parameters(), $cleanQuery)
+        $queryString = Arr::query($cleanQuery);
+
+        return redirect()->away(
+            $request->url().($queryString === '' ? '' : '?'.$queryString)
         );
+    }
+
+    private function shouldSkip(Request $request): bool
+    {
+        return ! $request->isMethodSafe()
+            || $request->route()?->isFallback
+            || $this->inExceptArray($request);
     }
 
     /**
