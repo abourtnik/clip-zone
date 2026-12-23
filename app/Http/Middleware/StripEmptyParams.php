@@ -38,7 +38,7 @@ class StripEmptyParams
 
     private function shouldSkip(Request $request): bool
     {
-        return ! $request->isMethodSafe()
+        return !$request->isMethodSafe()
             || $request->route()?->isFallback
             || $this->inExceptArray($request);
     }
