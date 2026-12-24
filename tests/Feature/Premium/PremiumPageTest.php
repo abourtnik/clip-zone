@@ -46,6 +46,11 @@ class PremiumPageTest extends TestCase
             ->andReturn(
                 Mockery::mock(SubscriptionBuilder::class, function (MockInterface $mock) {
                     $mock
+                        ->shouldReceive('allowPromotionCodes')
+                        ->once()
+                        ->andReturnSelf();
+
+                    $mock
                         ->shouldReceive('checkout')
                         ->once()
                         ->andReturn(redirect('https://checkout.stripe.com'));
