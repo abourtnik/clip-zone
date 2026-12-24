@@ -38,6 +38,7 @@ class PremiumController extends Controller
         }
 
         return Auth::user()->newSubscription($plan->id, $plan->stripe_id)
+            ->allowPromotionCodes()
             ->checkout($checkoutOptions);
     }
 }
