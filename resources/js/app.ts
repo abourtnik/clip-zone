@@ -88,9 +88,10 @@ document
                     data: TomOption,
                     escape: (value: string) => string,
                 ) {
+                    const input = data.input;
                     return (
                         '<div class="no-results">No results found for "' +
-                        escape(data.text) +
+                        escape(typeof input === "string" ? input : "") +
                         '"</div>'
                     );
                 },
