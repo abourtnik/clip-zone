@@ -6,6 +6,7 @@ import {addComment} from "@/api/clipzone";
 import {InfiniteData, useQueryClient} from "@tanstack/react-query";
 import {useRef} from "preact/hooks";
 import {produce} from "immer";
+import type { TargetedEvent } from "preact"
 
 type Props = {
     comment: CommentType,
@@ -64,11 +65,11 @@ export function ReplyForm ({comment, reply, setShowReplyForm} : Props) {
         }
     })
 
-    const handleSubmit = async (event: any) => {
+    const handleSubmit = async (event: TargetedEvent<HTMLFormElement>) => {
 
         event.preventDefault();
 
-        const formData = new FormData(event.target);
+        const formData = new FormData(event.target as HTMLFormElement);
         const data = Object.fromEntries(formData.entries());
 
         await mutateAsync(CommentDataSchema.parse(data))

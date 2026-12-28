@@ -47,7 +47,7 @@ export const SubtitleFormRow = ({draft, onCancel} : Props) => {
 
             return addSubtitle(draft.video_id, data);
         },
-        onSuccess: async (subtitle: SubtitleType) => {
+        onSuccess: async (_subtitle: SubtitleType) => {
             await queryClient.invalidateQueries({ queryKey: ['videos', draft.video_id, 'subtitles'] });
             onCancel();
         }

@@ -7,6 +7,7 @@ import {Button} from "@/components/Commons";
 import {Fragment} from "preact";
 import {useTranslation} from "react-i18next";
 import {enumToArray} from "@/functions/string";
+import type { TargetedEvent } from "preact"
 
 type Props = {
     buttonClass: string,
@@ -31,10 +32,10 @@ export function Report ({buttonClass, reportedClass, type, id} : Props)  {
 
     const { t } = useTranslation();
 
-    const handleSubmit = (event: any) => {
+    const handleSubmit = (event: TargetedEvent<HTMLFormElement>) => {
 
         event.preventDefault();
-        const formData = new FormData(event.target);
+        const formData = new FormData(event.target as HTMLFormElement);
         const data = Object.fromEntries(formData.entries());
 
         mutate(ReportDataSchema.parse(data))
@@ -94,7 +95,7 @@ export function Report ({buttonClass, reportedClass, type, id} : Props)  {
                                     id="comment"
                                     rows={3}
                                     name="comment"
-                                    onChange={(e: any) => setCount(e.currentTarget.value.length)}
+                                    onChange={(e: TargetedEvent<HTMLTextAreaElement>) => setCount(e.currentTarget.value.length)}
                                     maxLength={5000}
                                 ></textarea>
                                 <div class="form-text">

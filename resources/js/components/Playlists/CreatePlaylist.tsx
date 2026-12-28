@@ -7,6 +7,7 @@ import {createPlaylist} from "@/api/clipzone";
 import {produce} from "immer";
 import {useTranslation} from "react-i18next";
 import {enumToArray} from "@/functions/string";
+import type { TargetedEvent } from "preact"
 
 type Props = {
     open: boolean
@@ -40,11 +41,11 @@ export function CreatePlaylist ({open, setOpen} : Props) {
         }
     })
 
-    const handleSubmit = async (event: any) => {
+    const handleSubmit = async (event: TargetedEvent<HTMLFormElement>) => {
 
         event.preventDefault();
 
-        const formData = new FormData(event.target);
+        const formData = new FormData(event.target as HTMLFormElement);
 
         const data = Object.fromEntries(formData.entries());
 
@@ -66,7 +67,7 @@ export function CreatePlaylist ({open, setOpen} : Props) {
                             required
                             minLength={1}
                             maxLength={150}
-                            onChange={(e: any) => setCount(e.currentTarget.value.length)}
+                            onChange={(e: TargetedEvent<HTMLInputElement>) => setCount(e.currentTarget.value.length)}
                         />
                         <div className="form-text">
                             {count} / 150

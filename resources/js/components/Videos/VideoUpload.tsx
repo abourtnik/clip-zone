@@ -73,7 +73,7 @@ export function VideoUpload ({endpoint, maxsize} : Props) {
 
         resumable.addFile(file)
 
-        resumable.on('fileAdded', function (file) {
+        resumable.on('fileAdded', function (_file) {
             resumable.upload()
         });
 
@@ -81,7 +81,7 @@ export function VideoUpload ({endpoint, maxsize} : Props) {
             setProgress(Math.round(file.progress(false) * 100));
         });
 
-        resumable.on('fileSuccess', function (file: Resumable.ResumableFile, response :string) {
+        resumable.on('fileSuccess', function (_file: Resumable.ResumableFile, response :string) {
             setLoading(false)
             const data = JSON.parse(response);
             window.location.replace(data.route);

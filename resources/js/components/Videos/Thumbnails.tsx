@@ -98,7 +98,7 @@ export function Thumbnails ({video} : Props) {
                isLoading &&
                <div className="row gx-2 gy-2">
                    {
-                       [...Array(4).keys()].map(i => (
+                       [...Array(4).keys()].map(_ => (
                            <div className={'col-6'}>
                                <div className={'placeholder-wave h-100 w-100 position-relative video-thumbnail'}>
                                    <span className="placeholder h-100 w-100"></span>

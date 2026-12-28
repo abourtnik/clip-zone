@@ -1,9 +1,9 @@
-export async function jsonFetch(url: string, method: string = 'GET', payload?: Object | FormData)
+export async function jsonFetch(url: string, method: string = 'GET', payload?: object | FormData)
 {
     const isFormData = payload instanceof FormData;
     const body = payload ? (isFormData ? payload : JSON.stringify(payload)) : undefined;
 
-    let headers: HeadersInit = {
+    const headers: HeadersInit = {
         'Accept': 'application/json',
         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') as string,
     }
@@ -36,7 +36,7 @@ export async function jsonFetch(url: string, method: string = 'GET', payload?: O
     throw new Error(data?.message ?? 'Oups something went wrong !')
 }
 
-export function toFormData(data: Object): FormData {
+export function toFormData(data: object): FormData {
     const formData = new FormData();
 
     for (const [key, value] of Object.entries(data)) {

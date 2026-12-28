@@ -9,6 +9,7 @@ import {useCursorQuery, useErrorMutation} from "@/hooks";
 import {produce} from "immer";
 import {useTranslation} from "react-i18next";
 import {ApiError, Loader} from "@/components/Commons";
+import type { TargetedEvent } from "preact"
 
 type Props = {
     video: number
@@ -143,7 +144,7 @@ function Playlist ({playlist, video} : PlaylistProps) {
     });
 
 
-    const handleChange = (event: any) => {
+    const handleChange = (_event: TargetedEvent<HTMLInputElement>) => {
 
         const data = {
             playlist_id: playlist.id,

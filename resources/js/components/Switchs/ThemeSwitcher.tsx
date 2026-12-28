@@ -1,6 +1,7 @@
 import {useEffect, useState} from "preact/hooks";
 import {THEME_KEY} from "./keys";
 import {useTranslation} from "react-i18next";
+import type { TargetedEvent } from "preact"
 
 type Theme = 'light' | 'dark';
 
@@ -55,7 +56,9 @@ export function ThemeSwitcher({id} : Props) {
                     id={inputId}
                     class="theme-switcher"
                     aria-label={t('Update theme')}
-                    onChange={(e : any) => setTheme(e.currentTarget.checked ? 'dark' : 'light')}
+                    onChange={(e: TargetedEvent<HTMLInputElement, Event>) =>
+                        setTheme(e.currentTarget.checked ? 'dark' : 'light')
+                    }
                     checked={theme === 'dark'}
                 />
                 <label for={inputId}>

@@ -52,7 +52,7 @@ tooltips.map(element => new bootstrap.Tooltip(element))
 const popovers = [...document.querySelectorAll('[data-bs-toggle="popover"]')]
 popovers.map(element => {
 
-    let options : {content? : string, html? : boolean} = {};
+    const options : {content? : string, html? : boolean} = {};
 
     if (element.hasAttribute('data-bs-content-id')) {
         options.content = document.getElementById(element.getAttribute('data-bs-content-id')!)!.innerHTML

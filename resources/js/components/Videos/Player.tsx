@@ -5,7 +5,7 @@ import {viewVideo, player} from "@/api/clipzone";
 import {useMutation, useQuery} from "@tanstack/react-query";
 import {Ad} from "@/components/Videos/Ad";
 import {Loader, ApiError} from "@/components/Commons";
-import type { TargetedEvent } from "preact"
+import type { TargetedEvent, TargetedMouseEvent } from "preact"
 import {clsx} from "clsx";
 
 type Props = {
@@ -53,7 +53,7 @@ export function Player ({video_uuid, next_video} : Props) {
         }));
     };
 
-    const handleVideoEnded = (event: TargetedEvent<HTMLVideoElement>) => {
+    const handleVideoEnded = (_event: TargetedEvent<HTMLVideoElement>) => {
 
         const autoplayNextVideo = JSON.parse(localStorage.getItem(AUTOPLAY_NEXT_VIDEO_KEY) || 'false');
 
@@ -62,7 +62,7 @@ export function Player ({video_uuid, next_video} : Props) {
         }
     };
 
-    const handleLoaded = (event: TargetedEvent<HTMLVideoElement>) => {
+    const handleLoaded = (_event: TargetedEvent<HTMLVideoElement>) => {
 
         videoElement.current!.volume = volume.value;
         videoElement.current!.muted = volume.muted;
@@ -139,7 +139,7 @@ export function Player ({video_uuid, next_video} : Props) {
                                 className={clsx("w-100 border border-1 rounded h-100", !isReady && 'd-none')}
                                 controlsList="nodownload"
                                 poster={video.thumbnail}
-                                onContextMenu={(e: any) => e.preventDefault()}
+                                onContextMenu={(e: TargetedMouseEvent<HTMLVideoElement>) => e.preventDefault()}
                                 playsInline
                                 autoPlay={autoplayVideo}
                                 muted={volume.muted}

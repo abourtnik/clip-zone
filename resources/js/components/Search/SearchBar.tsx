@@ -111,7 +111,7 @@ type ResultItemProps = {
 }
 function ResultItem ({result, isSelected} : ResultItemProps) {
 
-    let Component = components[result.type] as ComponentType<{
+    const Component = components[result.type] as ComponentType<{
         result: typeof result;
     }>;
 

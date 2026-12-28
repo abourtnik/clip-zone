@@ -5,7 +5,6 @@ import {useErrorMutation} from "@/hooks/useErrorMutation";
 import {deleteSubtitle} from "@/api/clipzone";
 import {Modal, Button} from 'react-bootstrap';
 import {useState} from "preact/hooks";
-import {produce} from "immer";
 
 type Props = {
     subtitle: SubtitleType

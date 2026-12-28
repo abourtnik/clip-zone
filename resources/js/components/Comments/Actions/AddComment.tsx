@@ -7,6 +7,7 @@ import {InfiniteData, useQueryClient} from "@tanstack/react-query";
 import { CommentType, CommentDataSchema, CommentData, Paginator} from "@/types";
 import {useRef} from "preact/hooks";
 import {produce} from 'immer'
+import type { TargetedEvent } from "preact"
 
 type Props = {
     video_id: string,
@@ -38,11 +39,11 @@ export const AddComment = memo(({video_id, placeholder = 'Add a comment...', lab
         }
     })
 
-    const handleSubmit = async (event: any) => {
+    const handleSubmit = async (event: TargetedEvent<HTMLFormElement>) => {
 
         event.preventDefault();
 
-        const formData = new FormData(event.target);
+        const formData = new FormData(event.target as HTMLFormElement);
 
         const data = Object.fromEntries(formData.entries());
 
