@@ -3,10 +3,8 @@
 @section('title', __('My Subscriptions'))
 
 @section('content')
-    @if ($subscriptions->count())
+    <div class="p-4">
         <h3 class="mb-4">{{ __('My Subscriptions') }}</h3>
-    @endif
-    <div class="container">
         @forelse ($subscriptions as $user)
             <article class="card mb-3">
                 <div class="position-relative d-flex flex-column flex-sm-row align-items-center gap-sm-5 justify-content-between gap-3 px-6 py-4">
@@ -27,7 +25,7 @@
                         </div>
                         <span style="position: absolute; inset: 0"></span>
                     </a>
-                    <subscribe-button user="{{ $user->id }}" size="sm" class="position-relative mb-2" />
+                    <subscribe-button is-subscribed="true" user="{{ $user->id }}" size="sm" class="position-relative mb-2" />
                 </div>
             </article>
         @empty

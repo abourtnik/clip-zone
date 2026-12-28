@@ -3,9 +3,9 @@
 @section('title', __('Terms of Service'))
 
 @section('content')
-    <div class="row align-items-center">
-        <div class="bg-light px-sm-5 col-12 px-3 py-2">
-            <h1 class="mb-3">{{ __('Terms of Service') }}</h1>
+    <div class="p-4">
+        <h1 class="mb-3">{{ __('Terms of Service') }}</h1>
+        <div class="bg-white p-4 border">
             <p>
                 {{ config('app.name') }} agrees to furnish services to the Subscriber subject to the following Terms of
                 Service. Use of {{ config('app.name') }}'s service constitutes acceptance and agreement to {{ config('app.name') }}'s

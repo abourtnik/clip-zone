@@ -3,7 +3,7 @@
 @section('title', $playlist->title)
 
 @section('content')
-    <div class="row justify-content-center gy-3">
+    <div class="row justify-content-center gy-3 p-4">
         <div class="col-md-12 col-lg-5 col-xl-4 col-xxl-4 text-black">
             <div class="card h-100 text-black">
                 @if ($playlist->first_video)

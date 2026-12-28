@@ -3,5 +3,7 @@
 @section('title', 'History')
 
 @section('content')
-    <user-history />
+    <div class="p-0 p-md-4">
+        <user-history />
+    </div>
 @endsection
