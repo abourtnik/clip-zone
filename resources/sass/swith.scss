@@ -16,7 +16,7 @@ theme-switch {
         align-items: center;
         justify-content: flex-start;
         cursor: pointer;
-        margin-bottom: 0!important;
+        margin-bottom: 0 !important;
     }
     .switch {
         flex: none;
@@ -25,10 +25,10 @@ theme-switch {
         display: inline-block;
         background: #f7fafb;
         border: 1px solid #d5e3ec;
-        box-shadow: 0 1px 4px rgba(213,222,233,.2);
+        box-shadow: 0 1px 4px rgba(213, 222, 233, 0.2);
         border-radius: 100px;
         margin-right: calc(1 * 8px);
-        transition: background .3s;
+        transition: background 0.3s;
 
         &::before {
             content: "";
@@ -37,9 +37,9 @@ theme-switch {
             width: 24px;
             background: #fff;
             border: 1px solid #d5e3ec;
-            box-shadow: 0 1px 4px rgba(213,222,233,.2);
+            box-shadow: 0 1px 4px rgba(213, 222, 233, 0.2);
             border-radius: 100px;
-            transition: transform .3s;
+            transition: transform 0.3s;
         }
     }
     .icon {
@@ -50,30 +50,30 @@ theme-switch {
         height: 16px;
         color: #ff9a00;
         opacity: 1;
-        transition: .3s;
+        transition: 0.3s;
     }
     .icon-on {
         color: #d4dcff;
     }
 }
 
-.input-switch input:checked+label .switch::before {
+.input-switch input:checked + label .switch::before {
     transform: translateX(31px);
     background: #5396e7 !important;
 }
 
-.input-switch input:checked+label .switch {
-    background: var(--bs-primary-bg-subtle) !important
+.input-switch input:checked + label .switch {
+    background: var(--bs-primary-bg-subtle) !important;
 }
 
-.input-switch input:not(:checked)+label .icon-on {
+.input-switch input:not(:checked) + label .icon-on {
     opacity: 0;
 }
 
-.input-switch input:checked+label .icon-off {
+.input-switch input:checked + label .icon-off {
     opacity: 0;
 }
 
-.input-switch input:checked+label .icon {
+.input-switch input:checked + label .icon {
     transform: translateX(31px);
 }

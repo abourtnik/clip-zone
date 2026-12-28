@@ -12,7 +12,7 @@
 // INPUT FILE
 
 .input-file label {
-    background-color: rgba(0,0,0,.05);
+    background-color: rgba(0, 0, 0, 0.05);
     color: #000;
     cursor: pointer;
     display: inline-block;
@@ -20,7 +20,7 @@
     font-weight: 700;
     padding: 30px;
     text-align: center;
-    transition: all .2s;
+    transition: all 0.2s;
     width: 100%;
     border-style: dashed !important;
 }
@@ -33,7 +33,6 @@
     width: 1px;
     z-index: -1;
 }
-
 
 .file-button {
     border: 1px solid #ccc;
@@ -57,7 +56,9 @@
     background-color: lightgrey !important;
 }
 
-[x-cloak] { display: none !important; }
+[x-cloak] {
+    display: none !important;
+}
 
 img {
     max-width: none;

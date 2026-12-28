@@ -1,4 +1,4 @@
-import {z} from "zod";
+import { z } from "zod";
 
 export enum ReportReason {
     SEXUAL_CONTENT = 0,
@@ -10,14 +10,18 @@ export enum ReportReason {
     CHILD_ABUSE = 6,
     PROMOTES_TERRORISM = 7,
     INFRINGES_MY_RIGHTS = 8,
-    CAPTIONS_ISSUE = 9
+    CAPTIONS_ISSUE = 9,
 }
 
 export const ReportDataSchema = z.object({
     id: z.coerce.number(),
-    type: z.enum(['App\\Models\\Video', 'App\\Models\\Comment', 'App\\Models\\User']),
+    type: z.enum([
+        "App\\Models\\Video",
+        "App\\Models\\Comment",
+        "App\\Models\\User",
+    ]),
     reason: z.coerce.number().pipe(z.enum(ReportReason)),
     comment: z.string().max(5000).optional(),
 });
 
-export type ReportData = z.infer<typeof ReportDataSchema>
+export type ReportData = z.infer<typeof ReportDataSchema>;

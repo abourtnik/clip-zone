@@ -1,15 +1,15 @@
-import {z} from "zod";
+import { z } from "zod";
 
 export type PlaylistType = {
-    id: number,
-    uuid: string,
-    title: string,
-    thumbnail?: string,
-    icon: string,
-    status: string,
-    has_video?: boolean,
-    videos_count?: number
-}
+    id: number;
+    uuid: string;
+    title: string;
+    thumbnail?: string;
+    icon: string;
+    status: string;
+    has_video?: boolean;
+    videos_count?: number;
+};
 
 export enum PlaylistStatus {
     PUBLIC = 0,
@@ -27,5 +27,5 @@ export const PlaylistSaveDataSchema = z.object({
     video_id: z.coerce.number(),
 });
 
-export type PlaylistCreateData = z.infer<typeof PlaylistCreateDataSchema>
-export type PlaylistSaveData = z.infer<typeof PlaylistSaveDataSchema>
+export type PlaylistCreateData = z.infer<typeof PlaylistCreateDataSchema>;
+export type PlaylistSaveData = z.infer<typeof PlaylistSaveDataSchema>;

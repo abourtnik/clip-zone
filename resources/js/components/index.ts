@@ -17,13 +17,27 @@ import { Thumbnails } from "./Videos/Thumbnails";
 import { SubtitlesList } from "./Subtitles";
 
 import { Subscribe, Report } from "./Actions";
-import {VideoAutoplaySwitcher, ThemeSwitcher, AutoplayNextVideoSwitcher} from "./Switchs";
+import {
+    VideoAutoplaySwitcher,
+    ThemeSwitcher,
+    AutoplayNextVideoSwitcher,
+} from "./Switchs";
 import { DynamicInput } from "./Commons";
 
-registerWithQuery(Subscribe, "subscribe-button", {isSubscribed: "boolean", user: "number", size: "string"});
-registerWithQuery(CommentsList, "comments-area", {video: "string", defaultSort: "string"});
-registerWithQuery(SearchBar, "search-bar", {responsive: "boolean"});
-registerWithQuery(UserReplies, "user-replies", {comment: "number", video: "string"});
+registerWithQuery(Subscribe, "subscribe-button", {
+    isSubscribed: "boolean",
+    user: "number",
+    size: "string",
+});
+registerWithQuery(CommentsList, "comments-area", {
+    video: "string",
+    defaultSort: "string",
+});
+registerWithQuery(SearchBar, "search-bar", { responsive: "boolean" });
+registerWithQuery(UserReplies, "user-replies", {
+    comment: "number",
+    video: "string",
+});
 registerWithQuery(Playlist, "playlist-videos", { uuid: "string" });
 registerWithQuery(NotificationsList, "site-notifications", { count: "number" });
 registerWithQuery(VideosList, "videos-area", { url: "string" });
@@ -32,8 +46,11 @@ registerWithQuery(Save, "save-video", { video: "number" });
 registerWithQuery(Thumbnails, "thumbnails-select", { video: "string" });
 registerWithQuery(SubtitlesList, "subtitles-table", { video: "string" });
 registerWithQuery(HistoryList, "user-history");
-registerWithQuery(Player, "video-player", {video_uuid: "string", next_video: "string"});
-registerWithQuery(UserVideos, "user-videos", {user: 'number'});
+registerWithQuery(Player, "video-player", {
+    video_uuid: "string",
+    next_video: "string",
+});
+registerWithQuery(UserVideos, "user-videos", { user: "number" });
 
 registerWithQuery(Report, "report-button", {
     buttonClass: "string",
@@ -67,6 +84,18 @@ registerWithQuery(Interaction, "interaction-buttons", {
 register(AutoplayNextVideoSwitcher, "autoplay-switch");
 register(VideoAutoplaySwitcher, "video-autoplay-switch");
 register(ThemeSwitcher, "theme-switch", { id: "string" });
-register(VideoUpload, "video-upload", {endpoint: "string", maxsize: "number"});
-register(ImageUpload, "image-upload", {name: "string", config: "string", class: "string",});
-register(ImageLoaded, "image-loaded", {source: "string", title: "string", hover: "boolean", class: "string"});
+register(VideoUpload, "video-upload", {
+    endpoint: "string",
+    maxsize: "number",
+});
+register(ImageUpload, "image-upload", {
+    name: "string",
+    config: "string",
+    class: "string",
+});
+register(ImageLoaded, "image-loaded", {
+    source: "string",
+    title: "string",
+    hover: "boolean",
+    class: "string",
+});

@@ -1,12 +1,12 @@
-import {UserType} from "@/types";
+import { UserType } from "@/types";
 
 export type InteractionType = {
-    id: number,
-    status: boolean,
-    user: UserType,
-    perform_at: Date,
-}
+    id: number;
+    status: boolean;
+    user: UserType;
+    perform_at: Date;
+};
 
-export type InteractionsFilters = 'all' | 'up' | 'down';
+export type InteractionsFilters = "all" | "up" | "down";
 
-export type InteractionsModel = 'App\\Models\\Video' | 'App\\Models\\Comment';
+export type InteractionsModel = "App\\Models\\Video" | "App\\Models\\Comment";

@@ -1,7 +1,7 @@
-import {z} from "zod";
-import i18n from 'i18next';
+import { z } from "zod";
+import i18n from "i18next";
 import configuration from "@/config";
-import {mimeToLabel} from "@/functions/string";
+import { mimeToLabel } from "@/functions/string";
 
 export type ImageKind = keyof typeof configuration;
 
@@ -21,43 +21,41 @@ const getImageSize = async (file: File) => {
 };
 
 export const createImageSchema = (kind: ImageKind) => {
-
     const { maxSize, minWidth, minHeight } = configuration[kind];
 
     return z
         .file()
-        .max(
-            maxSize * MB,
-            {
-                error: (iss) => {
-                    return i18n.t(
-                        "Your file is too large ({size} MB) The uploading file should not exceed {maxSize} MB",
-                        {
-                            size: iss.input instanceof File
+        .max(maxSize * MB, {
+            error: (iss) => {
+                return i18n.t(
+                    "Your file is too large ({size} MB) The uploading file should not exceed {maxSize} MB",
+                    {
+                        size:
+                            iss.input instanceof File
                                 ? (iss.input.size / MB).toFixed(2)
                                 : "unknown",
-                            maxSize: maxSize,
-                        }
-                    )
-                }
-            }
-        )
-        .mime(
-            Object.keys(acceptedFormats),
-            {
-                error: (iss) => {
-                    return i18n.t(
-                        "Unsupported format ({type}). Accepted formats: {allowedTypes}",
-                        {
-                            type: typeof iss.input === "string" ? mimeToLabel(iss.input) : "unknown",
-                            allowedTypes: new Intl.ListFormat(i18n.language, { style: "long", type: "conjunction" }).format(
-                                Object.values(acceptedFormats)
-                            )
-                        }
-                    )
-                }
-            }
-        )
+                        maxSize: maxSize,
+                    },
+                );
+            },
+        })
+        .mime(Object.keys(acceptedFormats), {
+            error: (iss) => {
+                return i18n.t(
+                    "Unsupported format ({type}). Accepted formats: {allowedTypes}",
+                    {
+                        type:
+                            typeof iss.input === "string"
+                                ? mimeToLabel(iss.input)
+                                : "unknown",
+                        allowedTypes: new Intl.ListFormat(i18n.language, {
+                            style: "long",
+                            type: "conjunction",
+                        }).format(Object.values(acceptedFormats)),
+                    },
+                );
+            },
+        })
         .superRefine(async (file, ctx) => {
             if (!Object.keys(acceptedFormats).includes(file.type)) return;
 
@@ -68,10 +66,9 @@ export const createImageSchema = (kind: ImageKind) => {
                     code: "custom",
                     message: i18n.t(
                         "Your image is too small ({width} x {height}). The uploading image must be at least {minWidth} x {minHeight} pixels",
-                        { width, height, minWidth, minHeight }
+                        { width, height, minWidth, minHeight },
                     ),
                 });
             }
-        })
-}
-
+        });
+};

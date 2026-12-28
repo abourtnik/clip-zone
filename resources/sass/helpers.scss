@@ -1,48 +1,47 @@
 // WIDTH
 @for $i from 1 through 20 {
     .w-#{$i*5} {
-        width: ($i*5%);
+        width: ($i * 5%);
     }
 }
 
 // HEIGHT
 @for $i from 1 through 20 {
     .h-#{$i*5} {
-        height: ($i*5%);
+        height: ($i * 5%);
     }
 }
 
 // TOP
 @for $i from 1 through 20 {
     .top-#{$i*5} {
-        top: ($i*5%) !important;
+        top: ($i * 5%) !important;
     }
 }
 
 // Bottom
 @for $i from 1 through 20 {
     .bottom-#{$i*5} {
-        bottom: ($i*5%) !important;
+        bottom: ($i * 5%) !important;
     }
 }
 
 // Right
 @for $i from 1 through 20 {
     .right-#{$i*5} {
-        right: ($i*5%) !important;
+        right: ($i * 5%) !important;
     }
 }
 
 // LEFT
 @for $i from 1 through 20 {
     .left-#{$i*5} {
-        left: ($i*5%) !important;
+        left: ($i * 5%) !important;
     }
 }
 
-
 .bg-light-dark {
-    background-color: #E5E5E5 !important;
+    background-color: #e5e5e5 !important;
 }
 
 .hover-primary:hover {
@@ -92,7 +91,7 @@ em {
     overflow: hidden;
 }
 
-.btn-file input[type=file] {
+.btn-file input[type="file"] {
     position: absolute;
     top: 0;
     right: 0;

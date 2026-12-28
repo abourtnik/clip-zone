@@ -15,7 +15,7 @@
 <img src="https://img.shields.io/badge/Donate-blue?logo=paypal" alt="Donate Paypal">
 </a>
 
-*A customizable, community-driven platform to upload, share, and stream videos. Fully open source and self-hostable.*
+_A customizable, community-driven platform to upload, share, and stream videos. Fully open source and self-hostable._
 
 </div>
 
@@ -46,6 +46,7 @@
 ---
 
 ## 🚀 Start project
+
 - Run `make start` to start docker containers
 - Then go to `http://localhost:8080`
 
@@ -58,6 +59,7 @@ We encourage you to contribute to ClipZone !!
 ---
 
 ## 📜 License
+
 ClipZone is made available under the [MIT License](http://www.opensource.org/licenses/mit-license.php).
 
 ---

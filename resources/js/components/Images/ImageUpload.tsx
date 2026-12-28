@@ -1,43 +1,43 @@
-import { useRef } from 'preact/hooks';
+import { useRef } from "preact/hooks";
 import configuration from "@/config";
-import {show as showToast} from "@/functions/toast";
-import type { TargetedEvent, InputHTMLAttributes } from "preact"
-import {createImageSchema, ImageKind} from "@/types";
+import { show as showToast } from "@/functions/toast";
+import type { TargetedEvent, InputHTMLAttributes } from "preact";
+import { createImageSchema, ImageKind } from "@/types";
 
 type Props = {
-    name: string,
-    config: ImageKind,
-} & InputHTMLAttributes<HTMLInputElement>
+    name: string;
+    config: ImageKind;
+} & InputHTMLAttributes<HTMLInputElement>;
 
-export default function ImageUpload ({name, config, ...attributes} : Props) {
-
+export default function ImageUpload({ name, config, ...attributes }: Props) {
     const input = useRef<HTMLInputElement>(null);
     const button = useRef<HTMLButtonElement>(null);
 
     const fileConfig = configuration[config];
 
     const change = async (event: TargetedEvent<HTMLInputElement>) => {
-
         const file = event.currentTarget.files?.[0];
 
-        event.currentTarget.value = '';
+        event.currentTarget.value = "";
 
-        if(!file) {
+        if (!file) {
             return;
         }
 
         const validation = await createImageSchema(config).safeParseAsync(file);
 
         if (!validation.success) {
-            showToast(validation.error.issues[0].message)
+            showToast(validation.error.issues[0].message);
             return;
         }
 
         const image = new Image();
-        document.getElementById('cropped_image')!.setAttribute('src', URL.createObjectURL(file));
-        button.current!.click()
+        document
+            .getElementById("cropped_image")!
+            .setAttribute("src", URL.createObjectURL(file));
+        button.current!.click();
         image.src = URL.createObjectURL(file);
-    }
+    };
 
     return (
         <>
@@ -47,7 +47,7 @@ export default function ImageUpload ({name, config, ...attributes} : Props) {
                 accept="image/*"
                 name={name}
                 id={name}
-                className={'opacity-0 w-100 h-100 cursor-pointer'}
+                className={"opacity-0 w-100 h-100 cursor-pointer"}
                 onChange={change}
                 {...attributes}
             />
@@ -59,8 +59,7 @@ export default function ImageUpload ({name, config, ...attributes} : Props) {
                 data-bs-target="#crop"
                 data-name={name}
                 data-config={JSON.stringify(fileConfig)}
-            >
-            </button>
+            ></button>
         </>
-    )
+    );
 }

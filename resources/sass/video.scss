@@ -27,11 +27,10 @@
 
 .image-box.hover {
     overflow: hidden;
-    outline:  3px solid #DC3644;
+    outline: 3px solid #dc3644;
     img {
         transform: scale(1.1);
     }
-
 }
 
 .card-stack {
@@ -59,4 +58,3 @@ video::cue {
     font-weight: 600;
     font-size: 1.4rem;
 }
-

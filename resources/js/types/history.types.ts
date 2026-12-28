@@ -1,4 +1,4 @@
-import {VideoType} from "@/types";
+import { VideoType } from "@/types";
 
 export type HistoryType = {
     data: {

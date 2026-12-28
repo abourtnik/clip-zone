@@ -5,9 +5,9 @@ export default {
         minHeight: 98,
         width: 176,
         height: 176,
-        cropArea : 1.0,
-        aspectRatio : 1,
-        resizeable : true
+        cropArea: 1.0,
+        aspectRatio: 1,
+        resizeable: true,
     },
     banner: {
         maxSize: 6,
@@ -15,9 +15,9 @@ export default {
         minHeight: 175,
         width: 1060,
         height: 175,
-        cropArea : 0.1,
-        aspectRatio : null,
-        resizeable : false
+        cropArea: 0.1,
+        aspectRatio: null,
+        resizeable: false,
     },
     thumbnail: {
         maxSize: 2,
@@ -25,8 +25,8 @@ export default {
         minHeight: 360,
         width: 720,
         height: 404,
-        cropArea : 1.0,
-        aspectRatio : 16/9,
-        resizeable : true
-    }
-}
+        cropArea: 1.0,
+        aspectRatio: 16 / 9,
+        resizeable: true,
+    },
+};

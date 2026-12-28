@@ -72,7 +72,7 @@ jobs:
           retention-days: 1
   deploy:
     runs-on: ubuntu-latest
-    needs: [ format, lint, test, build ]
+    needs: [format, lint, test, build]
     environment: Production
     permissions: {}
     steps:

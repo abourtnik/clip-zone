@@ -1,22 +1,32 @@
-import {useEffect, useState} from "preact/hooks";
-import {AUTOPLAY_VIDEO_KEY} from "./keys";
-import {useTranslation} from "react-i18next";
+import { useEffect, useState } from "preact/hooks";
+import { AUTOPLAY_VIDEO_KEY } from "./keys";
+import { useTranslation } from "react-i18next";
 
 export function VideoAutoplaySwitcher() {
-
     const { t } = useTranslation();
 
-    const [checked, setChecked] = useState<boolean>(JSON.parse(localStorage.getItem(AUTOPLAY_VIDEO_KEY) || 'true'));
+    const [checked, setChecked] = useState<boolean>(
+        JSON.parse(localStorage.getItem(AUTOPLAY_VIDEO_KEY) || "true"),
+    );
 
     useEffect(() => {
         localStorage.setItem(AUTOPLAY_VIDEO_KEY, checked.toString());
-    }, [checked])
+    }, [checked]);
 
     return (
         <div className="d-flex gap-2 align-items-center justify-content-evenly">
-            <span className="text-sm text-black text-center w-60">{t('Videos auto-play')}</span>
+            <span className="text-sm text-black text-center w-60">
+                {t("Videos auto-play")}
+            </span>
             <div className="input-switch d-inline-block position-relative cursor-pointer">
-                <input checked={checked} type="checkbox" id="autoplayVideo" aria-label="Activer la lecture automatique" class="autoplay-switcher" onChange={() => setChecked(v => !v)} />
+                <input
+                    checked={checked}
+                    type="checkbox"
+                    id="autoplayVideo"
+                    aria-label="Activer la lecture automatique"
+                    class="autoplay-switcher"
+                    onChange={() => setChecked((v) => !v)}
+                />
                 <label for="autoplayVideo">
                     <span className="switch"></span>
                     <svg
@@ -29,7 +39,14 @@ export function VideoAutoplaySwitcher() {
                     >
                         <path d="M18.54,9,8.88,3.46a3.42,3.42,0,0,0-5.13,3V17.58A3.42,3.42,0,0,0,7.17,21a3.43,3.43,0,0,0,1.71-.46L18.54,15a3.42,3.42,0,0,0,0-5.92Zm-1,4.19L7.88,18.81a1.44,1.44,0,0,1-1.42,0,1.42,1.42,0,0,1-.71-1.23V6.42a1.42,1.42,0,0,1,.71-1.23A1.51,1.51,0,0,1,7.17,5a1.54,1.54,0,0,1,.71.19l9.66,5.58a1.42,1.42,0,0,1,0,2.46Z" />
                     </svg>
-                    <svg className="icon icon-off" fill="#000000" width="800px" height="800px" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+                    <svg
+                        className="icon icon-off"
+                        fill="#000000"
+                        width="800px"
+                        height="800px"
+                        viewBox="0 0 15 15"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
                         <path
                             fillRule="evenodd"
                             clipRule="evenodd"
@@ -40,5 +57,5 @@ export function VideoAutoplaySwitcher() {
                 </label>
             </div>
         </div>
-    )
+    );
 }
