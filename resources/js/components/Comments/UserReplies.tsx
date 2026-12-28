@@ -6,7 +6,7 @@ import {CommentsSort} from "@/types";
 import {Fragment} from "preact";
 import {getCommentsReplies} from "@/api/clipzone";
 import {useTranslation} from "react-i18next";
-import {QueryClient, QueryClientProvider, useInfiniteQuery} from "@tanstack/react-query";
+import {useInfiniteQuery} from "@tanstack/react-query";
 import {AddComment} from "@/components/Comments/Actions";
 import {ApiError} from "@/components/Commons";
 
@@ -14,7 +14,7 @@ type Props = {
     comment: number,
     video: string
 }
-function Main ({comment, video} : Props) {
+export function UserReplies ({comment, video} : Props) {
 
     const { t } = useTranslation();
 
@@ -79,22 +79,4 @@ function Main ({comment, video} : Props) {
            </div>
        </div>
    )
-}
-
-export function UserReplies(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
-    )
 }

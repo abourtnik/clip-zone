@@ -17,7 +17,7 @@
     <div class="d-flex justify-content-between align-items-center my-3">
         <h2>{{ __('Create new playlist') }}</h2>
     </div>
-    <form action="{{ route('user.playlists.store') }}" method="POST">
+    <form action="{{ route('profile.playlists.store') }}" method="POST">
         @csrf
         <div class="row">
             <div class="col-xxl-4 mb-xxl-0 col-12 mb-4">
@@ -94,7 +94,7 @@
             </div>
         </div>
         <div class="d-flex justify-content-between mt-3">
-            <a href="{{ route('user.playlists.index') }}" class="btn btn-secondary"> {{ __('Cancel') }} </a>
+            <a href="{{ route('profile.playlists.index') }}" class="btn btn-secondary"> {{ __('Cancel') }} </a>
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-success">
                     <i class="fa-solid fa-plus"></i>

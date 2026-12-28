@@ -1,9 +1,9 @@
+@use(App\Enums\ProfileSection)
+
 @extends('layouts.default')
 
 @section('title', 'Premium')
 @section('description', 'Unleash the full potential of your creative journey with our premium plan. 30 days trial • Then 5 € / month • Cancel anytime')
-
-@section('class', 'ms-0')
 
 @section('content')
     <div class="row align-items-center">
@@ -33,7 +33,7 @@
                         <div class="card h-100">
                             <div class="card-body text-center">
                                 <h5>{{ __('Billing') }}</h5>
-                                <hr />
+                                <hr/>
                                 <div class="d-flex mb-3 gap-2">
                                     @foreach ($plans as $plan)
                                         <button
@@ -82,7 +82,7 @@
                             <div class="card-body py-3 text-center">
                                 @if (Auth::user()?->has_current_subscription)
                                     <div class="alert alert-success">
-                                        {!! __('premium.exist', ['route' => route('user.edit')]) !!}
+                                        {!! __('premium.exist', ['route' => route('profile.edit', ['section' => ProfileSection::SUBSCRIPTION])]) !!}
                                     </div>
                                 @elseif (Auth::user()?->premium_subscription)
                                     <a
@@ -113,10 +113,12 @@
                 </div>
                 <div class="col-lg-6 col-xl-7 col-12 h-100">
                     @if (! Auth::user()?->premium_subscription)
-                        <div class="card card-body d-flex justify-content-center align-content-center mb-3 h-50 bg-white">
+                        <div
+                            class="card card-body d-flex justify-content-center align-content-center mb-3 h-50 bg-white">
                             <div class="d-flex step gap-2">
                                 <div class="d-flex align-items-center flex-column">
-                                    <div class="d-flex align-items-center justify-content-center rounded-circle bg-success tw:size-8">
+                                    <div
+                                        class="d-flex align-items-center justify-content-center rounded-circle bg-success tw:size-8">
                                         <i class="fa fa-gift text-white"></i>
                                     </div>
                                     <div class="tw:bg-gray-200 tw:w-1 tw:h-20">
@@ -127,12 +129,14 @@
                                     <p class="fw-bold mb-1">
                                         {{ __('premium.trial_period', ['days' => config('plans.trial_period.period')]) }}
                                     </p>
-                                    <small class="text-muted text-sm">{{ __('Start your free trial of ' .config('app.name'). ' Premium and enjoy all premium features.') }}</small>
+                                    <small
+                                        class="text-muted text-sm">{{ __('Start your free trial of ' .config('app.name'). ' Premium and enjoy all premium features.') }}</small>
                                 </div>
                             </div>
                             <div class="d-flex step gap-2">
                                 <div class="d-flex align-items-center flex-column">
-                                    <div class="d-flex align-items-center justify-content-center rounded-circle tw:border-1 tw:border-gray-400 tw:size-8">
+                                    <div
+                                        class="d-flex align-items-center justify-content-center rounded-circle tw:border-1 tw:border-gray-400 tw:size-8">
                                         <i class="far fa-bell"></i>
                                     </div>
                                     <div class="tw:bg-gray-200 tw:w-1 tw:h-20"></div>
@@ -141,12 +145,14 @@
                                     <p class="fw-bold mb-1">
                                         {{ now()->add('days', config('plans.trial_period.period'))->sub('days', config('plans.trial_period.email_reminder'))->translatedFormat('j F Y') }}
                                     </p>
-                                    <small class="text-muted">{{ __('premium.email_reminder', ['days' => config('plans.trial_period.email_reminder'), 'app_name' => config('app.name')]) }}</small>
+                                    <small
+                                        class="text-muted">{{ __('premium.email_reminder', ['days' => config('plans.trial_period.email_reminder'), 'app_name' => config('app.name')]) }}</small>
                                 </div>
                             </div>
                             <div class="d-flex step gap-2">
                                 <div class="d-flex align-items-center flex-column">
-                                    <div class="d-flex align-items-center justify-content-center rounded-circle tw:border-1 tw:border-gray-400 tw:size-8">
+                                    <div
+                                        class="d-flex align-items-center justify-content-center rounded-circle tw:border-1 tw:border-gray-400 tw:size-8">
                                         <i class="fa fa-star text-warning"></i>
                                     </div>
                                 </div>
@@ -154,7 +160,8 @@
                                     <p class="fw-bold mb-1">
                                         {{ now()->add('days', config('plans.trial_period.period'))->translatedFormat('j F Y') }}
                                     </p>
-                                    <small class="text-muted">{{ __('Your subscription begins unless you canceled it during the trial period.') }}</small>
+                                    <small
+                                        class="text-muted">{{ __('Your subscription begins unless you canceled it during the trial period.') }}</small>
                                 </div>
                             </div>
                         </div>
@@ -164,46 +171,46 @@
                         <div class="card-body">
                             <table class="table" style="--table-cell-padding-y: 0.6rem">
                                 <thead>
-                                    <tr>
-                                        <th scope="col"></th>
-                                        <th scope="col">{{ __('Free plan') }}</th>
-                                        <th scope="col">{{ __('Premium plan') }}</th>
-                                    </tr>
+                                <tr>
+                                    <th scope="col"></th>
+                                    <th scope="col">{{ __('Free plan') }}</th>
+                                    <th scope="col">{{ __('Premium plan') }}</th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="py-4">
-                                        <td class="fw-bold">{{ __('Max Video Uploads') }}</td>
-                                        <td>{{ config('plans.free.max_uploads') }}</td>
-                                        <td>{{ __('Unlimited') }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold">{{ __('Max File Size Per Upload') }}</td>
-                                        <td>@size(config('plans.free.max_file_size'))</td>
-                                        <td>@size(config('plans.premium.max_file_size'))</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold">{{ __('Video Storage Space') }}</td>
-                                        <td>@size(config('plans.free.max_videos_storage'))</td>
-                                        <td>{{ __('Unlimited') }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold">{{ __('Downloads') }}</td>
-                                        <td>
-                                            <i class="fa-solid fa-xmark fs-4 text-gray-500"></i>
-                                        </td>
-                                        <td>
-                                            <i class="fa-solid fa-check fs-4 text-black"></i>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold">{{ __('Ads on videos') }}</td>
-                                        <td>
-                                            <i class="fa-solid fa-check fs-4 text-black"></i>
-                                        </td>
-                                        <td>
-                                            <i class="fa-solid fa-xmark fs-4 text-gray-500"></i>
-                                        </td>
-                                    </tr>
+                                <tr class="py-4">
+                                    <td class="fw-bold">{{ __('Max Video Uploads') }}</td>
+                                    <td>{{ config('plans.free.max_uploads') }}</td>
+                                    <td>{{ __('Unlimited') }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">{{ __('Max File Size Per Upload') }}</td>
+                                    <td>@size(config('plans.free.max_file_size'))</td>
+                                    <td>@size(config('plans.premium.max_file_size'))</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">{{ __('Video Storage Space') }}</td>
+                                    <td>@size(config('plans.free.max_videos_storage'))</td>
+                                    <td>{{ __('Unlimited') }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">{{ __('Downloads') }}</td>
+                                    <td>
+                                        <i class="fa-solid fa-xmark fs-4 text-gray-500"></i>
+                                    </td>
+                                    <td>
+                                        <i class="fa-solid fa-check fs-4 text-black"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">{{ __('Ads on videos') }}</td>
+                                    <td>
+                                        <i class="fa-solid fa-check fs-4 text-black"></i>
+                                    </td>
+                                    <td>
+                                        <i class="fa-solid fa-xmark fs-4 text-gray-500"></i>
+                                    </td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>

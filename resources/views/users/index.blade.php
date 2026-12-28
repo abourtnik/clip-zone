@@ -111,7 +111,7 @@
                                             <td class="align-middle">
                                                 @if ($video->comments_count)
                                                     <a
-                                                        href="{{ route('user.comments.index') .'?video='.$video->id }}"
+                                                        href="{{ route('profile.comments.index') .'?video='.$video->id }}"
                                                         class="text-decoration-none"
                                                     >
                                                         <span class="badge tw:bg-black">{{ trans_choice('comments', $video->comments_count) }}</span>
@@ -127,14 +127,14 @@
                                                 @can('update', $video)
                                                     @if ($video->is_draft)
                                                         <a
-                                                            href="{{ route('user.videos.create', $video) }}"
+                                                            href="{{ route('profile.videos.create', $video) }}"
                                                             title="Edit draft"
                                                         >
                                                             <i class="fa-solid fa-pen"></i>
                                                         </a>
                                                     @else
                                                         <a
-                                                            href="{{ route('user.videos.edit', $video) }}"
+                                                            href="{{ route('profile.videos.edit', $video) }}"
                                                             title="Edit video"
                                                         >
                                                             <i class="fa-solid fa-pen"></i>
@@ -167,7 +167,7 @@
                 </div>
                 <div class="card-footer">
                     <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
-                        <a href="{{ route('user.videos.index') }}" class="btn btn-primary btn-sm w-sm-auto w-100">
+                        <a href="{{ route('profile.videos.index') }}" class="btn btn-primary btn-sm w-sm-auto w-100">
                             <i class="fa-solid fa-eye"></i>&nbsp; {{ __('See all videos') }}
                         </a>
                         <button
@@ -253,7 +253,7 @@
                 </div>
                 <div class="card-footer">
                     <div class="d-flex gap-2">
-                        <a href="{{ route('user.subscribers') }}" class="btn btn-primary btn-sm">
+                        <a href="{{ route('profile.subscribers') }}" class="btn btn-primary btn-sm">
                             <i class="fa-solid fa-eye"></i>&nbsp; {{ __('See all subscribers') }}
                         </a>
                     </div>
@@ -347,7 +347,7 @@
                 </div>
                 <div class="card-footer">
                     <div class="d-flex gap-2">
-                        <a href="{{ route('user.comments.index') }}" class="btn btn-primary btn-sm">
+                        <a href="{{ route('profile.comments.index') }}" class="btn btn-primary btn-sm">
                             <i class="fa-solid fa-eye"></i>&nbsp; {{ __('See all comments') }}
                         </a>
                     </div>
@@ -434,7 +434,7 @@
                 </div>
                 <div class="card-footer">
                     <div class="d-flex justify-content-between align-items-center">
-                        <a href="{{ route('user.videos.index') }}" class="btn btn-primary btn-sm">
+                        <a href="{{ route('profile.videos.index') }}" class="btn btn-primary btn-sm">
                             <i class="fa-solid fa-eye"></i>&nbsp; {{ __('See all interactions') }}
                         </a>
                     </div>

@@ -56,7 +56,7 @@ class UploadVideoTest extends TestCase
         $this->assertCount(3, $video->thumbnails);
         $this->assertTrue($video->thumbnails->every(fn ($thumbnail) => $thumbnail->status === ThumbnailStatus::PENDING));
 
-        $response->assertJson(['route' => route('user.videos.create', $video)]);
+        $response->assertJson(['route' => route('profile.videos.create', $video)]);
 
         Queue::assertPushed(ProcessVideo::class, fn ($job) => $job->video->is($video));
     }

@@ -3,8 +3,6 @@
 
 @extends('layouts.user')
 
-@section('class', 'mt-0 mt-lg-3 overflow-auto')
-
 @section('title', __('Account settings'))
 
 @section('content')

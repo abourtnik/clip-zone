@@ -367,11 +367,11 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     protected function json(): Attribute
     {
         return Attribute::make(
-            get: fn () => collect([
+            get: fn () => [
                 'id' => $this->id,
                 'avatar' => $this->avatar_url,
                 'is_premium' => $this->is_premium,
-            ])->toJson()
+            ]
         );
     }
 

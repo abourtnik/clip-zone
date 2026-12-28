@@ -46,7 +46,7 @@ enum ProfileSection: string
 
     public function editUrl(): string
     {
-        return route('user.edit', ['section' => $this->isDefault() ? null : $this->value]);
+        return route('profile.edit', ['section' => $this->isDefault() ? null : $this->value]);
     }
 
     public static function editValues(): array

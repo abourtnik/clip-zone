@@ -83,7 +83,7 @@
                                         class="btn btn-sm btn-danger d-flex align-items-center gap-1"
                                         data-bs-toggle="modal"
                                         data-bs-target="#comment_delete"
-                                        data-route="{{ route('user.comments.destroy', $comment) }}"
+                                        data-route="{{ route('profile.comments.destroy', $comment) }}"
                                         data-author="{{ $comment->user->username }}"
                                         data-replies-count="{{ $comment->replies_count }}"
                                         @click="comment = $el.dataset"

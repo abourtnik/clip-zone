@@ -47,7 +47,7 @@ class CreateVideoTest extends TestCase
      */
     public function test_created_public_video(): void
     {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
+        $response = $this->actingAs($this->user)->post(route('profile.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::PUBLIC->value,
@@ -55,7 +55,7 @@ class CreateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::all()->first();
 
@@ -66,7 +66,7 @@ class CreateVideoTest extends TestCase
 
     public function test_created_private_video(): void
     {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
+        $response = $this->actingAs($this->user)->post(route('profile.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::PRIVATE->value,
@@ -74,7 +74,7 @@ class CreateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::all()->first();
 
@@ -85,7 +85,7 @@ class CreateVideoTest extends TestCase
 
     public function test_created_protected_video(): void
     {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
+        $response = $this->actingAs($this->user)->post(route('profile.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::UNLISTED->value,
@@ -93,7 +93,7 @@ class CreateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::all()->first();
 
@@ -104,7 +104,7 @@ class CreateVideoTest extends TestCase
 
     public function test_created_scheduled_video(): void
     {
-        $response = $this->actingAs($this->user)->post(route('user.videos.store', $this->video), [
+        $response = $this->actingAs($this->user)->post(route('profile.videos.store', $this->video), [
             ...$this->video->toArray(),
             ...[
                 'status' => VideoStatus::SCHEDULED->value,
@@ -113,7 +113,7 @@ class CreateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::all()->first();
 

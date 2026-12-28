@@ -33,7 +33,7 @@
             </div>
             <hr />
             {!! form(FormBuilder::create(VideoFiltersForm::class)) !!}
-            <form action="{{ route('user.videos.mass-delete') }}" method="POST" id="delete-form" x-ref="deleteForm">
+            <form action="{{ route('profile.videos.mass-delete') }}" method="POST" id="delete-form" x-ref="deleteForm">
                 @csrf
                 @method('DELETE')
             </form>
@@ -100,7 +100,7 @@
                                     @if ($video->is_created)
                                         @if ($video->views)
                                             <a
-                                                href="{{ route('user.videos.show', $video) }}"
+                                                href="{{ route('profile.videos.show', $video) }}"
                                                 class="text-decoration-none"
                                             >
                                                 <span class="badge tw:bg-black">{{ trans_choice('views', $video->views) }}</span>
@@ -123,7 +123,7 @@
                                     @if ($video->is_created)
                                         @if ($video->comments_count)
                                             <a
-                                                href="{{ route('user.comments.index') .'?video='.$video->id }}"
+                                                href="{{ route('profile.comments.index') .'?video='.$video->id }}"
                                                 class="text-decoration-none"
                                             >
                                                 <span class="badge tw:bg-black">{{ trans_choice('comments', $video->comments_count) }}</span>
@@ -162,7 +162,7 @@
                                         @can('update', $video)
                                             @if ($video->is_draft)
                                                 <a
-                                                    href="{{ route('user.videos.create', $video) }}"
+                                                    href="{{ route('profile.videos.create', $video) }}"
                                                     class="btn btn-primary btn-sm"
                                                     title="{{ __('Edit draft') }}"
                                                 >
@@ -170,7 +170,7 @@
                                                 </a>
                                             @else
                                                 <a
-                                                    href="{{ route('user.videos.edit', $video) }}"
+                                                    href="{{ route('profile.videos.edit', $video) }}"
                                                     class="btn btn-primary btn-sm"
                                                     title="{{ __('Edit video') }}"
                                                 >
@@ -188,7 +188,7 @@
                                             data-slug="{{ $video->slug }}"
                                             data-infos="{{ trans_choice('views', $video->views) }} • {{ $video->created_at->translatedFormat('d F Y') }}"
                                             data-poster="{{ $video->thumbnail_url }}"
-                                            data-route="{{ route('user.videos.destroy', $video) }}"
+                                            data-route="{{ route('profile.videos.destroy', $video) }}"
                                             data-download="{{ route('video.download', $video) }}"
                                             data-can-download="{{ auth()->user()->can('download', $video) }}"
                                             data-comments="{{ trans_choice('comments', $video->comments_count) }}"
@@ -200,7 +200,7 @@
                                         </button>
                                         @if ($video->is_created)
                                             <a
-                                                href="{{ route('user.videos.show', $video) }}"
+                                                href="{{ route('profile.videos.show', $video) }}"
                                                 class="btn btn-success btn-sm"
                                                 title="{{ __('See video statistics') }}"
                                             >
@@ -209,7 +209,7 @@
                                         @endif
                                         @can('pin', $video)
                                             <form
-                                                action="{{ route('user.videos.pin', $video) }}"
+                                                action="{{ route('profile.videos.pin', $video) }}"
                                                 method="POST"
                                                 class="d-inline-block"
                                             >
@@ -224,7 +224,7 @@
                                             </form>
                                         @elsecan('unpin', $video)
                                             <form
-                                                action="{{ route('user.videos.unpin', $video) }}"
+                                                action="{{ route('profile.videos.unpin', $video) }}"
                                                 method="POST"
                                                 class="d-inline-block"
                                             >

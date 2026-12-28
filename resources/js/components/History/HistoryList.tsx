@@ -1,5 +1,5 @@
 import {VideoSkeleton} from "@/components/Skeletons/VideoSkeleton";
-import {QueryClient, QueryClientProvider, useQuery, useQueryClient} from "@tanstack/react-query";
+import {useQuery, useQueryClient} from "@tanstack/react-query";
 import {clearHistoryAll, getMyHistory} from '@/api/clipzone'
 import HistoryDate from "@/components/History/HistoryDate";
 import {useErrorMutation} from "@/hooks";
@@ -10,7 +10,7 @@ import {useState} from "preact/hooks";
 import {useTranslation} from "react-i18next";
 import {ApiError} from "@/components/Commons";
 
-function Main () {
+export function HistoryList () {
 
     const queryClient = useQueryClient();
 
@@ -121,23 +121,5 @@ function Main () {
                 </Modal.Footer>
             </Modal>
         </>
-    )
-}
-
-export function HistoryList() {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main />
-        </QueryClientProvider>
     )
 }

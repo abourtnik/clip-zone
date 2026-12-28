@@ -1,6 +1,6 @@
 import {Modal} from "react-bootstrap";
 import {useState} from "preact/hooks";
-import {InfiniteData, QueryClient, QueryClientProvider, useIsMutating, useQueryClient} from "@tanstack/react-query";
+import {InfiniteData, useIsMutating, useQueryClient} from "@tanstack/react-query";
 import {getMyPlaylists, savePlaylist} from "@/api/clipzone";
 import {Fragment} from "preact";
 import {PlaylistSaveDataSchema, PlaylistSaveData, PlaylistType, Paginator} from "@/types";
@@ -14,7 +14,7 @@ type Props = {
     video: number
 }
 
-export function Main ({video}: Props) {
+export function Save ({video}: Props) {
 
     const [open, setOpen] = useState(false);
     const [openCreate, setOpenCreate] = useState(false);
@@ -172,22 +172,5 @@ function Playlist ({playlist, video} : PlaylistProps) {
                 <i className={'fa-solid fa-' + playlist.icon}></i>&nbsp;
             </div>
         </div>
-    )
-}
-
-export function Save(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
     )
 }

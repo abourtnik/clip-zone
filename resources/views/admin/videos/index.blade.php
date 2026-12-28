@@ -157,7 +157,7 @@
                             <td class="align-middle">
                                 <div class="d-flex gap-1">
                                     <a
-                                        href="{{ route('user.videos.show', $video) }}"
+                                        href="{{ route('profile.videos.show', $video) }}"
                                         class="btn btn-success btn-sm"
                                         title="{{ __('Video statistics') }}"
                                     >

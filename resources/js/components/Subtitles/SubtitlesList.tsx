@@ -1,4 +1,4 @@
-import {QueryClient, QueryClientProvider, useQuery, useQueryClient} from "@tanstack/react-query";
+import {useQuery, useQueryClient} from "@tanstack/react-query";
 import {getSubtitles} from "@/api/clipzone";
 import {ApiError} from "@/components/Commons";
 import {SubtitleType, SubtitleDraft} from "@/types";
@@ -11,7 +11,7 @@ import {produce} from "immer";
 
 type Props = { video: string }
 
-function Main ({video} : Props) {
+export function SubtitlesList ({video} : Props) {
 
     const {
         data: subtitles,
@@ -130,24 +130,4 @@ function Main ({video} : Props) {
            </div>
        </div>
    )
-}
-
-export function SubtitlesList(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-                refetchOnWindowFocus: false,
-                refetchOnReconnect:false,
-                refetchOnMount :false
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
-    )
 }

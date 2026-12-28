@@ -1,4 +1,4 @@
-import {QueryClient, QueryClientProvider, useInfiniteQuery} from "@tanstack/react-query";
+import {useInfiniteQuery} from "@tanstack/react-query";
 import {useInView} from "react-intersection-observer";
 import {getComments} from "@/api/clipzone";
 import {useEffect, useState} from "preact/hooks";
@@ -15,7 +15,7 @@ type Props = {
     defaultSort: CommentsSort,
 }
 
-function Main ({video, defaultSort} : Props) {
+export function CommentsList ({video, defaultSort} : Props) {
 
     const { t } = useTranslation();
 
@@ -84,23 +84,5 @@ function Main ({video, defaultSort} : Props) {
                 {hasNextPage && <span ref={ref}></span>}
             </div>
         </div>
-    )
-}
-
-export function CommentsList(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }

@@ -83,7 +83,7 @@ class PlaylistTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->get(route('user.playlists.create'))
+            ->get(route('profile.playlists.create'))
             ->assertOk();
     }
 
@@ -92,12 +92,12 @@ class PlaylistTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->post(route('user.playlists.store'), [
+            ->post(route('profile.playlists.store'), [
                 'title' => 'Test playlist',
                 'status' => PlaylistStatus::PUBLIC->value,
                 'sort' => PlaylistSort::MANUAL->value,
             ])
-            ->assertRedirect(route('user.playlists.index'));
+            ->assertRedirect(route('profile.playlists.index'));
 
         $this->assertDatabaseHas('playlists', [
             'title' => 'Test playlist',
@@ -114,7 +114,7 @@ class PlaylistTest extends TestCase
             ->create();
 
         $this->actingAs($user)
-            ->get(route('user.playlists.edit', $playlist))
+            ->get(route('profile.playlists.edit', $playlist))
             ->assertOk();
     }
 
@@ -127,12 +127,12 @@ class PlaylistTest extends TestCase
             ->create();
 
         $this->actingAs($user)
-            ->put(route('user.playlists.update', $playlist), [
+            ->put(route('profile.playlists.update', $playlist), [
                 'title' => 'Rename playlist',
                 'status' => PlaylistStatus::PUBLIC->value,
                 'sort' => PlaylistSort::MANUAL->value,
             ])
-            ->assertRedirect(route('user.playlists.index'));
+            ->assertRedirect(route('profile.playlists.index'));
 
         $this->assertDatabaseHas('playlists', [
             'title' => 'Rename playlist',

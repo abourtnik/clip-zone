@@ -33,14 +33,14 @@ class ProfileTest extends TestCase
     public function dashboard_page()
     {
         $this
-            ->get(route('user.index'))
+            ->get(route('profile.index'))
             ->assertStatus(200);
     }
 
     #[Test]
     public function videos_page()
     {
-        $response = $this->get(route('user.videos.index'));
+        $response = $this->get(route('profile.videos.index'));
 
         $response->assertStatus(200);
     }
@@ -53,7 +53,7 @@ class ProfileTest extends TestCase
             ->withStatus(VideoStatus::DRAFT)
             ->create();
 
-        $response = $this->get(route('user.videos.create', $video));
+        $response = $this->get(route('profile.videos.create', $video));
 
         $response->assertStatus(200);
     }
@@ -66,7 +66,7 @@ class ProfileTest extends TestCase
             ->withStatus(VideoStatus::PUBLIC)
             ->create();
 
-        $response = $this->get(route('user.videos.edit', $video));
+        $response = $this->get(route('profile.videos.edit', $video));
 
         $response->assertStatus(200);
     }
@@ -74,7 +74,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function playlist_page()
     {
-        $response = $this->get(route('user.videos.index'));
+        $response = $this->get(route('profile.videos.index'));
 
         $response->assertStatus(200);
     }
@@ -82,7 +82,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function subscribers_page()
     {
-        $response = $this->get(route('user.subscribers'));
+        $response = $this->get(route('profile.subscribers'));
 
         $response->assertStatus(200);
     }
@@ -90,7 +90,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function comments_page()
     {
-        $response = $this->get(route('user.comments.index'));
+        $response = $this->get(route('profile.comments.index'));
 
         $response->assertStatus(200);
     }
@@ -98,7 +98,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function activity_page()
     {
-        $response = $this->get(route('user.activity.index'));
+        $response = $this->get(route('profile.activity.index'));
 
         $response->assertStatus(200);
     }
@@ -106,7 +106,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function reports_page()
     {
-        $response = $this->get(route('user.reports.index'));
+        $response = $this->get(route('profile.reports.index'));
 
         $response->assertStatus(200);
     }
@@ -114,7 +114,7 @@ class ProfileTest extends TestCase
     #[Test]
     public function invoices_page()
     {
-        $response = $this->get(route('user.invoices.index'));
+        $response = $this->get(route('profile.invoices.index'));
 
         $response->assertStatus(200);
     }
@@ -123,7 +123,7 @@ class ProfileTest extends TestCase
     public function profile_page()
     {
         $this
-            ->get(route('user.edit'))
+            ->get(route('profile.edit'))
             ->assertStatus(200);
     }
 
@@ -193,7 +193,7 @@ class ProfileTest extends TestCase
 
         $this
             ->from(ProfileSection::PASSWORD->editUrl())
-            ->post(route('user.update.password'), [
+            ->post(route('profile.update.password'), [
                 'current_password' => 'password',
                 'new_password' => 'new-password',
                 'new_password_confirmation' => 'new-password',
@@ -213,7 +213,7 @@ class ProfileTest extends TestCase
 
         $this
             ->from(ProfileSection::DELETE->editUrl())
-            ->delete(route('user.delete'), [
+            ->delete(route('profile.delete'), [
                 'current_password' => 'password',
             ])->assertRedirectToRoute('pages.home');
 

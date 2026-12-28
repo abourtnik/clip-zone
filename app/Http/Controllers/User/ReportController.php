@@ -38,6 +38,6 @@ class ReportController extends Controller
     {
         $report->delete();
 
-        return redirect()->route('user.reports.index');
+        return redirect()->route('profile.reports.index');
     }
 }

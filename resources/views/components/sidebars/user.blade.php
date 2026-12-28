@@ -1,11 +1,9 @@
-<div
-    @class(['offcanvas offcanvas-start fixed overflow-auto show_sidebar'])
-    id="responsive-sidebar"
+<aside
+    @class(['offcanvas-md offcanvas-start flex-shrink-0 d-md-flex flex-column overflow-y-auto overflow-x-hidden border-end tw:w-[260px] tw:[--bs-offcanvas-width:300px]!'])
+    id="sidebar"
     data-bs-keyboard="false"
     data-bs-backdrop="true"
     data-bs-scroll="true"
-    aria-modal="true"
-    role="dialog"
 >
     <div class="offcanvas-header d-flex justify-content-between align-items-center d-md-none bg-light border py-2">
         <a href="{{ route('pages.home') }}" class="offcanvas-title h5 text-danger fw-bold text-decoration-none">
@@ -20,28 +18,28 @@
                 <i class="fa-solid fa-upload"></i>
                 <span>{{ __('Upload') }}</span>
             </button>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
         </div>
     </div>
-    <div class="offcanvas-body px-0 pt-0 pb-0">
-        <nav class="flex-column d-flex h-100 flex-shrink-0 overflow-auto bg-white">
+    <div class="offcanvas-body d-flex flex-column p-0 flex-grow-1">
+        <nav class="d-flex flex-column flex-grow-1 w-100 bg-white">
             <ul class="nav nav-pills flex-column mb-auto text-center">
-                @foreach (config('menu.'.$type) as $menu)
-                    <x-sidebar-item
-                        route="{{ route($menu['route']) }}"
-                        newTab="{{ $menu['new_tab'] ?? false }}"
+                @foreach ($menu->groups() as $item)
+                    <x-sidebars.item
+                        route="{{ $item->url }}"
+                        newTab="{{ $item->newTab }}"
                         style="height: 3rem"
                     >
-                        <i style="width: 24px" class="fa-solid fa-{{ $menu['icon'] }}"></i>
-                        <span class="text-sm">{{ __($menu['title']) }}</span>
-                    </x-sidebar-item>
+                        <i style="width: 24px" class="fa-solid fa-{{ $item->icon }}"></i>
+                        <span class="text-sm">{{ $item->title() }}</span>
+                    </x-sidebars.item>
                 @endforeach
             </ul>
             <ul class="nav nav-pills flex-column text-center">
                 <li class="nav-item">
                     <a
-                        @class(['nav-link hover-grey rounded-0 d-flex align-items-center gap-4 bg-primary bg-opacity-25 text-black py-3', 'fw-bold text-primary border-start border-5 border-primary' => URL::current() === route('user.edit')])
-                        href="{{ route('user.edit') }}"
+                        @class(['nav-link hover-grey rounded-0 d-flex align-items-center gap-4 bg-primary bg-opacity-25 text-black py-3', 'fw-bold text-primary border-start border-5 border-primary' => URL::current() === route('profile.edit')])
+                        href="{{ route('profile.edit') }}"
                         aria-current="page"
                     >
                         <img
@@ -66,4 +64,4 @@
             </ul>
         </nav>
     </div>
-</div>
+</aside>

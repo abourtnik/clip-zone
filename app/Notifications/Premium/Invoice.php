@@ -69,7 +69,7 @@ class Invoice extends Notification
             'message' => __('Your :app invoice is available', [
                 'app' => config('app.name'),
             ]),
-            'url' => route('user.invoices.show', $this->transaction),
+            'url' => route('profile.invoices.show', $this->transaction),
             'created_at' => now(),
             'read_at' => false,
         ];

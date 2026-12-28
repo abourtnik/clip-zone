@@ -37,7 +37,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PUBLIC->value,
@@ -45,7 +45,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -62,7 +62,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PRIVATE->value,
@@ -70,7 +70,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -87,7 +87,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::UNLISTED->value,
@@ -95,7 +95,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -113,7 +113,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::SCHEDULED->value,
@@ -122,7 +122,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -137,7 +137,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PUBLIC->value,
@@ -145,7 +145,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -160,7 +160,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PRIVATE->value,
@@ -168,7 +168,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -183,7 +183,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::UNLISTED->value,
@@ -191,7 +191,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -208,7 +208,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::SCHEDULED->value,
@@ -217,7 +217,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -234,7 +234,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PUBLIC->value,
@@ -242,7 +242,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -259,7 +259,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::PRIVATE->value,
@@ -267,7 +267,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -284,7 +284,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->put(route('user.videos.update', $video), [
+        $response = $this->actingAs($this->user)->put(route('profile.videos.update', $video), [
             ...$video->toArray(),
             ...[
                 'status' => VideoStatus::SCHEDULED->value,
@@ -293,7 +293,7 @@ class UpdateVideoTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('user.videos.index'));
+        $response->assertRedirect(route('profile.videos.index'));
 
         $updated = Video::find($video->id);
 
@@ -308,7 +308,7 @@ class UpdateVideoTest extends TestCase
             'user_id' => $this->user->id,
         ]);
 
-        $response = $this->actingAs($this->user)->delete(route('user.videos.destroy', $video));
+        $response = $this->actingAs($this->user)->delete(route('profile.videos.destroy', $video));
 
         $response->assertRedirectBack();
 
@@ -324,7 +324,7 @@ class UpdateVideoTest extends TestCase
             ->has(Subtitle::factory())
             ->create(['user_id' => $admin->id]);
 
-        $response = $this->actingAs($admin)->delete(route('user.videos.destroy', $video));
+        $response = $this->actingAs($admin)->delete(route('profile.videos.destroy', $video));
 
         $response->assertRedirectBack();
 

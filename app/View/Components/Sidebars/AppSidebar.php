@@ -1,32 +1,33 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\View\Components\Sidebars;
 
 use App\Models\Category;
+use App\Sidebars\AppSidebar as Sidebar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\View\Component;
 use Illuminate\View\View;
 
-class SidebarComposer
+class AppSidebar extends Component
 {
-    /**
-     * Bind data to the view.
-     */
-    public function compose(View $view): void
+    public function __construct(public Sidebar $menu) {}
+
+    public function render(): View
     {
-        $view->with([
+        $data = [
             'categories' => $this->getCategories(),
             'show_sidebar' => $this->showSidebar(),
-        ]);
+        ];
 
-        if (Auth::user()) {
-            $view->with([
-                'subscriptions' => $this->getAuthUserSubscriptions(),
-                'favorite_playlists' => $this->getAuthUserFavoritePlaylists(),
-            ]);
+        if (Auth::check()) {
+            $data['subscriptions'] = $this->getAuthUserSubscriptions();
+            $data['favorite_playlists'] = $this->getAuthUserFavoritePlaylists();
         }
+
+        return view('components.sidebars.app', $data);
     }
 
     private function getCategories(): Collection

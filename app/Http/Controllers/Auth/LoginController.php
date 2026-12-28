@@ -29,7 +29,7 @@ class LoginController
             Auth::login($user, $remember);
 
             return redirect()
-                ->intended(route('user.index'))
+                ->intended(route('profile.index'))
                 ->withCookie(cookie('app_locale', $user->language, 60 * 24 * 365));
         }
 

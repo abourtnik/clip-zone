@@ -52,7 +52,7 @@ class OAuthTest extends TestCase
     {
         $this
             ->get(route('oauth.callback', ['service' => 'google']))
-            ->assertRedirectToRoute('user.index');
+            ->assertRedirectToRoute('profile.index');
 
         $this->assertAuthenticated();
 

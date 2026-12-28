@@ -16,7 +16,7 @@ class VideoController
         $result = $action->execute($request);
 
         return $result->completed
-            ? response()->json(['route' => route('user.videos.create', $result->video)])
+            ? response()->json(['route' => route('profile.videos.create', $result->video)])
             : response()->json(['done' => $result->progress]);
     }
 

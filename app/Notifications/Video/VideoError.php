@@ -37,7 +37,7 @@ class VideoError extends Notification
             'message' => __('The processing of your video :title failed!', [
                 'title' => $this->video->title,
             ]),
-            'url' => route('user.videos.index'),
+            'url' => route('profile.videos.index'),
             'created_at' => now(),
             'is_read' => false,
         ];

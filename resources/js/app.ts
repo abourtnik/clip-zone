@@ -17,7 +17,6 @@ import Chart from 'chart.js/auto';
 import './lang/config';
 
 // Components
-import './components/index'
 
 window.bootstrap = bootstrap;
 window.Alpine = Alpine
@@ -41,6 +40,9 @@ window.Echo = new Echo({
     disableStats: true,
     enabledTransports: ['ws', 'wss'],
 });
+
+// Components
+await import('./components/index');
 
 Alpine.start()
 

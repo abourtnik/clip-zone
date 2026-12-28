@@ -59,7 +59,7 @@ class CommentBanned extends Notification
             'message' => __('Your comment from video « :title » was banned.', [
                 'title' => $this->comment->video->title,
             ]),
-            'url' => route('user.activity.index', ['type' => 'comments']),
+            'url' => route('profile.activity.index', ['type' => 'comments']),
             'created_at' => now(),
             'is_read' => false,
         ];

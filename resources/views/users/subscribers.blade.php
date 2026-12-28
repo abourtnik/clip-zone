@@ -64,7 +64,7 @@
                             </td>
                             <td class="align-middle">
                                 <subscribe-button
-                                    @if (! $subscription->subscriber->is_current_user_subscribe) is-subscribe @endif
+                                    is-subscribed="{{$subscription->subscriber->is_current_user_subscribe}}"
                                     user="{{ $subscription->subscriber->id }}"
                                     size="sm"
                                 />

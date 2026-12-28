@@ -2,8 +2,6 @@
 
 @section('title', 'Subscriptions')
 
-@section('class', 'px-0 px-sm-3 mt-0 mt-sm-3')
-
 @section('content')
     @auth
         @if (! $subscription_count)

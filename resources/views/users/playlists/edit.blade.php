@@ -21,7 +21,7 @@
             <span>{{ __('See Playlist') }}</span>
         </a>
     </div>
-    <form action="{{ route('user.playlists.update', $playlist) }}" method="POST">
+    <form action="{{ route('profile.playlists.update', $playlist) }}" method="POST">
         @method('PUT')
         @csrf
         <div class="row">
@@ -103,7 +103,7 @@
             </div>
         </div>
         <div class="d-flex flex-column flex-sm-row flex-column-reverse justify-content-sm-between mt-3 gap-2">
-            <a href="{{ route('user.playlists.index') }}" class="btn btn-secondary"> {{ __('Cancel') }} </a>
+            <a href="{{ route('profile.playlists.index') }}" class="btn btn-secondary"> {{ __('Cancel') }} </a>
             <div class="d-flex flex-column flex-sm-row gap-2">
                 <button
                     value="save"

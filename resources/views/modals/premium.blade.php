@@ -19,7 +19,7 @@
                             {!! __('An email receipt has been sent to <span class="fw-bold">:email<span>', ['email' => Auth::user()->email]) !!}
                         </p>
                         <p class="text-muted">
-                            {!! __('Your membership information is available in your <a class="text-decoration-none" href=":account_url">account</a>', ['account_url' => route('user.edit')]) !!}
+                            {!! __('Your membership information is available in your <a class="text-decoration-none" href=":account_url">account</a>', ['account_url' => route('profile.edit')]) !!}
                         </p>
                         <div class="mt-5 text-end">
                             <button

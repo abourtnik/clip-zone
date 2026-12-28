@@ -1,7 +1,6 @@
 import { useReducer } from 'preact/hooks';
 import {useTranslation} from "react-i18next";
 import numeral from 'numeral'
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {useErrorMutation} from "@/hooks/useErrorMutation";
 import {interact} from "@/api/clipzone";
 import {clsx} from "clsx";
@@ -49,7 +48,7 @@ const reducer = (state: State, action: Action) : State => {
     }
 }
 
-function Main ({model, target, likes, dislikes, liked = false, disliked = false, showCount = true} : Props) {
+export function Interaction ({model, target, likes, dislikes, liked = false, disliked = false, showCount = true} : Props) {
 
     const { t } = useTranslation();
 
@@ -105,22 +104,5 @@ function Main ({model, target, likes, dislikes, liked = false, disliked = false,
                 </div>
             </button>
         </div>
-    )
-}
-
-export function Interaction(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }

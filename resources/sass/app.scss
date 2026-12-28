@@ -9,45 +9,6 @@
 @import "tom-select/dist/scss/tom-select.bootstrap5";
 @import "cropperjs/dist/cropper.min.css";
 
-:root {
-    --sidebar-width: 260px;
-    --header-hight: 16px;
-}
-
-// LAYOUT
-
-$sidebar-width: 260px;
-$header-height: 56px;
-
-.header {
-    height: $header-height;
-}
-
-#main-container {
-    margin-left: $sidebar-width;
-}
-
-@media (max-width: 768px) {
-    #main-container {
-        margin-left: 0;
-    }
-}
-
-#responsive-sidebar {
-    width: 300px;
-}
-
-@media (min-width: 768px) {
-    #responsive-sidebar.show_sidebar {
-        transform: none;
-        visibility: visible;
-        width: $sidebar-width;
-        margin-top: $header-height;
-        height: calc(100vh - $header-height);
-        z-index: 500;
-    }
-}
-
 // INPUT FILE
 
 .input-file label {

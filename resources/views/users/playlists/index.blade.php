@@ -10,7 +10,7 @@
             {{ Breadcrumbs::render('playlists') }}
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-md-center my-3 gap-3">
                 <h2>{{ __('My Playlists') }}</h2>
-                <a href="{{ route('user.playlists.create') }}" class="btn btn-success d-flex align-items-center gap-1">
+                <a href="{{ route('profile.playlists.create') }}" class="btn btn-success d-flex align-items-center gap-1">
                     <i class="fa-solid fa-plus"></i>
                     <span>{{ __('Create new playlist') }}</span>
                 </a>
@@ -89,7 +89,7 @@
                                 <td class="align-middle">
                                     <div class="d-flex gap-1">
                                         <a
-                                            href="{{ route('user.playlists.edit', $playlist) }}"
+                                            href="{{ route('profile.playlists.edit', $playlist) }}"
                                             class="btn btn-primary btn-sm"
                                             title="Edit Playlist"
                                         >
@@ -104,7 +104,7 @@
                                             data-title="{{ $playlist->title }}"
                                             data-thumbnail="{{ $playlist->first_video?->thumbnail_url }}"
                                             data-infos="{{ trans_choice('videos', $playlist->videos_count) . ' • ' . $playlist->created_at->diffForHumans() }}"
-                                            data-route="{{ route('user.playlists.destroy', $playlist) }}"
+                                            data-route="{{ route('profile.playlists.destroy', $playlist) }}"
                                             @click="playlist = $el.dataset"
                                         >
                                             <i class="fa-solid fa-trash"></i>
@@ -135,7 +135,7 @@
                     <div class="text-muted my-3">
                         {{ __('Create your first playlist to start organizing your videos.') }}
                     </div>
-                    <a href="{{ route('user.playlists.create') }}" class="btn btn-success">
+                    <a href="{{ route('profile.playlists.create') }}" class="btn btn-success">
                         <i class="fa-solid fa-plus"></i>
                         {{ __('Create new playlist') }}
                     </a>

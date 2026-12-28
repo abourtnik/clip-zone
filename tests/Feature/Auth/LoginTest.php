@@ -33,7 +33,7 @@ class LoginTest extends TestCase
             'password' => $password,
         ]);
 
-        $response->assertRedirect(route('user.index'));
+        $response->assertRedirect(route('profile.index'));
 
         $this->assertAuthenticatedAs($user);
     }
@@ -70,9 +70,9 @@ class LoginTest extends TestCase
             'password' => $password,
         ]);
 
-        $response->assertRedirect(route('user.index'));
+        $response->assertRedirect(route('profile.index'));
 
-        $response = $this->get(route('user.index'));
+        $response = $this->get(route('profile.index'));
 
         $response->assertRedirect(route('login'));
 

@@ -1,22 +1,20 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Layouts;
 
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
-class Layout extends Component
+class App extends Component
 {
     public function __construct(
-        public string $sidebar = 'default',
         public bool $statistics = false,
         public bool $ads = false,
-        public ?string $type = null,
     ) {}
 
     public function render(): View
     {
-        return view('components.layout', [
+        return view('components.layouts.app', [
             'showStatistics' => $this->shouldShowStatistics(),
             'showAds' => $this->shouldShowAds(),
         ]);

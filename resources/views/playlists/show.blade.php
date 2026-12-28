@@ -48,7 +48,7 @@
                                     x-show.important="! favorite"
                                     @click="favorite = true"
                                     class="btn btn-primary d-flex align-items-center btn-sm ajax-button gap-2"
-                                    data-url="{{ route('user.playlists.favorite', $playlist) }}"
+                                    data-url="{{ route('profile.playlists.favorite', $playlist) }}"
                                     data-method="POST"
                                 >
                                     <i class="fa-regular fa-heart"></i>
@@ -58,7 +58,7 @@
                                     x-show.important="favorite"
                                     @click="favorite = false"
                                     class="btn btn-primary d-flex align-items-center btn-sm ajax-button gap-2"
-                                    data-url="{{ route('user.playlists.favorite', $playlist) }}"
+                                    data-url="{{ route('profile.playlists.favorite', $playlist) }}"
                                     data-method="POST"
                                 >
                                     <i class="fa-solid fa-heart"></i>
@@ -85,7 +85,7 @@
                     @if ($playlist->user->is(Auth::user()))
                         <div class="d-flex align-items-start mt-2">
                             <a
-                                href="{{ route('user.playlists.edit', $playlist) }}"
+                                href="{{ route('profile.playlists.edit', $playlist) }}"
                                 class="btn btn-info btn-sm d-flex gap-2"
                             >
                                 <i class="fa-solid fa-pen"></i>

@@ -59,7 +59,7 @@
                                     <button
                                         data-bs-toggle="modal"
                                         data-bs-target="#cancel-report"
-                                        data-route="{{ route('user.reports.cancel', $report) }}"
+                                        data-route="{{ route('profile.reports.cancel', $report) }}"
                                         class="btn btn-sm btn-primary d-flex align-items-center gap-1"
                                     >
                                         <i class="fa-solid fa-ban"></i>&nbsp;

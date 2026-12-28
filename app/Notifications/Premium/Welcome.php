@@ -44,7 +44,7 @@ class Welcome extends Notification
                 new HtmlString(
                     __('You can manage and cancel your subscription at any time by going to your <a href=":account_url" class="text-decoration-none">:app Account</a>.', [
                         'app' => config('app.name'),
-                        'account_url' => route('user.edit'),
+                        'account_url' => route('profile.edit'),
                     ])
                 ),
                 __('If you cancel your subscription, you retain access to :app Premium until the end of the billing period. No partial refund will be given.', [

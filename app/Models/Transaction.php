@@ -47,7 +47,7 @@ class Transaction extends Model
     protected function route(): Attribute
     {
         return Attribute::make(
-            get: fn () => route('user.invoices.show', $this)
+            get: fn () => route('profile.invoices.show', $this)
         );
     }
 

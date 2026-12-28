@@ -35,12 +35,12 @@ class EmailVerification
         $emailExists = User::query()->where('email', $request->user()->getTemporaryEmailForVerification())->exists();
 
         if ($emailExists) {
-            return redirect()->route('user.edit')->with(['error' => 'This email is already in use !']);
+            return redirect()->route('profile.edit')->with(['error' => 'This email is already in use !']);
         }
 
         $request->fulfill();
 
-        return redirect()->route('user.edit');
+        return redirect()->route('profile.edit');
     }
 
     public function sendUpdate(Request $request)
@@ -54,6 +54,6 @@ class EmailVerification
     {
         $request->user()->update(['temporary_email' => null]);
 
-        return redirect()->route('user.edit');
+        return redirect()->route('profile.edit');
     }
 }

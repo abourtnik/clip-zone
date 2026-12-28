@@ -1,4 +1,4 @@
-<x-layout sidebar="front">
+<x-layouts.app>
     <div class="h-full">
         <div class="row align-items-center h-75">
             <div class="col-sm-10 offset-sm-1 bg-light col-12 border border-1">
@@ -24,4 +24,4 @@
             </div>
         </div>
     </div>
-</x-layout>
+</x-layouts.app>

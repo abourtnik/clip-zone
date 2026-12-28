@@ -2,6 +2,7 @@
 
 namespace App\Notifications\Premium;
 
+use App\Enums\ProfileSection;
 use App\Models\User;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -50,7 +51,7 @@ class Unpaid extends Notification
                 __('Premium access is suspended until the invoice is paid.'),
                 __('Please update your payment method to continue enjoying Premium features.'),
             ])
-            ->action(__('Update payment information'), $notifiable->billingPortalUrl(route('user.edit')))
+            ->action(__('Update payment information'), $notifiable->billingPortalUrl(route('profile.edit', ['section' => ProfileSection::SUBSCRIPTION])))
             ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 

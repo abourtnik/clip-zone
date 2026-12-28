@@ -21,6 +21,6 @@ class RegistrationController
 
         Auth::login($user, true);
 
-        return redirect()->route('user.edit');
+        return redirect()->route('profile.edit');
     }
 }

@@ -29,7 +29,7 @@ class OAuthController
     public function callback(string $service): RedirectResponse
     {
         $route = match (Auth::check()) {
-            true => 'user.edit',
+            true => 'profile.edit',
             false => 'login'
         };
 
@@ -54,7 +54,7 @@ class OAuthController
         ]);
 
         return redirect()
-            ->route('user.edit', ['section' => ProfileSection::SOCIALS])
+            ->route('profile.edit', ['section' => ProfileSection::SOCIALS])
             ->with(['status' => __('Your account has been successfully unlinked from :service', ['service' => Str::ucfirst($service)])]);
     }
 
@@ -68,7 +68,7 @@ class OAuthController
 
         if ($user) {
             return redirect()
-                ->route('user.edit', ['section' => ProfileSection::SOCIALS])
+                ->route('profile.edit', ['section' => ProfileSection::SOCIALS])
                 ->with(['error' => __('This :service account is already linked to another user', ['service' => Str::ucfirst($service)])]);
         }
 
@@ -77,7 +77,7 @@ class OAuthController
         ]);
 
         return redirect()
-            ->route('user.edit', ['section' => ProfileSection::SOCIALS])
+            ->route('profile.edit', ['section' => ProfileSection::SOCIALS])
             ->with(['status' => __('Your account has been successfully linked to :service', ['service' => Str::ucfirst($service)])]);
     }
 
@@ -96,7 +96,7 @@ class OAuthController
 
         Auth::login($user, true);
 
-        return redirect()->intended(route('user.index'));
+        return redirect()->intended(route('profile.index'));
     }
 
     private function createUser(string $serviceId, SocialUser $socialUser): User

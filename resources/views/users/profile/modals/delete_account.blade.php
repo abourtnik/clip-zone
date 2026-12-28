@@ -1,7 +1,7 @@
 <div class="modal fade" tabindex="-1" id="delete_account" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <form method="POST" action="{{ route('user.delete') }}">
+            <form method="POST" action="{{ route('profile.delete') }}">
                 <div class="modal-header">
                     <h5 class="modal-title">{{ __('Permanently delete your account ?') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

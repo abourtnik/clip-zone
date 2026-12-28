@@ -20,6 +20,8 @@ class BladeServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Blade::if('premium', fn () => auth()->user()?->is_premium ?? false);
+
         Blade::directive('size', function ($expression) {
             $sizeVar = trim(explode(',', $expression)[0]);
 

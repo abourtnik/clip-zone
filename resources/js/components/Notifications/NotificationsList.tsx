@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'preact/hooks';
 import Notification from "@/components/Notifications/Notification";
-import {InfiniteData, QueryClient, QueryClientProvider, useQueryClient} from "@tanstack/react-query";
+import {InfiniteData, useQueryClient} from "@tanstack/react-query";
 import {getNotifications, readAllNotifications} from "@/api/clipzone";
 import {Offcanvas} from 'react-bootstrap';
 import {Fragment} from "preact";
@@ -11,13 +11,13 @@ import {Button, ApiError, Loader} from "@/components/Commons";
 import {useTranslation} from "react-i18next";
 
 type Props = {
-    count : string
+    count : number
 }
 
-const Main = ({count} : Props) => {
+export function NotificationsList ({count}: Props){
 
     const [open, setOpen] = useState<boolean>(false);
-    const [unread, setUnread] = useState<number>(parseInt(count));
+    const [unread, setUnread] = useState<number>(count);
 
     const { t } = useTranslation();
 
@@ -145,22 +145,5 @@ const Main = ({count} : Props) => {
                 </div>
             </Offcanvas>
         </>
-    )
-}
-
-export function NotificationsList(props : Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
     )
 }

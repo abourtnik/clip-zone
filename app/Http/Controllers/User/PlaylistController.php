@@ -47,7 +47,7 @@ class PlaylistController extends Controller
     {
         $storePlaylistAction->execute($request);
 
-        return redirect()->route('user.playlists.index');
+        return redirect()->route('profile.playlists.index');
     }
 
     public function edit(Playlist $playlist): View|RedirectResponse
@@ -64,17 +64,17 @@ class PlaylistController extends Controller
         $updatePlaylistAction->execute($request, $playlist);
 
         if ($request->string('action')->is('save')) {
-            return redirect(route('user.playlists.edit', $playlist));
+            return redirect(route('profile.playlists.edit', $playlist));
         }
 
-        return redirect()->route('user.playlists.index');
+        return redirect()->route('profile.playlists.index');
     }
 
     public function destroy(Playlist $playlist): RedirectResponse
     {
         $playlist->delete();
 
-        return redirect()->route('user.playlists.index');
+        return redirect()->route('profile.playlists.index');
     }
 
     public function favorite(Playlist $playlist): Response

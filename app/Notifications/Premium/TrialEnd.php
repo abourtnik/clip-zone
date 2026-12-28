@@ -38,7 +38,7 @@ class TrialEnd extends Notification
                 ]),
                 __('If you would like to cancel your subscription, please click on the followed link.'),
             ])
-            ->action(__('Manage your subscription'), route('user.edit'))
+            ->action(__('Manage your subscription'), route('profile.edit'))
             ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

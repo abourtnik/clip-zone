@@ -57,7 +57,7 @@ class VideoBanned extends Notification
             'message' => __('Your video « :title » was banned.', [
                 'title' => $this->video->title,
             ]),
-            'url' => route('user.videos.index'),
+            'url' => route('profile.videos.index'),
             'created_at' => now(),
             'is_read' => false,
         ];

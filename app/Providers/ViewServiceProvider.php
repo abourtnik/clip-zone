@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\View\Composers\FilterComposer;
 use App\View\Composers\HeaderComposer;
-use App\View\Composers\SidebarComposer;
 use App\View\Composers\UploadComposer;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -26,9 +25,7 @@ class ViewServiceProvider extends ServiceProvider
     {
         View::composer('forms.fields.autocomplete', FilterComposer::class);
 
-        View::composer('layouts.menus.sidebars.front', SidebarComposer::class);
-
-        View::composer('layouts.menus.header', HeaderComposer::class);
+        View::composer('layouts.partials.header', HeaderComposer::class);
 
         View::composer('users.videos.modals.upload', UploadComposer::class);
     }

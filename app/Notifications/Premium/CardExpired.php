@@ -32,7 +32,7 @@ class CardExpired extends Notification
                 ]),
                 __('To keep your Premium access and avoid any interruption of your services, please enter your new card details by clicking the button above.'),
             ])
-            ->action(__('Update my card'), $notifiable->billingPortalUrl(route('user.edit')))
+            ->action(__('Update my card'), $notifiable->billingPortalUrl(route('profile.edit')))
             ->line(
                 new HtmlString(
                     __('Need help ? Contact our <a href=":support_url" class="text-decoration-none">Support</a>.', [

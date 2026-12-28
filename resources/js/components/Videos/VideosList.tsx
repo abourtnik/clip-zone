@@ -1,7 +1,6 @@
 import {Fragment} from "preact";
 import {Video} from "./Video";
 import {VideoSkeleton} from "@/components/Skeletons/VideoSkeleton";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {getVideos} from '@/api/clipzone'
 import {useCursorQuery} from "@/hooks";
 import {ApiError} from "@/components/Commons";
@@ -10,7 +9,7 @@ type Props = {
     url: string,
 }
 
-function Main ({url} : Props) {
+export function VideosList ({url} : Props) {
 
     const {
         data: videos,
@@ -57,23 +56,5 @@ function Main ({url} : Props) {
                 {hasNextPage && <span ref={ref}></span>}
             </div>
         </>
-    )
-}
-
-export function VideosList(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }

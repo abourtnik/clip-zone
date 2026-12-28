@@ -70,7 +70,7 @@ class UserController
     {
         Auth::user()->impersonate($user);
 
-        return redirect()->route('user.index');
+        return redirect()->route('profile.index');
     }
 
     public function delete(User $user): RedirectResponse

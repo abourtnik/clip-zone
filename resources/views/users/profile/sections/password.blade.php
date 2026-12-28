@@ -5,7 +5,7 @@
     </div>
     <div class="col-12">
         <div class="card shadow-soft my-3">
-            <form action="{{ route('user.update.password') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('profile.update.password') }}" method="POST" enctype="multipart/form-data">
                 <div class="card-body">
                     @csrf
                     <div class="row">

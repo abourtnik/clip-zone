@@ -13,7 +13,7 @@
             <span style="position: absolute; inset: 0"></span>
         </a>
         @auth
-            <subscribe-button is-subscribe user="{{ $user->id }}" size="sm" class="position-relative mx-auto mb-2" />
+            <subscribe-button is-subscribed="true" user="{{ $user->id }}" size="sm" class="position-relative mx-auto mb-2" />
         @else
             <button
                 type="button"

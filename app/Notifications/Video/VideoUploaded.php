@@ -37,7 +37,7 @@ class VideoUploaded extends Notification
             'message' => __('Your video :title was successfully processed.', [
                 'title' => $this->video->title,
             ]),
-            'url' => $this->video->is_draft ? route('user.videos.create', $this->video) : route('user.videos.edit', $this->video),
+            'url' => $this->video->is_draft ? route('profile.videos.create', $this->video) : route('profile.videos.edit', $this->video),
             'created_at' => now(),
             'is_read' => false,
         ];

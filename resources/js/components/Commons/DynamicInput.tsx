@@ -1,5 +1,5 @@
 import {useState} from "preact/hooks";
-import {QueryClient, QueryClientProvider, useMutation} from "@tanstack/react-query";
+import {useMutation} from "@tanstack/react-query";
 import {input} from "@/api/clipzone";
 import {clsx} from "clsx";
 import type { TargetedEvent, InputHTMLAttributes } from "preact"
@@ -12,7 +12,7 @@ type Props = {
 
 type Data = { [key: string]: string };
 
-function Main ({value, name, url, ...props} : Props) {
+export function DynamicInput ({value, name, url, ...props} : Props) {
 
     const [edit, setEdit] = useState<boolean>(false);
     const [val, setVal] = useState<string>(value);
@@ -79,22 +79,5 @@ function Main ({value, name, url, ...props} : Props) {
                 </div>
             }
         </form>
-    )
-}
-
-export function DynamicInput(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
     )
 }

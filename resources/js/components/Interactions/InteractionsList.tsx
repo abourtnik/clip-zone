@@ -1,7 +1,7 @@
 import { useState, useEffect} from 'preact/hooks';
 import {useInView} from "react-intersection-observer";
 import {Subscribe} from "@/components/Actions";
-import {QueryClient, QueryClientProvider, useInfiniteQuery} from "@tanstack/react-query";
+import {useInfiniteQuery} from "@tanstack/react-query";
 import {getInteractions} from "@/api/clipzone";
 import {Fragment} from "preact";
 import {InteractionSkeleton} from "@/components/Skeletons/InteractionSkeleton";
@@ -16,7 +16,7 @@ type Props = {
     target: number
 }
 
-function Main ({target} : Props) {
+export function InteractionList ({target} : Props) {
 
     const [filter, setFilter] = useState<InteractionsFilters>('all');
     const [search, setSearch] = useState<string>('');
@@ -107,23 +107,6 @@ function Main ({target} : Props) {
             </div>
         </div>
     );
-}
-
-export function InteractionList(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
-    )
 }
 
 function Interaction ({interaction} : {interaction: InteractionType}) {

@@ -1,7 +1,6 @@
 import {useState, useRef} from 'preact/hooks';
 import {useTranslation} from "react-i18next";
 import clsx from 'clsx';
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {useSearchQuery, useClickOutside, useKeyboardNavigate} from "@/hooks";
 import {search} from "@/api/clipzone";
 import {SearchUserType, SearchVideoType} from "@/types";
@@ -10,11 +9,10 @@ import {Loader} from "@/components/Commons";
 import {ResultVideo, ResultUser} from "@/components/Search"
 
 type Props = {
-    query?: string,
     responsive?: boolean
 }
 
-function Main ({responsive = true} : Props) {
+export function SearchBar ({responsive = false} : Props) {
 
     const { t } = useTranslation();
 
@@ -128,23 +126,5 @@ function ResultItem ({result, isSelected} : ResultItemProps) {
                 <Component result={result}/>
             </a>
         </li>
-    )
-}
-
-
-export function SearchBar(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }

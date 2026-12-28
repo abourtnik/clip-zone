@@ -1,6 +1,5 @@
 import {useState, useRef} from 'preact/hooks';
 import {useSearchQuery, useClickOutside, useKeyboardNavigate} from "@/hooks";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {searchModel} from "@/api/clipzone";
 import type { TargetedEvent } from "preact"
 import {useTranslation} from "react-i18next";
@@ -14,7 +13,7 @@ type Props = {
     value: string | null,
 }
 
-function Main ({endpoint, name, label = null, value = null} : Props) {
+export function SearchModel ({endpoint, name, label = null, value = null} : Props) {
 
     const defaultValue: { value: string, label: string} | null = value ? JSON.parse(value) : null;
 
@@ -101,23 +100,6 @@ function Main ({endpoint, name, label = null, value = null} : Props) {
             <input type="hidden" name={name} ref={finalInput} defaultValue={defaultValue?.value}/>
         </div>
 
-    )
-}
-
-export function SearchModel(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }
 

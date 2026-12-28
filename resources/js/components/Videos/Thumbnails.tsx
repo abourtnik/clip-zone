@@ -1,4 +1,4 @@
-import {QueryClient, QueryClientProvider, useQuery, useQueryClient} from "@tanstack/react-query";
+import {useQuery, useQueryClient} from "@tanstack/react-query";
 import {getThumbnails} from "@/api/clipzone";
 import {ApiError} from "@/components/Commons";
 import {ThumbnailType, ThumbnailStatus} from "@/types";
@@ -14,9 +14,7 @@ import { create } from 'zustand'
 import {combine} from "zustand/middleware";
 import {useTranslation} from "react-i18next";
 
-type Props = {
-    video: string
-}
+type Props = { video: string }
 
 const useSelectedStore = create(
     combine({selected: undefined as undefined | number}, (set) => ({
@@ -24,7 +22,7 @@ const useSelectedStore = create(
     })),
 );
 
-function Main ({video} : Props) {
+export function Thumbnails ({video} : Props) {
 
     const {
         data: thumbnails,
@@ -286,21 +284,3 @@ const Thumbnail = memo(({thumbnail} : {thumbnail: ThumbnailType}) => {
         </div>
     )
 });
-
-export function Thumbnails (props : Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-                refetchOnWindowFocus: false
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
-    )
-}

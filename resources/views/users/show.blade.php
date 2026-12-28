@@ -1,3 +1,4 @@
+@use('App\Enums\ProfileSection')
 @use('App\Models\Video')
 
 @extends('layouts.default')
@@ -5,9 +6,6 @@
 @section('title', $user->username)
 @section('description', Str::limit($user->description, 155))
 @section('image', asset($user->avatar_url))
-
-@section('class', 'px-0')
-@section('style', 'margin-top: 0 !important')
 
 @section('content')
     <div class="position-relative" x-data="{ upload: false }" @mouseover="upload = true" @mouseleave="upload = false">
@@ -27,7 +25,7 @@
         @endif
         @if (Auth::user()?->is($user))
             <a
-                href="{{ route('user.edit') }}"
+                href="{{ route('profile.edit', ['section' => ProfileSection::CHANNEL]) }}"
                 x-show.important="upload"
                 x-transition.duration.500ms
                 class="position-absolute dot bg-primary rounded-circle border-info bg-opacity-75 text-decoration-none fw-bold d-flex align-items-center justify-content-center top-0 right-0 me-2 mt-2 border border-1 text-white"
@@ -56,7 +54,7 @@
                                 />
                                 @if (Auth::user()?->is($user))
                                     <a
-                                        href="{{ route('user.edit') }}"
+                                        href="{{ route('profile.edit') }}"
                                         x-show.important="upload"
                                         x-transition.duration.500ms
                                         x-transition.scale
@@ -79,7 +77,7 @@
                     </div>
                     @if (Auth::check() && Auth::user()->isNot($user))
                         <subscribe-button
-                            @if (! $is_subscribed) is-subscribe @endif
+                            is-subscribed="{{$is_subscribed}}"
                             user="{{ $user->id }}"
                         ></subscribe-button>
                     @elseif (! Auth::check())
@@ -99,11 +97,11 @@
                     @else
                         <div class="d-flex justify-content-center flex-wrap gap-2">
                             <a
-                                href="{{ route('user.edit') }}"
+                                href="{{ route('profile.edit', ['section' => ProfileSection::CHANNEL]) }}"
                                 class="btn btn-primary btn-sm"
                             >{{ __('Customize channel') }}</a>
                             <a
-                                href="{{ route('user.videos.index') }}"
+                                href="{{ route('profile.videos.index') }}"
                                 class="btn btn-primary btn-sm"
                             >{{ __('Manage videos') }}</a>
                         </div>
@@ -176,7 +174,7 @@
                             <div class="row mx-0 mt-4 flex-row">
                                 <div class="col-xl-7 col-xxl-5 col-12 px-0">
                                     <div class="ratio ratio-16x9">
-                                        <video-player video_uuid="{{ $user->pinned_video->uuid }}" />
+                                        <video-player video_uuid="{{ $user->pinned_video->uuid }}"/>
                                     </div>
                                 </div>
                                 <div class="col-xl-5 col-xxl-7 m-xl-0 col-12 mt-3">
@@ -185,7 +183,8 @@
                                         class="text-decoration-none fw-bold text-black"
                                     >{{ $user->pinned_video->title }}</a>
                                     <div class="text-muted my-2 text-sm">
-                                        {{ trans_choice('views', $user->pinned_video->views) }} • {{ $user->pinned_video->created_at->diffForHumans() }}
+                                        {{ trans_choice('views', $user->pinned_video->views) }}
+                                        • {{ $user->pinned_video->created_at->diffForHumans() }}
                                     </div>
                                     <div class="text-sm">
                                         <p class="mb-0">{!! nl2br($user->pinned_video->short_description) !!}</p>
@@ -198,7 +197,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <hr />
+                            <hr/>
                         @endif
                         @if ($user->videos->isNotEmpty())
                             <div class="d-flex align-items-center my-4 gap-3">
@@ -211,14 +210,15 @@
                                     {{ __('See All') }}
                                 </button>
                             </div>
-                            <div class="row gx-3 gy-3 gy-sm-4 row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-4">
+                            <div
+                                class="row gx-3 gy-3 gy-sm-4 row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-4">
                                 @foreach ($user->videos as $video)
                                     @include('videos.card', ['video' => $video])
                                 @endforeach
                             </div>
                         @endif
                         @if ($user->playlists->isNotEmpty())
-                            <hr />
+                            <hr/>
                             @foreach ($user->playlists as $playlist)
                                 <div class="my-4">
                                     <div class="d-flex align-items-center mb-1 gap-3">
@@ -233,19 +233,20 @@
                                     </div>
                                     <p class="text-muted mb-0 text-sm">{{ Str::limit($playlist->description, 200) }}</p>
                                 </div>
-                                <div class="row gx-3 gy-3 gy-sm-4 row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-4">
+                                <div
+                                    class="row gx-3 gy-3 gy-sm-4 row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-4">
                                     @foreach ($playlist->videos as $video)
                                         @include('videos.card', ['video' => $video])
                                     @endforeach
                                 </div>
-                                <hr />
+                                <hr/>
                             @endforeach
                         @endif
                     @endif
                 </div>
                 <div class="tab-pane" id="videos" role="tabpanel" aria-labelledby="videos-tab">
                     @if ($user->videos->isNotEmpty())
-                        <user-videos user="{{ $user->id }}" />
+                        <user-videos user="{{ $user->id }}"/>
                     @else
                         <div class="alert alert-primary mt-4">{{ __('This channel has no videos') }}</div>
                     @endif
@@ -264,7 +265,7 @@
                         <div class="col-xl-8 mb-xl-0 mb-4">
                             <div class="card card-body">
                                 <h6 class="card-title text-primary">{{ __('Description') }}</h6>
-                                <hr />
+                                <hr/>
                                 <x-expand-item max="1000"> {!! nl2br(e($user->description)) !!} </x-expand-item>
                             </div>
                         </div>
@@ -304,7 +305,8 @@
                                                 ></report-button>
                                             @else
                                                 @if ($user->reportByAuthUser)
-                                                    <div class="rounded-4 d-flex alert alert-secondary align-items-center mb-0 gap-2 px-3 py-2 text-sm">
+                                                    <div
+                                                        class="rounded-4 d-flex alert alert-secondary align-items-center mb-0 gap-2 px-3 py-2 text-sm">
                                                         <i class="fa-regular fa-flag"></i>
                                                         <span>{{ __('Reported') }} {{ $user->reportByAuthUser->created_at->diffForHumans() }}</span>
                                                     </div>

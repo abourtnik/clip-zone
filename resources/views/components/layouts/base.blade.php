@@ -1,11 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light" class="h-100 w-100">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
 <head>
     <meta charset="utf-8" />
-    <title>
-        @yield('title')
-        | {{ config('app.name') }}
-    </title>
+    <title>@yield('title')| {{ config('app.name') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="@yield('description')" />
     <meta name="language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
@@ -32,34 +29,18 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
-    @if ($showStatistics)
-        <script
-            defer
-            src="https://cloud.umami.is/script.js"
-            data-website-id="ac30e175-0d0d-40bb-b6bb-cb20c56b856a"
-        ></script>
-    @endif
-
-    @if ($showAds)
-        <script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3386885268137177"
-            crossorigin="anonymous"
-        ></script>
-    @endif
+    {{ $scripts ?? '' }}
 
     @vite(['resources/js/app.ts'])
 </head>
-<body class="tw:bg-gray-100! tw:dark:bg-dark-50! h-100 w-100">
-    <main class="position-relative h-100 overflow-auto">
-        @include('layouts.menus.header')
-        <div class="d-flex">
-            @include('layouts.menus.sidebars.'.$sidebar, ['type' => $type])
-            <div id="main-container" class="container-fluid my-3 @yield('class')" style="@yield('style')">
-                {{ $slot }}
-                @yield('content')
-            </div>
-        </div>
+<body class="d-flex flex-column overflow-hidden tw:h-dvh">
+    @include('layouts.partials.header')
+    <div class="d-flex tw:flex-1 tw:min-h-0">
+        {{ $sidebar ?? '' }}
+        <main {{ $attributes->class('flex-grow-1 p-0 tw:min-w-0 overflow-y-auto tw:bg-gray-100 tw:dark:bg-dark-50!')}}>
+            {{ $slot }}
+            @yield('content')
+        </main>
         <div class="toast-container position-fixed end-0 pe-4" style="top: 68px">
             <div
                 id="toast"
@@ -87,12 +68,11 @@
             </div>
         </div>
         @includeWhen(Auth::check(), 'users.videos.modals.upload')
-        @includeWhen(Auth::check(), 'layouts.menus.account')
-    </main>
+        @includeWhen(Auth::check(), 'layouts.partials.account')
+    </div>
     <script type="text/javascript">
-        window.USER = {!! Auth::check() ? Auth::user()->json  : 'null' !!};
-        window.LANG = '{{app()->getLocale()}}';
-
+        window.USER = @json(Auth::user()?->json);
+        window.LANG = @json(app()->getLocale());
         @if (Auth::check())
             document.addEventListener("DOMContentLoaded", function(event) {
                 window.PRIVATE_CHANNEL = window.Echo.private(`App.Models.User.${window.USER.id}`);

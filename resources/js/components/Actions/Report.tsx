@@ -5,7 +5,6 @@ import {useErrorMutation} from "@/hooks";
 import {report} from "@/api/clipzone";
 import {Button} from "@/components/Commons";
 import {Fragment} from "preact";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {useTranslation} from "react-i18next";
 import {enumToArray} from "@/functions/string";
 
@@ -16,7 +15,7 @@ type Props = {
     id: string | number,
 }
 
-export function Main ({buttonClass, reportedClass, type, id} : Props)  {
+export function Report ({buttonClass, reportedClass, type, id} : Props)  {
 
     const [open, setOpen] = useState<boolean>(false);
     const [count, setCount] = useState<number>(0);
@@ -132,22 +131,5 @@ export function Main ({buttonClass, reportedClass, type, id} : Props)  {
                 </Modal.Footer>
             </Modal>
         </>
-    )
-}
-
-export function Report(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props}/>
-        </QueryClientProvider>
     )
 }

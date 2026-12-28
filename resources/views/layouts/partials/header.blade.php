@@ -8,7 +8,9 @@
                 class="navbar-toggler"
                 type="button"
                 data-bs-toggle="offcanvas"
-                data-bs-target="#responsive-sidebar"
+                data-bs-target="#sidebar"
+                aria-controls="sidebar"
+                aria-label="Menu"
             >
                 <span class="navbar-toggler-icon" style="width: 1.2em; height: 1.2em"></span>
             </button>
@@ -22,7 +24,7 @@
                 @endif
             </a>
         </div>
-        <search-bar class="col-6 col-lg-5 d-none d-lg-block" responsive></search-bar>
+        <search-bar class="col-6 col-lg-5 d-none d-lg-block"></search-bar>
         <ul
             @class(['navbar-nav flex-row d-flex align-items-center', 'gap-1' => Auth::guest(), 'gap-4' => Auth::check()])
             href="{{ route('pages.home') }}"
@@ -83,6 +85,6 @@
         <button @click="search = false" class="nav-link d-flex align-items-center bg-transparent">
             <i class="fa-solid fa-arrow-left"></i>
         </button>
-        <search-bar class="w-100"></search-bar>
+        <search-bar class="w-100" responsive="true"></search-bar>
     </div>
 </nav>

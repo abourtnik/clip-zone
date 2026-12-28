@@ -3,7 +3,7 @@ import {useSearchQuery} from "@/hooks";
 import {getPlaylistVideos, searchVideos} from "@/api/clipzone";
 import { ReactSortable } from "react-sortablejs/src/index";
 import moment from "moment";
-import {InfiniteData, QueryClient, QueryClientProvider, useInfiniteQuery, useQueryClient} from "@tanstack/react-query";
+import {InfiniteData, useInfiniteQuery, useQueryClient} from "@tanstack/react-query";
 import {Paginator, VideoType} from "@/types";
 import {OverlayTrigger, Tooltip} from "react-bootstrap";
 import {createContext, Fragment} from "preact";
@@ -20,7 +20,7 @@ type Props = {
 
 export const PlaylistContext = createContext<{uuid?: string}>({});
 
-export function Main({uuid} : Props) {
+export function Playlist({uuid} : Props) {
 
     const { ref, inView} = useInView();
 
@@ -345,22 +345,5 @@ function Search() {
                 }
             </div>
         </div>
-    )
-}
-
-export function Playlist(props: Props) {
-
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                retry: false,
-            }
-        }
-    });
-
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }

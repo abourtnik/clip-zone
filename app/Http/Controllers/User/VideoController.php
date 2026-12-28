@@ -49,7 +49,7 @@ class VideoController extends Controller
         $video->refresh();
 
         if (!$video->is_draft) {
-            return redirect()->route('user.videos.edit', $video);
+            return redirect()->route('profile.videos.edit', $video);
         }
 
         return view('users.videos.create', [
@@ -65,7 +65,7 @@ class VideoController extends Controller
     {
         $storeVideoAction->execute($request, $video);
 
-        return redirect()->route('user.videos.index');
+        return redirect()->route('profile.videos.index');
     }
 
     public function show(Video $video): View
@@ -84,7 +84,7 @@ class VideoController extends Controller
     public function edit(Video $video): View|RedirectResponse
     {
         if ($video->is_draft) {
-            return redirect()->route('user.videos.create', $video);
+            return redirect()->route('profile.videos.create', $video);
         }
 
         return view('users.videos.edit', [
@@ -107,10 +107,10 @@ class VideoController extends Controller
         $updateVideoAction->execute($request, $video);
 
         if ($request->string('action')->is('save')) {
-            return redirect(route('user.videos.edit', $video));
+            return redirect(route('profile.videos.edit', $video));
         }
 
-        return redirect()->route('user.videos.index');
+        return redirect()->route('profile.videos.index');
     }
 
     public function destroy(Video $video, DeleteVideoAction $deleteVideoAction): RedirectResponse
@@ -149,7 +149,7 @@ class VideoController extends Controller
         $videos->each(fn (Video $video) => $deleteVideoAction->execute($video));
 
         return redirect()
-            ->route('user.videos.index')
+            ->route('profile.videos.index')
             ->withSuccess(trans_choice('videos', $count).' deleted with success');
     }
 }

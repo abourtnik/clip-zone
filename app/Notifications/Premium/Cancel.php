@@ -32,7 +32,7 @@ class Cancel extends Notification
                 ]),
                 __('If you change your mind, you can easily renew your subscription.'),
             ])
-            ->action(__('Renew my subscription'), route('user.edit'))
+            ->action(__('Renew my subscription'), route('profile.edit'))
             ->salutation(__('Regards :app,', ['app' => config('app.name')]));
     }
 }

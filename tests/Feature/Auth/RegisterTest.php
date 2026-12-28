@@ -33,7 +33,7 @@ class RegisterTest extends TestCase
                 'password_confirmation' => 'aaaaaaaa',
                 'cgu' => true,
             ])
-            ->assertRedirectToRoute('user.edit');
+            ->assertRedirectToRoute('profile.edit');
 
         $this->assertDatabaseCount('users', 1);
 

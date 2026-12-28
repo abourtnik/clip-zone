@@ -20,7 +20,7 @@
     @endif
     <div x-data="{status: @js((int) old('status', $video->status->value)), isScheduled: @js(VideoStatus::SCHEDULED->value)}">
         <form
-            action="{{ route('user.videos.store', $video) }}"
+            action="{{ route('profile.videos.store', $video) }}"
             method="POST"
             enctype="multipart/form-data"
             id="form-video"
@@ -345,7 +345,7 @@
             </div>
         </div>
         <div class="d-flex justify-content-between mt-3">
-            <a href="{{ route('user.videos.index') }}" class="btn btn-primary"> {{ __('Complete Later') }} </a>
+            <a href="{{ route('profile.videos.index') }}" class="btn btn-primary"> {{ __('Complete Later') }} </a>
             <div class="d-flex gap-2">
                 <button
                     type="submit"

@@ -1,11 +1,9 @@
-<div
-    @class(['offcanvas offcanvas-start fixed overflow-auto', 'show_sidebar' => $show_sidebar])
-    id="responsive-sidebar"
+<aside
+    @class(['offcanvas-start flex-shrink-0 overflow-y-auto overflow-x-hidden border-end tw:w-[260px] tw:[--bs-offcanvas-width:300px]!', 'offcanvas-md' => $show_sidebar, 'offcanvas' => !$show_sidebar])
+    id="sidebar"
     data-bs-keyboard="false"
     data-bs-backdrop="true"
     data-bs-scroll="true"
-    aria-modal="true"
-    role="dialog"
 >
     <div @class(['offcanvas-header d-flex align-items-center bg-light border py-2', 'd-md-none' => $show_sidebar, 'd-flex gap-2' => Auth::user()?->is_premium, 'justify-content-between' => ! Auth::user()?->is_premium])>
         <a
@@ -13,9 +11,9 @@
             @class(['offcanvas-title text-danger fw-bold text-decoration-none d-flex gap-2', 'h6' => Auth::user()?->is_premium, 'h5' => ! Auth::user()?->is_premium])
         >
             <span>{{ config('app.name') }}</span>
-            @if (Auth::user()?->is_premium)
+            @premium
                 <span class="text-warning">Premium</span>
-            @endif
+            @endpremium
         </a>
         <div class="d-flex align-items-center gap-2">
             @auth()
@@ -28,26 +26,24 @@
                     <span>{{ __('Upload') }}</span>
                 </button>
             @endauth
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
         </div>
     </div>
-    <div class="offcanvas-body px-0 py-0">
-        <nav class="flex-column d-flex h-100 flex-shrink-0 overflow-auto bg-white">
-            @foreach (config('menu.front.top') as $submenu)
-                @unless ($loop->index === 1 && ! Auth::check())
-                    <ul class="nav nav-pills flex-column text-center">
-                        @foreach ($submenu as $menu)
-                            <x-sidebar-item
-                                route="{{ route($menu['route'], $menu['params'] ?? []) }}"
-                                newTab="{{ $menu['new_tab'] ?? false }}"
-                            >
-                                <i style="width: 24px" class="fa-solid fa-{{ $menu['icon'] }}"></i>
-                                <span class="text-sm">{{ __($menu['title']) }}</span>
-                            </x-sidebar-item>
-                        @endforeach
-                    </ul>
-                    <hr class="w-90" />
-                @endunless
+    <div class="offcanvas-body d-block p-0 overflow-x-hidden">
+        <nav class="d-flex flex-column w-100 bg-white text-break">
+            @foreach ($menu->visibleGroups() as $group)
+                <ul class="nav nav-pills flex-column text-center">
+                    @foreach ($group->visibleItems() as $item)
+                        <x-sidebars.item
+                            route="{{ $item->url }}"
+                            newTab="{{ $item->newTab }}"
+                        >
+                            <i style="width: 24px" class="{{ $item->icon() }}"></i>
+                            <span class="text-sm">{{ $item->title() }}</span>
+                        </x-sidebars.item>
+                    @endforeach
+                </ul>
+                <hr class="w-90" />
             @endforeach
             @if (Auth::check() && $favorite_playlists->count())
                 <div class="d-flex align-items-center justify-content-between mb-2 ps-3 pe-2 text-sm">
@@ -55,23 +51,25 @@
                     <a
                         class="text-decoration-none text-primary"
                         href="{{ route('playlist.manage') }}"
-                    >{{ __('See') }}</a>
+                    >
+                        {{ __('See') }}
+                    </a>
                 </div>
                 <ul class="nav nav-pills flex-column text-center" x-data="{ open: false }">
                     @foreach ($favorite_playlists->slice(0, 7) as $playlist)
-                        <x-sidebar-item route="{{ $playlist->route }}" class="justify-content-between">
+                        <x-sidebars.item route="{{ $playlist->route }}" class="justify-content-between">
                             <div class="d-flex align-items-center gap-4">
                                 <i class="fa-solid fa-list"></i>
                                 <span class="text-sm text-nowrap">{{ Str::limit($playlist->title, 20) }}</span>
                             </div>
-                        </x-sidebar-item>
+                        </x-sidebars.item>
                     @endforeach
                     @if ($favorite_playlists->count() > 7)
                         <li class="nav-item">
                             <button @click="open = true"
-                                class="nav-link text-primary fw-bold rounded-0 d-flex align-items-center w-100 gap-4"
-                                x-show.important="! open"
-                                role="button"
+                                    class="nav-link text-primary fw-bold rounded-0 d-flex align-items-center w-100 gap-4"
+                                    x-show.important="! open"
+                                    role="button"
                             >
                                 <i class="fa-solid fa-chevron-down"></i>
                                 <small>{{ __('Show'). ' ' .trans_choice('elements', $favorite_playlists->count() - 7) }}</small>
@@ -79,10 +77,10 @@
                         </li>
                         <div x-show="open">
                             @foreach ($favorite_playlists->slice(7) as $playlist)
-                                <x-sidebar-item route="{{ $playlist->route }}" class="justify-content-between">
+                                <x-sidebars.item route="{{ $playlist->route }}" class="justify-content-between">
                                     <i class="fa-solid fa-list"></i>
                                     <span class="text-sm text-nowrap">{{ Str::limit($playlist->title, 20) }}</span>
-                                </x-sidebar-item>
+                                </x-sidebars.item>
                             @endforeach
                             <li class="nav-item">
                                 <button
@@ -105,11 +103,13 @@
                     <a
                         class="text-decoration-none text-primary"
                         href="{{ route('subscription.manage') }}"
-                    >{{ __('See') }}</a>
+                    >
+                        {{ __('See') }}
+                    </a>
                 </div>
                 <ul class="nav nav-pills flex-column text-center" x-data="{ open: false }">
                     @foreach ($subscriptions->slice(0, 7) as $user)
-                        <x-sidebar-item route="{{ $user->route }}" class="justify-content-between">
+                        <x-sidebars.item route="{{ $user->route }}" class="justify-content-between">
                             <div class="d-flex align-items-center gap-3">
                                 <img
                                     style="width: 24px"
@@ -122,14 +122,14 @@
                             @if ($user->has_new_video)
                                 <span class="bg-primary rounded-circle" style="width: 8px; height: 8px"></span>
                             @endif
-                        </x-sidebar-item>
+                        </x-sidebars.item>
                     @endforeach
                     @if ($subscriptions->count() > 7)
                         <li class="nav-item">
                             <button @click="open = true"
-                                class="nav-link text-primary fw-bold rounded-0 d-flex align-items-center w-100 gap-4"
-                                x-show.important="! open"
-                                role="button"
+                                    class="nav-link text-primary fw-bold rounded-0 d-flex align-items-center w-100 gap-4"
+                                    x-show.important="! open"
+                                    role="button"
                             >
                                 <i class="fa-solid fa-chevron-down"></i>
                                 <small>{{ __('Show'). ' ' .trans_choice('elements', $subscriptions->count() - 7) }}</small>
@@ -137,7 +137,7 @@
                         </li>
                         <div x-show="open">
                             @foreach ($subscriptions->slice(7) as $user)
-                                <x-sidebar-item route="{{ $user->route }}" class="justify-content-between">
+                                <x-sidebars.item route="{{ $user->route }}" class="justify-content-between">
                                     <div class="d-flex align-items-center gap-3">
                                         <img
                                             style="width: 24px"
@@ -150,7 +150,7 @@
                                     @if ($user->new_videos)
                                         <span class="bg-primary rounded-circle" style="width: 8px; height: 8px"></span>
                                     @endif
-                                </x-sidebar-item>
+                                </x-sidebars.item>
                             @endforeach
                             <li class="nav-item">
                                 <button
@@ -164,38 +164,38 @@
                             </li>
                         </div>
                     @endif
-                    <x-sidebar-item route="{{ route('subscription.discover') }}">
+                    <x-sidebars.item route="{{ route('subscription.discover') }}">
                         <i style="width: 24px" class="fa-solid fa-user-plus"></i>
                         <span class="text-sm">{{ __('Discover channels') }}</span>
-                    </x-sidebar-item>
+                    </x-sidebars.item>
                 </ul>
             @else
                 <ul class="nav nav-pills flex-column text-center">
-                    <x-sidebar-item route="{{ route('subscription.discover') }}">
+                    <x-sidebars.item route="{{ route('subscription.discover') }}">
                         <i style="width: 24px" class="fa-solid fa-user-plus"></i>
                         <span class="text-sm">{{ __('Discover channels') }}</span>
-                    </x-sidebar-item>
+                    </x-sidebars.item>
                 </ul>
             @endif
             <hr class="w-90" />
             <div class="fw-bold mb-2 ps-3">{{ __('Explore') }}</div>
             <ul class="nav nav-pills flex-column mb-auto text-center">
                 @foreach ($categories as $category)
-                    <x-sidebar-item route="{{ route('pages.category', $category->slug) }}">
+                    <x-sidebars.item route="{{ route('pages.category', $category->slug) }}">
                         <i style="width: 24px" class="fa-solid fa-{{ $category->icon }}"></i>
                         <span class="text-sm">{{ __($category->title) }}</span>
-                    </x-sidebar-item>
+                    </x-sidebars.item>
                 @endforeach
             </ul>
-            @if (! Auth::user()?->is_premium)
+            @unlesspremium
                 <hr class="w-90" />
                 <ul class="nav nav-pills flex-column text-center">
-                    <x-sidebar-item route="{{ route('pages.premium') }}" class="fw-bold bg-warning" color="white">
+                    <x-sidebars.item route="{{ route('pages.premium') }}" class="fw-bold bg-warning" color="white">
                         <i style="width: 24px" class="fa-solid fa-star"></i>
                         <span class="text-sm">{{ config('app.name') }} Premium</span>
-                    </x-sidebar-item>
+                    </x-sidebars.item>
                 </ul>
-            @endif
+            @endpremium
             <hr class="w-90" />
             <div class="d-flex flex-column gap-3">
                 <div class="d-flex align-items-center justify-content-evenly gap-2">
@@ -221,7 +221,7 @@
             <hr class="w-90" />
             <div class="ps-3 pb-2">
                 <a class="text-muted fw-bold text-decoration-none text-sm" href="{{ route('pages.terms') }}"
-                    >{{ __('Terms of Service') }} •</a>
+                >{{ __('Terms of Service') }} •</a>
                 <a
                     class="text-muted fw-bold text-decoration-none text-sm"
                     href="{{ route('contact.show') }}"
@@ -270,4 +270,4 @@
             </div>
         </nav>
     </div>
-</div>
+</aside>

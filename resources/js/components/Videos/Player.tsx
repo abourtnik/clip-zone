@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "preact/hooks";
 import {SubtitleShowType} from "@/types";
 import {AUTOPLAY_NEXT_VIDEO_KEY, AUTOPLAY_VIDEO_KEY} from "@/components/Switchs";
 import {viewVideo, player} from "@/api/clipzone";
-import {QueryClient, QueryClientProvider, useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery} from "@tanstack/react-query";
 import {Ad} from "@/components/Videos/Ad";
 import {Loader, ApiError} from "@/components/Commons";
 import type { TargetedEvent } from "preact"
@@ -15,7 +15,7 @@ type Props = {
 
 const VIEW_COUNT_DURATION: number = 1;
 
-export function Main ({video_uuid, next_video} : Props) {
+export function Player ({video_uuid, next_video} : Props) {
 
     const videoElement = useRef<HTMLVideoElement>(null);
     const volume = JSON.parse(localStorage.getItem('volume') as string) || {value: 0.5, muted: false};
@@ -146,7 +146,7 @@ export function Main ({video_uuid, next_video} : Props) {
                             >
                                 <source src={video.file} type="video/mp4"/>
                                 {
-                                    video.subtitles.map((subtitle: SubtitleShowType) => (
+                                    isReady && video.subtitles.map((subtitle: SubtitleShowType) => (
                                         <track
                                             key={subtitle.id}
                                             label={subtitle.name}
@@ -168,21 +168,5 @@ export function Main ({video_uuid, next_video} : Props) {
                 </>
             }
         </>
-    )
-}
-
-const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            retry: false,
-        }
-    }
-});
-
-export function Player(props: Props) {
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Main {...props} />
-        </QueryClientProvider>
     )
 }
