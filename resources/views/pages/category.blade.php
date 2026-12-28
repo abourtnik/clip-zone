@@ -16,7 +16,7 @@
         <div class="position-absolute bg-dark bg-opacity-50 top-0 right-0 h-100 w-100"></div>
         <strong class="position-absolute end-0 bottom-0 z-1 p-2 text-white">{{ trans_choice('videos', $category->videos_count) }}</strong>
     </div>
-    <div class="container-fluid px-sm-3 mt-3 px-0">
+    <div class="container-fluid p-0 p-sm-3 mt-2 mt-sm-0">
         @if ($category->videos_count)
             <videos-area url="{{ route('categories.videos', $category) }}" />
         @else
