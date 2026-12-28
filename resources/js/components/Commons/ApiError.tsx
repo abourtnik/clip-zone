@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 type Props = {
-    refetch: Function;
+    refetch: () => void;
     error: Error;
 };
 

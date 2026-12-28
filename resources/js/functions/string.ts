@@ -1,11 +1,11 @@
 export function enumToArray(
-    enumObject: any,
+    enumObject: Record<string, string | number>,
 ): { value: number; label: string }[] {
     return Object.values(enumObject)
-        .filter((v) => typeof v === "number")
+        .filter((v): v is number => typeof v === "number")
         .map((value) => ({
             value,
-            label: humanize(enumObject[value]),
+            label: humanize(String(enumObject[value])),
         }));
 }
 

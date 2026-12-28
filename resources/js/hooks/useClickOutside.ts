@@ -3,11 +3,15 @@ import { RefObject } from "preact";
 
 export function useClickOutside(
     ref: RefObject<HTMLElement>,
-    callback: Function,
+    callback: () => void,
 ) {
     useEffect(() => {
-        const clickCallback = (e: any) => {
-            if (ref.current && !ref.current.contains(e.target)) {
+        const clickCallback = (e: MouseEvent) => {
+            if (
+                ref.current &&
+                e.target instanceof Node &&
+                !ref.current.contains(e.target)
+            ) {
                 callback();
             }
         };

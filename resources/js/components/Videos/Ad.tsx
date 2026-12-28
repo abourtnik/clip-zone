@@ -8,7 +8,6 @@ type Props = {
 const ADS_DURATION: number = 5;
 
 export function Ad({ setAds }: Props) {
-    const appEnv = import.meta.env.VITE_APP_ENV;
 
     const [counter, setCounter] = useState<number>(ADS_DURATION);
 

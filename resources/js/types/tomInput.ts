@@ -14,5 +14,5 @@ export interface TomInput extends HTMLElement {
 export type TomOption = {
     value: string;
     text: string;
-    [key: string]: any;
+    [key: string]: unknown;
 };

@@ -99,8 +99,12 @@ export function Thumbnails({ video }: Props) {
         if (selected !== undefined) {
             const poster = document
                 .getElementById("thumbnail-" + selected)
-                ?.getAttribute("src")!;
-            document.querySelector("video")?.setAttribute("poster", poster);
+                ?.getAttribute("src");
+            if (poster !== null && poster !== undefined) {
+                document
+                    .querySelector("video")
+                    ?.setAttribute("poster", poster);
+            }
         }
     }, [selected]);
 
