@@ -6,7 +6,7 @@
 @section('description', 'Unleash the full potential of your creative journey with our premium plan. 30 days trial • Then 5 € / month • Cancel anytime')
 
 @section('content')
-    <div class="row align-items-center">
+    <div class="row align-items-center p-3 mx-0">
         <div class="px-sm-4 col-12 px-3 py-4" x-data="{ plan: 1 }">
             @if (session('error'))
                 <div class="alert alert-danger">{!! session('error') !!}</div>

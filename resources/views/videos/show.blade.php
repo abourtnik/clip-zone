@@ -7,7 +7,7 @@
 @section('image', $video->thumbnail_url ?? '')
 
 @section('content')
-    <div class="row p-0 p-sm-4">
+    <div class="row mx-0 p-0 p-sm-4">
         <div class="col-lg-8 col-xl-8 col-xxl-9 px-lg-3 px-0">
             <div class="ratio ratio-16x9">
                 @if ($video->is_failed)
@@ -38,7 +38,7 @@
                     <video-player video_uuid="{{ $video->uuid }}" next_video="{{ $nextVideo?->route }}" />
                 @endif
             </div>
-            <div class="px-4 px-lg-0">
+            <div class="px-3 px-lg-0">
                 <div class="d-flex align-items-center mt-3 flex-wrap gap-3">
                     @if ($video->is_scheduled)
                         <div class="d-flex alert alert-warning align-items-center mb-0 gap-2 px-2 py-1">
@@ -344,7 +344,7 @@
         <hr class="d-block d-lg-none" />
         <div class="col-lg-4 col-xl-4 col-xxl-3 px-sm-3 px-lg-2 px-0">
             @if ($nextVideo)
-                <div class="d-flex align-items-center justify-content-between px-sm-0 flex-wrap gap-2 px-4">
+                <div class="d-flex align-items-center justify-content-between px-sm-0 flex-wrap gap-2 px-2">
                     <a
                         href="{{ $nextVideo->route }}"
                         class="btn btn-sm btn-primary d-flex align-items-center justify-content-center gap-2"
@@ -463,7 +463,7 @@
                 </div>
                 <hr />
             @endif
-            <div class="px-2 pt-0">
+            <div class="px-0 pt-0">
                 <x-ad />
                 @each('videos.card-secondary', $videos, 'video')
             </div>

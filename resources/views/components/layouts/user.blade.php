@@ -1,4 +1,4 @@
-<x-layouts.base class="p-4">
+<x-layouts.base class="p-3">
     <x-slot:sidebar>
         <x-sidebars.user-sidebar />
     </x-slot:sidebar>
