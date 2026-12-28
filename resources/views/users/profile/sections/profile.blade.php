@@ -47,9 +47,9 @@
                             >
                                 <img x-ref="image" class="img-fluid w-100" src="{{ $user->avatar_url }}" alt="Avatar" />
                                 <div
-                                    class="position-absolute start-50 z-2 w-100 text-center text-white"
-                                    :class="hover ? 'opacity-100 top-50' : 'opacity-0 top-75'"
-                                    style="transition: all 0.3s ease-in-out 0s; transform: translate(-50%, -50%)"
+                                    x-cloak
+                                    x-show="hover"
+                                    class="position-absolute start-50 top-50 z-2 w-100 text-center text-white tw:-translate-x-1/2 tw:-translate-y-1/2"
                                 >
                                     <div class="fw-bold">{{ __('Click to update avatar') }}</div>
                                 </div>
