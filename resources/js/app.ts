@@ -66,19 +66,28 @@ document
     .forEach((element) => {
         new TomSelect(element as TomInput, {
             render: {
-                option: function (data: TomOption, escape: (value: string) => string) {
+                option: function (
+                    data: TomOption,
+                    escape: (value: string) => string,
+                ) {
                     return (
                         '<div class="text-body">' + escape(data.text) + "</div>"
                     );
                 },
-                item: function (data: TomOption, escape: (value: string) => string) {
+                item: function (
+                    data: TomOption,
+                    escape: (value: string) => string,
+                ) {
                     return (
                         '<div class="bg-body-secondary text-body border border-1">' +
                         escape(data.text) +
                         "</div>"
                     );
                 },
-                no_results: function (data: TomOption, escape: (value: string) => string) {
+                no_results: function (
+                    data: TomOption,
+                    escape: (value: string) => string,
+                ) {
                     return (
                         '<div class="no-results">No results found for "' +
                         escape(data.text) +

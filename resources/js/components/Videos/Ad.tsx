@@ -8,7 +8,6 @@ type Props = {
 const ADS_DURATION: number = 5;
 
 export function Ad({ setAds }: Props) {
-
     const [counter, setCounter] = useState<number>(ADS_DURATION);
 
     const { t } = useTranslation();

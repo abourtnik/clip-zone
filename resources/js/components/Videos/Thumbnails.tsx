@@ -101,9 +101,7 @@ export function Thumbnails({ video }: Props) {
                 .getElementById("thumbnail-" + selected)
                 ?.getAttribute("src");
             if (poster !== null && poster !== undefined) {
-                document
-                    .querySelector("video")
-                    ?.setAttribute("poster", poster);
+                document.querySelector("video")?.setAttribute("poster", poster);
             }
         }
     }, [selected]);
